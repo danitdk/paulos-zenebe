@@ -8,10 +8,13 @@ function ThemeProvider({
   ...props
 }: React.ComponentProps<typeof NextThemesProvider>) {
   return (
+    // Light is the default and is not inherited from the operating system.
+    // The site is a trade catalogue read in daylight and printed from; dark is
+    // a deliberate choice a reader makes with the toggle, and it persists.
     <NextThemesProvider
       attribute="class"
-      defaultTheme="system"
-      enableSystem
+      defaultTheme="light"
+      enableSystem={false}
       disableTransitionOnChange
       {...props}
     >

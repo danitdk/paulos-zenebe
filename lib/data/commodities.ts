@@ -3,15 +3,95 @@
  *  DEMO EXPORT COMMODITY DATA
  * ----------------------------------------------------------------------------
  *  Crops, growing regions and packaging reflect what Ethiopia actually exports
- *  and how it is traded. Purity, moisture and capacity figures follow standard
- *  Ethiopian export grades but are indicative here: real values are agreed per
- *  contract and confirmed by the inspection certificate. Replace before launch.
+ *  and how it is traded. Purity, moisture, screen size and cupping figures
+ *  follow standard Ethiopian export grades but are indicative here: real values
+ *  are agreed per contract and confirmed by the inspection certificate.
+ *
+ *  Coffee leads the list because it leads the business. The company profile
+ *  names coffee first among the exports, and coffee is what earns most of the
+ *  currency the import side runs on.
  * ============================================================================
  */
 
 import type { Commodity } from "./types"
 
 export const commodities: Commodity[] = [
+  /* ----------------------------------------------------------------- coffee */
+  {
+    slug: "yirgacheffe-washed",
+    name: "Yirgacheffe, washed",
+    tradeName: "Coffea arabica, Yirgacheffe washed",
+    group: "Coffee",
+    origin: "Gedeo zone, southern Ethiopia",
+    season: "Ships December to June",
+    image: "coffeeCherries",
+    spec: [
+      { label: "Grade", value: "Grade 1 and 2" },
+      { label: "Processing", value: "Fully washed, sun dried on raised beds" },
+      { label: "Screen size", value: "15 and above" },
+      { label: "Moisture", value: "11.5 percent maximum" },
+      { label: "Defects", value: "0 to 3 full defects per 300 g at Grade 1" },
+      { label: "Cup profile", value: "Floral and citric, tea-like body" },
+    ],
+    packaging: "60 kg jute bags, GrainPro liners on specialty lots",
+    capacity: "The reference Ethiopian washed coffee for specialty roasters",
+  },
+  {
+    slug: "sidama-washed",
+    name: "Sidama, washed",
+    tradeName: "Coffea arabica, Sidama washed",
+    group: "Coffee",
+    origin: "Sidama region, southern Ethiopia",
+    season: "Ships December to June",
+    image: "coffeeSorting",
+    spec: [
+      { label: "Grade", value: "Grade 2" },
+      { label: "Processing", value: "Fully washed" },
+      { label: "Screen size", value: "14 and above" },
+      { label: "Moisture", value: "11.5 percent maximum" },
+      { label: "Defects", value: "4 to 12 full defects per 300 g" },
+      { label: "Cup profile", value: "Sweet citrus, balanced acidity" },
+    ],
+    packaging: "60 kg jute bags",
+    capacity: "Volume washed lots for blending and single origin",
+  },
+  {
+    slug: "guji-natural",
+    name: "Guji, natural",
+    tradeName: "Coffea arabica, Guji natural",
+    group: "Coffee",
+    origin: "Guji zone, Oromia",
+    season: "Ships January to June",
+    image: "coffeeDrying",
+    spec: [
+      { label: "Grade", value: "Grade 1 and 3" },
+      { label: "Processing", value: "Natural, dried in cherry on raised beds" },
+      { label: "Screen size", value: "15 and above" },
+      { label: "Moisture", value: "11.5 percent maximum" },
+      { label: "Cup profile", value: "Berry and stone fruit, heavy body" },
+    ],
+    packaging: "60 kg jute bags, GrainPro liners on specialty lots",
+    capacity: "Naturals for roasters buying on cup score rather than screen",
+  },
+  {
+    slug: "limu-washed",
+    name: "Limu, washed",
+    tradeName: "Coffea arabica, Limu washed",
+    group: "Coffee",
+    origin: "Limu and Jimma, Oromia",
+    season: "Ships December to May",
+    image: "coffeeBeans",
+    spec: [
+      { label: "Grade", value: "Grade 2" },
+      { label: "Processing", value: "Fully washed" },
+      { label: "Screen size", value: "14 and above" },
+      { label: "Moisture", value: "11.5 percent maximum" },
+      { label: "Cup profile", value: "Winey, spiced, medium body" },
+    ],
+    packaging: "60 kg jute bags",
+    capacity: "Steady-volume washed origin for commercial roasting",
+  },
+
   /* --------------------------------------------------------------- oilseeds */
   {
     slug: "sesame-humera",
@@ -226,7 +306,8 @@ export const commodities: Commodity[] = [
   },
 ]
 
-export const commodityGroups = ["Oilseeds", "Pulses", "Spices"] as const
+/* Coffee first: it leads the export book and funds the import side. */
+export const commodityGroups = ["Coffee", "Oilseeds", "Pulses", "Spices"] as const
 
 export function commoditiesByGroup(group: (typeof commodityGroups)[number]) {
   return commodities.filter((commodity) => commodity.group === group)

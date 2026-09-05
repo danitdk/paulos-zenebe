@@ -53,7 +53,7 @@ export type Commodity = {
   name: string
   /** Botanical or trade name, for buyers matching against a contract. */
   tradeName: string
-  group: "Oilseeds" | "Pulses" | "Spices"
+  group: "Coffee" | "Oilseeds" | "Pulses" | "Spices"
   /** Growing region inside Ethiopia. */
   origin: string
   /** Months the crop ships in. */

@@ -1,11 +1,14 @@
 /**
  * ============================================================================
- *  DEMO CATALOG DATA
+ *  CATALOG DATA
  * ----------------------------------------------------------------------------
- *  Every record below is placeholder content for the UI build. Category names,
- *  product families and partner brands are taken from the company's existing
- *  catalogue; model designations, lead times and specification values are
- *  illustrative and must be replaced from the real price list before launch.
+ *  Category names, product families and partner brands are taken from the
+ *  company's catalogue and profile. The profile names supplies, devices,
+ *  equipment, diagnostic kits and pharmaceuticals, so the last of those has its
+ *  own category rather than being folded into laboratory.
+ *
+ *  Model designations, lead times and specification values are illustrative and
+ *  must be replaced from the real price list before launch.
  *
  *  Capital equipment is deliberately quoted on request rather than priced on
  *  the page. That is how the trade actually works, and it keeps the quote
@@ -95,6 +98,13 @@ export const categories: ProductCategory[] = [
     blurb: "Ward beds, examination and delivery couches, stretchers and trolleys.",
     image: "catFurniture",
     productCount: 4,
+  },
+  {
+    slug: "pharmaceuticals",
+    name: "Pharmaceuticals and diagnostics",
+    blurb: "Rapid diagnostic kits, reagents and pharmacy supply for clinics and pharmacies.",
+    image: "catPharma",
+    productCount: 3,
   },
 ]
 
@@ -820,6 +830,82 @@ export const products: Product[] = [
     featured: false,
     marks: ["CE"],
   },
+  /* ------------------------------------------------ pharma and diagnostics */
+  {
+    slug: "malaria-rapid-diagnostic-kit",
+    name: "Malaria rapid diagnostic kit",
+    brand: "Urit",
+    model: "RD-MAL25",
+    category: "pharmaceuticals",
+    summary: "Twenty-five test cassettes detecting P. falciparum and pan-malarial antigen.",
+    description: [
+      "A rapid antigen test for use where microscopy is not available or not staffed around the clock. Results in fifteen minutes from a finger-prick sample, distinguishing falciparum from the other species that matter for treatment choice.",
+      "Kits ship with the buffer, lancets and capillary tubes in the box, because a kit that arrives without its buffer is a kit that cannot be used. Shelf life is stated on the carton and stock is rotated first-expiry-first-out from our store.",
+    ],
+    image: "catPharma",
+    availability: "in-stock",
+    leadTimeDays: 3,
+    specs: [
+      { label: "Tests per kit", value: "25 cassettes" },
+      { label: "Targets", value: "P. falciparum HRP2 and pan-malarial pLDH" },
+      { label: "Sample", value: "5 microlitre whole blood" },
+      { label: "Time to result", value: "15 minutes" },
+      { label: "Storage", value: "2 to 30 C, no cold chain" },
+      { label: "Shelf life", value: "24 months from manufacture" },
+    ],
+    included: ["Assay buffer", "Sterile lancets", "Capillary tubes", "Instructions in English and Amharic"],
+    featured: false,
+    marks: ["CE", "ISO 13485"],
+  },
+  {
+    slug: "haematology-reagent-pack",
+    name: "Haematology reagent pack",
+    brand: "Urit",
+    model: "RG-5160",
+    category: "pharmaceuticals",
+    summary: "Diluent, lyse and cleaner for the five-part analyser, held in Addis Ababa.",
+    description: [
+      "The consumable set the five-part haematology analyser runs on. We stock it locally and in depth, because a reagent order that waits on an import cycle is the single most common reason a working analyser sits idle.",
+      "Supplied with the matching three-level control set so a laboratory can verify the instrument on the same delivery rather than ordering controls separately.",
+    ],
+    image: "catPharma",
+    availability: "in-stock",
+    leadTimeDays: 2,
+    specs: [
+      { label: "Contents", value: "Diluent 20 l, lyse 500 ml, cleaner 1 l" },
+      { label: "Tests covered", value: "About 1000 per pack" },
+      { label: "Storage", value: "2 to 35 C" },
+      { label: "Shelf life", value: "12 months sealed, 60 days open" },
+    ],
+    included: ["Three-level control set", "Batch certificate of analysis"],
+    featured: true,
+    marks: ["CE"],
+  },
+  {
+    slug: "pharmacy-starter-supply",
+    name: "Pharmacy consumable supply",
+    brand: "Pole Import and Export",
+    model: "PH-STD",
+    category: "pharmaceuticals",
+    summary: "Syringes, cannulae, gloves, dressings and giving sets on a standing order.",
+    description: [
+      "The consumable line a clinic or pharmacy reorders every month, supplied on a standing order with a fixed delivery day rather than as a series of emergency purchases.",
+      "Quantities and the mix are set per site after a first order, and the price is held for the quarter. Delivery covers every region, not only Addis Ababa.",
+    ],
+    image: "catPharma",
+    availability: "in-stock",
+    leadTimeDays: 5,
+    specs: [
+      { label: "Order type", value: "Standing monthly, fixed delivery day" },
+      { label: "Price", value: "Held for the quarter" },
+      { label: "Coverage", value: "All regions" },
+      { label: "Minimum", value: "Set per site after the first order" },
+    ],
+    included: ["Scheduled delivery", "Consolidated monthly invoice"],
+    featured: false,
+    marks: ["CE"],
+  },
+
   {
     slug: "emergency-stretcher-trolley",
     name: "Emergency stretcher trolley",

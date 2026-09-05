@@ -72,7 +72,7 @@ export default async function ProductsPage(props: PageProps<"/products">) {
             <p className="mt-5 max-w-[58ch] text-[16px] leading-relaxed text-muted-foreground">
               {category
                 ? category.blurb
-                : "Twenty-six lines from five manufacturers we have represented for a decade or more. Capital equipment is quoted per project because the right specification depends on the room it goes into."}
+                : "Twenty-nine lines across equipment, diagnostics and pharmacy supply, from five manufacturers we represent in Ethiopia. Capital equipment is quoted per project because the right specification depends on the room it goes into."}
             </p>
           </div>
         </div>

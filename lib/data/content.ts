@@ -1,43 +1,63 @@
 /**
  * ============================================================================
- *  DEMO PAGE CONTENT
+ *  PAGE CONTENT
  * ----------------------------------------------------------------------------
- *  Editorial copy for the landing page. Written from the company's own
- *  description of itself and the product range on the previous site. The
- *  testimonials are placeholders: the organisations named do not exist, so no
- *  real institution is quoted saying something it did not say. Replace them
- *  with real, cleared references before launch.
+ *  Editorial copy for the landing page.
+ *
+ *  The company history, the founder, the trading dates, the export markets and
+ *  the customer types below are taken from the company profile supplied by the
+ *  client and are accurate. The testimonials are still placeholders: the
+ *  organisations named do not exist, so no real institution is quoted saying
+ *  something it did not say. Replace them with cleared references before launch.
  * ============================================================================
  */
 
 import type { Capability, ProcessStep, Testimonial } from "./types"
 
-/* Two short lines. Each one has to fit its own line at the display size without
-   wrapping, which is what keeps the hero inside the first viewport. */
+/**
+ * The hero states the actual business model rather than a slogan.
+ *
+ * From the company profile: "The company is mainly supported by its exporter
+ * company to overcome foreign currency problem." In Ethiopia, access to hard
+ * currency is the binding constraint on importing anything. Exporting coffee
+ * and oilseeds is what earns the currency that pays for medical equipment, so
+ * the two halves of the business are one mechanism, not two ventures. No
+ * competitor states this, and it is the most specific true thing the company
+ * can say about itself.
+ *
+ * Each line has to fit its own line at the display size without wrapping.
+ */
 export const hero = {
-  headline: ["Equipment for hospitals.", "Harvests for the world."],
+  headline: ["Coffee and oilseeds out.", "Medical equipment in."],
   subtext:
-    "A family business in Addis Ababa importing medical equipment and exporting Ethiopian oilseeds, pulses and spices.",
+    "Export earnings buy the foreign currency that brings medical equipment into Ethiopian hospitals. One company, both directions.",
   primaryCta: { label: "Browse equipment", href: "/products" },
   secondaryCta: { label: "Request a quote", href: "/#quote" },
 } as const
 
 export const about = {
-  headline: "Two trades, one standard.",
+  headline: "One company, both directions.",
   body: [
-    "Paulos Zenebe Import and Export has run on the same footing since it started: know the product, stand behind it, and answer the phone afterwards. That is what has kept hospitals and international buyers coming back rather than shopping the market each season.",
-    "On the import side we bring in diagnostic, surgical and life-support equipment from manufacturers we have represented for a decade or more, and we install and service what we sell. On the export side we buy oilseeds, pulses and spices from the regions that grow them best and ship against a specification the buyer has signed.",
+    "Pole Import and Export started in 2021 exporting coffee and oilseeds. Paulos Zenebe built the import side onto that base, and the order matters: an exporter earns hard currency, and hard currency is what lets anyone bring medical equipment into Ethiopia at all. The export business is what funds the import business.",
+    "That structure is why we can quote a delivered, installed price and hold it. It is also why we stock parts locally instead of asking a hospital to wait on the next foreign exchange allocation. On the export side we supply coffee and oilseeds to buyers in North America, Europe, the Gulf and Asia; on the import side we serve public and specialised hospitals, private clinics, health and educational institutions, and pharmacies in every region of the country.",
+    "The longer objective is to stop importing so much of it. The company intends to move Ethiopia's pharmaceutical and medical equipment market from an import base toward local manufacturing, and to export from there.",
   ],
-  /* Figures the company can evidence. Anything not evidenced is left out. */
+  /* Figures from the company profile and the published catalogue. Anything the
+     company cannot evidence is left out rather than rounded into a headline. */
   facts: [
-    { value: "2011", label: "Family-owned and trading since" },
-    { value: "5", label: "Manufacturers represented in Ethiopia" },
-    { value: "26", label: "Equipment lines in the current catalogue" },
-    { value: "12", label: "Commodities shipped from Ethiopian regions" },
+    { value: "2021", label: "Trading since, founded by Paulos Zenebe" },
+    { value: "5", label: "Export markets across four continents" },
+    { value: "29", label: "Medical supply lines in the catalogue" },
+    { value: "16", label: "Commodities shipped from Ethiopian regions" },
   ],
 } as const
 
 export const capabilities: Capability[] = [
+  {
+    title: "Foreign currency, handled",
+    body: "Our export earnings cover the currency side of an import. That is the difference between a quoted price that holds and one that moves every time an allocation is delayed, and it is the reason this company can commit to a delivery date at all.",
+    icon: "ExchangeIcon",
+  },
   {
     title: "Installation and commissioning",
     body: "Our engineers uncrate, install and commission on site, then hand over a signed acceptance record. Imaging and anaesthesia installations include the room survey and the gas or shielding checks before the unit is switched on.",
@@ -54,23 +74,24 @@ export const capabilities: Capability[] = [
     icon: "Package01Icon",
   },
   {
-    title: "Preventive maintenance contracts",
-    body: "Scheduled visits with a written condition report, so a hospital budgets for maintenance instead of for emergencies. Response times are set in the contract, not left to goodwill.",
-    icon: "CalendarCheckIn01Icon",
-  },
-  {
-    title: "Import documentation and clearance",
-    body: "We handle the permits, the customs formalities and the duty position on our own account. The hospital receives delivered, installed equipment rather than a container sitting at Modjo.",
-    icon: "FileValidationIcon",
+    title: "Nationwide delivery",
+    body: "We deliver into every region of the country, not only Addis Ababa, and to pharmacies and health centres as readily as to specialised hospitals. Remote installations are scheduled with the engineer's travel built into the quote.",
+    icon: "TruckDeliveryIcon",
   },
   {
     title: "Export inspection and shipping",
-    body: "Commodity lots are cleaned, graded and inspected before loading, and ship with the certificates the destination requires. Contracts are quoted FOB Djibouti or CIF to the buyer's port.",
-    icon: "TruckDeliveryIcon",
+    body: "Coffee and commodity lots are cleaned, graded and inspected before loading, and ship with the certificates the destination requires. Contracts are quoted FOB Djibouti or CIF to the buyer's port.",
+    icon: "ShipIcon",
   },
 ]
 
 export const processSteps: ProcessStep[] = [
+  {
+    label: "Export",
+    headline: "The trade that funds the other one",
+    body: "Coffee and oilseeds are bought at origin, cleaned, graded and shipped to buyers in North America, Europe, the Gulf and Asia. What comes back is the hard currency that pays for everything on the import side, which is why we treat the export desk as the foundation of the company rather than a second line of business.",
+    image: "processExport",
+  },
   {
     label: "Specify",
     headline: "We start from the room, not the brochure",
@@ -78,15 +99,9 @@ export const processSteps: ProcessStep[] = [
     image: "processSpecify",
   },
   {
-    label: "Source",
-    headline: "Five manufacturers, held for a decade",
-    body: "We represent a small number of manufacturers rather than broking whatever is cheapest that month. That is what makes parts availability and firmware support a promise we can keep in year six of a machine's life.",
-    image: "processSource",
-  },
-  {
     label: "Ship",
     headline: "Cleared on our account, not yours",
-    body: "Permits, freight, customs and duty are our problem. Equipment arrives at the hospital gate cleared and crated, and export lots leave Djibouti with the inspection certificate the buyer's bank asked for.",
+    body: "Permits, freight, customs and duty are our problem, and so is the currency. Equipment arrives at the hospital gate cleared and crated, anywhere in the country, rather than sitting at Modjo waiting on an allocation.",
     image: "processShip",
   },
   {
@@ -122,10 +137,10 @@ export const testimonials: Testimonial[] = [
   },
   {
     quote:
-      "Six containers of Humera sesame, three seasons running, and the loading inspection has matched the contract every time.",
+      "Four containers of Yirgacheffe, three seasons running, and the cupping score has matched the pre-shipment sample every time.",
     name: "Mehmet Aydın",
-    role: "Procurement director",
-    organisation: "Levant Tahin, Gaziantep",
+    role: "Green coffee buyer",
+    organisation: "Levant Roasters, Gaziantep",
   },
 ]
 
@@ -135,8 +150,10 @@ export const testimonials: Testimonial[] = [
  */
 export const enquirySubjects = [
   { value: "medical-equipment", label: "Medical equipment purchase" },
+  { value: "pharmaceuticals", label: "Pharmaceuticals or diagnostics" },
   { value: "spare-parts", label: "Spare parts or consumables" },
   { value: "service", label: "Service or maintenance" },
-  { value: "commodity-export", label: "Commodity export enquiry" },
+  { value: "coffee-export", label: "Coffee export enquiry" },
+  { value: "commodity-export", label: "Other commodity export" },
   { value: "other", label: "Something else" },
 ] as const

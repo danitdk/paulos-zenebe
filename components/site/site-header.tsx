@@ -73,7 +73,7 @@ export function SiteHeader() {
       >
         <div className="frame flex h-9 items-center justify-between gap-4 text-[12.5px]">
           <p className="truncate text-[var(--ink-muted)]">
-            Medical equipment imports and Ethiopian commodity exports, {company.address.line},{" "}
+            Ethiopian coffee and oilseed exports, medical supply imports. {company.address.line},{" "}
             {company.address.city}
           </p>
           <div className="hidden items-center gap-4 sm:flex">

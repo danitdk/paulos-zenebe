@@ -12,20 +12,29 @@
  */
 
 import catFurniture from "@/public/img/cat-furniture.webp"
+import catPharma from "@/public/img/cat-pharma.webp"
 import catImaging from "@/public/img/cat-imaging.webp"
 import catLaboratory from "@/public/img/cat-laboratory.webp"
 import catLifeSupport from "@/public/img/cat-lifesupport.webp"
 import catMonitors from "@/public/img/cat-monitors.webp"
 import catSurgical from "@/public/img/cat-surgical.webp"
 import cleanroom from "@/public/img/cleanroom.webp"
+import coffeeBeans from "@/public/img/coffee-beans.webp"
+import coffeeCherries from "@/public/img/coffee-cherries.webp"
+import coffeeDrying from "@/public/img/coffee-drying.webp"
+import coffeeSorting from "@/public/img/coffee-sorting.webp"
+import coffeeWarehouse from "@/public/img/coffee-warehouse.webp"
 import divisionAgri from "@/public/img/division-agri.webp"
 import divisionMedical from "@/public/img/division-medical.webp"
 import fieldPlough from "@/public/img/field-plough.webp"
 import fieldSesame from "@/public/img/field-sesame.webp"
 import harvest from "@/public/img/harvest.webp"
+import heroColumnAgri from "@/public/img/hero-column-agri.webp"
+import heroColumnMedical from "@/public/img/hero-column-medical.webp"
 import heroTheatre from "@/public/img/hero-theatre.webp"
 import logisticsPort from "@/public/img/logistics-port.webp"
 import oilseedsSesame from "@/public/img/oilseeds-sesame.webp"
+import processExport from "@/public/img/process-export.webp"
 import processInstall from "@/public/img/process-install.webp"
 import processService from "@/public/img/process-service.webp"
 import processShip from "@/public/img/process-ship.webp"
@@ -41,6 +50,9 @@ import warehouseGrain from "@/public/img/warehouse-grain.webp"
 import warehouseStore from "@/public/img/warehouse-store.webp"
 
 export const images = {
+  // The hero runs two tall columns, one per direction of trade.
+  heroColumnAgri,
+  heroColumnMedical,
   heroTheatre,
   divisionMedical,
   divisionAgri,
@@ -50,9 +62,16 @@ export const images = {
   catSurgical,
   catLifeSupport,
   catFurniture,
+  catPharma,
   microscope: serviceLab,
   cleanroom,
   productCouch,
+  // Coffee leads the export book, so it leads the imagery.
+  coffeeCherries,
+  coffeeBeans,
+  coffeeDrying,
+  coffeeSorting,
+  coffeeWarehouse,
   oilseedsSesame,
   pulsesChickpea,
   spicesTurmeric,
@@ -67,6 +86,7 @@ export const images = {
   serviceLab,
   // The process sequence runs as one monochrome set. Mixing graded colour and
   // graphite inside a single five-card narrative read as unresolved.
+  processExport,
   processSpecify,
   processSource,
   processShip,
@@ -82,6 +102,8 @@ export type ImageKey = keyof typeof images
  * not what the section is about.
  */
 export const imageAlt: Record<ImageKey, string> = {
+  heroColumnAgri: "Workers sorting coffee beans by hand on a raised drying bed",
+  heroColumnMedical: "An operating theatre with an operating table and ceiling lights",
   heroTheatre: "An operating theatre with an operating table, ceiling lights and anaesthesia trolley",
   divisionMedical: "A laboratory technician working at a binocular microscope",
   divisionAgri: "A farmer standing beside a pair of oxen ploughing a green field",
@@ -91,9 +113,15 @@ export const imageAlt: Record<ImageKey, string> = {
   catSurgical: "An operating theatre prepared with table, lights and equipment trolleys",
   catLifeSupport: "The control panel and breathing circuit of a mechanical ventilator",
   catFurniture: "A hospital recovery bay with trolleys and bedside equipment",
+  catPharma: "Blood sample tubes loaded into a laboratory centrifuge",
   microscope: "A laboratory worker at a microscope",
   cleanroom: "A laboratory cleanroom with a biological safety cabinet",
   productCouch: "A three-section examination couch on a height-adjustable base",
+  coffeeCherries: "Ripening coffee cherries on the branch",
+  coffeeBeans: "A close view of unroasted green coffee beans",
+  coffeeDrying: "Workers spreading coffee across a raised drying bed",
+  coffeeSorting: "Workers sorting coffee beans by hand on a raised drying bed",
+  coffeeWarehouse: "Stacked sacks of coffee filling an export warehouse",
   oilseedsSesame: "A close view of hulled white sesame seeds",
   pulsesChickpea: "A close view of dried chickpeas",
   spicesTurmeric: "Dried turmeric fingers beside a spoon of ground turmeric",
@@ -106,6 +134,7 @@ export const imageAlt: Record<ImageKey, string> = {
   warehouseGrain: "Stacked jute sacks of grain filling a warehouse bay",
   warehouseStore: "A warehouse aisle stacked with palletised goods",
   serviceLab: "A laboratory worker at a microscope in a district laboratory",
+  processExport: "Stacked sacks of coffee filling an export warehouse",
   processSpecify: "A laboratory cleanroom with a biological safety cabinet",
   processSource: "A warehouse aisle stacked with palletised goods",
   processShip: "Container gantry cranes at a shipping port",

@@ -23,14 +23,22 @@ export function BrandMark({
         aria-hidden
         className="grid size-8 shrink-0 place-items-center rounded-sm bg-spruce font-display text-[13px] font-extrabold tracking-[-0.04em] text-[var(--spruce-ink)]"
       >
-        PZ
+        PL
       </span>
       {variant === "full" ? (
-        <span className="font-display text-[15px] leading-none font-bold tracking-[-0.025em]">
-          Paulos Zenebe
+        <span className="flex flex-col leading-none">
+          <span className="font-display text-[15px] leading-none font-bold tracking-[-0.025em]">
+            Pole
+          </span>
+          {/* The Amharic trading name, set in its own face. Ethiopic is not
+              covered by the Latin display font, so without this it would fall
+              back to whatever the operating system happens to ship. */}
+          <span className="mt-1 font-ethiopic text-[10.5px] leading-none text-muted-foreground">
+            ፖል አስመጭ እና ላኪ
+          </span>
         </span>
       ) : null}
-      <span className="sr-only">Paulos Zenebe Import and Export, home</span>
+      <span className="sr-only">Pole Import and Export, home</span>
     </span>
   )
 

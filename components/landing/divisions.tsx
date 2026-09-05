@@ -7,6 +7,7 @@ import { Icon } from "@/components/site/icon"
 import { categories } from "@/lib/data/catalog"
 import { commodityGroups, commoditiesByGroup } from "@/lib/data/commodities"
 import { image } from "@/lib/images"
+import { company } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
 /**
@@ -52,9 +53,10 @@ export function Divisions() {
               Equipment we install and stand behind
             </h3>
             <p className="mt-5 max-w-[46ch] text-[15.5px] leading-relaxed text-[var(--ink-muted)]">
-              Diagnostic, surgical and life-support equipment from five manufacturers we
-              have represented for a decade or more. We commission every unit ourselves and
-              hold the parts that keep it running.
+              Diagnostic, surgical and life-support equipment, plus the diagnostics and
+              pharmacy supply that go with it, from five manufacturers we represent in
+              Ethiopia. We commission every unit ourselves and hold the parts that keep it
+              running.
             </p>
 
             <RevealGroup
@@ -79,6 +81,15 @@ export function Divisions() {
                 </RevealItem>
               ))}
             </RevealGroup>
+
+            <div className="mt-9">
+              <p className="text-[12px] tracking-[0.04em] text-[var(--ink-muted)] uppercase">
+                Who we supply
+              </p>
+              <p className="mt-2 max-w-[46ch] text-[14px] leading-relaxed">
+                {company.customers.join(", ")}, in every region of the country.
+              </p>
+            </div>
 
             <PanelLink href="/products">Browse the catalogue</PanelLink>
           </div>
@@ -105,9 +116,9 @@ export function Divisions() {
               Crops bought where they grow best
             </h3>
             <p className="mt-5 max-w-[46ch] text-[15.5px] leading-relaxed text-[var(--ink-muted)]">
-              Oilseeds, pulses and spices sourced by region rather than by whoever is
-              cheapest that week, cleaned and graded before loading, and shipped against a
-              specification the buyer has signed.
+              Coffee, oilseeds, pulses and spices sourced by region rather than by whoever
+              is cheapest that week, cleaned and graded before loading, and shipped against
+              a specification the buyer has signed.
             </p>
 
             <RevealGroup stagger={0.06} className="mt-9 flex flex-col gap-6">
@@ -124,6 +135,15 @@ export function Divisions() {
                 </RevealItem>
               ))}
             </RevealGroup>
+
+            <div className="mt-9">
+              <p className="text-[12px] tracking-[0.04em] text-[var(--ink-muted)] uppercase">
+                Shipping to
+              </p>
+              <p className="mt-2 max-w-[46ch] text-[14px] leading-relaxed">
+                {company.exportMarkets.join(", ")}.
+              </p>
+            </div>
 
             <PanelLink href="/#commodities">See commodity specifications</PanelLink>
           </div>

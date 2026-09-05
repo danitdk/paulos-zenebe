@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next"
-import { Archivo, Geist_Mono, Instrument_Sans } from "next/font/google"
+import { Archivo, Geist_Mono, Instrument_Sans, Noto_Sans_Ethiopic } from "next/font/google"
 
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
@@ -20,6 +20,15 @@ const instrument = Instrument_Sans({
   display: "swap",
 })
 
+/* Amharic only. The Latin faces carry no Ethiopic coverage, so without this
+   the trading name falls back to whatever the operating system ships. */
+const ethiopic = Noto_Sans_Ethiopic({
+  subsets: ["ethiopic"],
+  variable: "--font-noto-ethiopic",
+  weight: ["400", "600"],
+  display: "swap",
+})
+
 const geistMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-geist-mono",
@@ -28,34 +37,35 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Paulos Zenebe Import and Export | Medical Equipment and Ethiopian Commodities",
-    template: "%s | Paulos Zenebe",
+    default: "Pole Import and Export | Ethiopian Coffee, Oilseeds and Medical Supply",
+    template: "%s | Pole Import and Export",
   },
   description:
-    "Family-owned Ethiopian importer of medical equipment and supplies, and exporter of home-grown oilseeds, pulses and spices. Based in Addis Ababa.",
+    "Ethiopian exporter of coffee and oilseeds, and importer of medical equipment, diagnostics and pharmaceuticals. Founded by Paulos Zenebe, based in Addis Ababa.",
   keywords: [
+    "Ethiopian coffee exporter",
+    "Yirgacheffe green coffee supplier",
     "medical equipment Ethiopia",
     "hospital equipment supplier Addis Ababa",
     "Ethiopian sesame seed exporter",
-    "oilseeds pulses spices export",
-    "patient monitor Ethiopia",
+    "pharmaceutical importer Ethiopia",
+    "Pole Import and Export",
     "Paulos Zenebe",
   ],
   openGraph: {
-    title: "Paulos Zenebe Import and Export",
+    title: "Pole Import and Export",
     description:
-      "Medical equipment for Ethiopia's hospitals. Oilseeds, pulses and spices for the world.",
+      "Coffee and oilseeds out. Medical equipment in. One Ethiopian company, both directions.",
     locale: "en_ET",
     type: "website",
   },
   robots: { index: true, follow: true },
 }
 
+/* Light is the default theme, so the browser chrome matches it rather than the
+   operating system. A reader who switches to dark does so deliberately. */
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fbfaf7" },
-    { media: "(prefers-color-scheme: dark)", color: "#1c1e1a" },
-  ],
+  themeColor: "#fbfaf7",
 }
 
 export default function RootLayout({
@@ -71,7 +81,8 @@ export default function RootLayout({
         "antialiased",
         archivo.variable,
         instrument.variable,
-        geistMono.variable
+        geistMono.variable,
+        ethiopic.variable
       )}
     >
       <body className="grain">

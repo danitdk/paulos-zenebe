@@ -13,23 +13,28 @@ import { cn } from "@/lib/utils"
 /**
  * Catalogue entry point.
  *
- * Six categories, six cells, no filler tile. The grid is 4 x 3 with one tall
- * 2 x 2 lead tile, two small tiles, one wide tile and a matched pair, so the
- * eye has somewhere to start and the row rhythm changes twice on the way down.
+ * Seven categories, seven cells, no filler tile. One tall 2 x 2 lead tile sets
+ * the entry point and the row shape changes twice below it.
  *
- * All six photographs share one spruce duotone treatment. That is what turns a
- * set of unrelated stock frames into a single catalogue system, and it means
+ * All seven photographs share one spruce duotone treatment. That is what turns
+ * a set of unrelated stock frames into a single catalogue system, and it means
  * the tiles read as a family before any text is read.
  */
 
-/** Explicit spans, so the cell count and the grid can never drift apart. */
+/**
+ * Explicit spans, so the cell count and the grid can never drift apart. Seven
+ * categories, seven cells, no filler tile. On a four-column grid that resolves
+ * to 2+1+1 / 2+2 / 2+1+1 across three rows, which changes the row rhythm twice
+ * on the way down.
+ */
 const spans = [
   "lg:col-span-2 lg:row-span-2",
   "lg:col-span-1",
   "lg:col-span-1",
   "lg:col-span-2",
   "lg:col-span-2",
-  "lg:col-span-2",
+  "lg:col-span-1",
+  "lg:col-span-1",
 ]
 
 export function CatalogBento() {
@@ -38,8 +43,8 @@ export function CatalogBento() {
       <div className="frame">
         <SectionHeading
           eyebrow="Medical equipment"
-          headline="Six families, installed and serviced by us"
-          body="Twenty-six lines across monitoring, laboratory, imaging, surgical, life support and ward furniture. Capital equipment is quoted per project, because the right specification depends on the room it goes into."
+          headline="Seven families, installed and serviced by us"
+          body="Twenty-nine lines across monitoring, laboratory, imaging, surgical, life support, ward furniture and pharmacy supply. Capital equipment is quoted per project, because the right specification depends on the room it goes into."
         >
           <CtaLink href="/products">Full catalogue</CtaLink>
         </SectionHeading>
