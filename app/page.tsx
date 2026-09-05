@@ -1,19 +1,35 @@
-import { Button } from "@/components/ui/button"
+import { About } from "@/components/landing/about"
+import { Capabilities } from "@/components/landing/capabilities"
+import { CatalogBento } from "@/components/landing/catalog-bento"
+import { Commodities } from "@/components/landing/commodities"
+import { Divisions } from "@/components/landing/divisions"
+import { FeaturedRail } from "@/components/landing/featured-rail"
+import { Hero } from "@/components/landing/hero"
+import { PartnerRoster } from "@/components/landing/partner-roster"
+import { ProcessSequence } from "@/components/landing/process-sequence"
+import { QuoteForm } from "@/components/landing/quote-form"
+import { References } from "@/components/landing/references"
+import { SiteFooter } from "@/components/site/site-footer"
+import { SiteHeader } from "@/components/site/site-header"
 
 export default function Page() {
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
-      </div>
-    </div>
+    <>
+      <SiteHeader />
+      <main>
+        <Hero />
+        <PartnerRoster />
+        <Divisions />
+        <CatalogBento />
+        <FeaturedRail />
+        <Commodities />
+        <Capabilities />
+        <ProcessSequence />
+        <References />
+        <About />
+        <QuoteForm />
+      </main>
+      <SiteFooter />
+    </>
   )
 }

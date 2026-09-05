@@ -1,0 +1,148 @@
+import type { Metadata } from "next"
+import Link from "next/link"
+import { ArrowUpRight01Icon, Edit02Icon } from "@hugeicons/core-free-icons"
+
+import { AdminHeader } from "@/components/admin/admin-shell"
+import { DemoDataNotice } from "@/components/admin/bits"
+import { Icon } from "@/components/site/icon"
+import { Button } from "@/components/ui/button"
+import { capabilities, hero, processSteps, testimonials } from "@/lib/data/content"
+
+export const metadata: Metadata = { title: "Landing page" }
+
+/**
+ * Landing page content.
+ *
+ * The landing page is a fixed sequence of sections rather than a free-form page
+ * builder, which is the right trade for a site with one landing page: each
+ * section gets an editor shaped to its own fields, and nobody can drag the hero
+ * below the footer.
+ *
+ * Each row shows what is currently live so a change can be judged in context.
+ */
+
+const sections = [
+  {
+    id: "hero",
+    name: "Hero",
+    fields: "Two headline lines, one sentence of subtext, two calls to action",
+    preview: `${hero.headline.join(" ")} · ${hero.subtext}`,
+    anchor: "/",
+  },
+  {
+    id: "partners",
+    name: "Manufacturer roster",
+    fields: "Five manufacturers with the year each agreement started",
+    preview: "Aeonmed, Urit, Dawei Medical, Folee, B&E Technology",
+    anchor: "/#partners",
+  },
+  {
+    id: "divisions",
+    name: "Import and export panels",
+    fields: "Two panels, each with a heading, a paragraph and a linked list",
+    preview: "Equipment we install and stand behind · Crops bought where they grow best",
+    anchor: "/#about",
+  },
+  {
+    id: "catalogue",
+    name: "Catalogue grid",
+    fields: "Six category tiles, ordered. Tiles read from the equipment categories",
+    preview: "Monitoring, Laboratory, Imaging, Surgical, Life support, Hospital furniture",
+    anchor: "/#catalogue",
+  },
+  {
+    id: "featured",
+    name: "Featured equipment rail",
+    fields: "Driven by the Featured switch on each equipment line",
+    preview: "Six lines currently featured",
+    anchor: "/#catalogue",
+  },
+  {
+    id: "commodities",
+    name: "Commodity tabs",
+    fields: "Three crop families, twelve records. Reads from Commodities",
+    preview: "Oilseeds, Pulses, Spices",
+    anchor: "/#commodities",
+  },
+  {
+    id: "capabilities",
+    name: "Service and support",
+    fields: `${capabilities.length} capabilities, each with a title, a paragraph and an icon`,
+    preview: capabilities.map((capability) => capability.title).join(" · "),
+    anchor: "/#capabilities",
+  },
+  {
+    id: "process",
+    name: "How an order runs",
+    fields: `${processSteps.length} stages, each with a label, a headline, a paragraph and a photograph`,
+    preview: processSteps.map((step) => step.label).join(" · "),
+    anchor: "/#process",
+  },
+  {
+    id: "references",
+    name: "References",
+    fields: `${testimonials.length} quotes with name, role and organisation`,
+    preview: "Placeholder references. Replace with cleared quotes before launch",
+    anchor: "/",
+  },
+  {
+    id: "quote",
+    name: "Enquiry form",
+    fields: "Intro copy, contact details and the enquiry subject options",
+    preview: "Tell us what the room needs",
+    anchor: "/#quote",
+  },
+]
+
+export default function AdminPagesPage() {
+  return (
+    <>
+      <AdminHeader
+        title="Landing page"
+        description="The landing page is a fixed sequence of sections. Edit a section's own fields; the order is part of the design, not content."
+      >
+        <Button variant="outline" size="sm" render={<Link href="/" />}>
+          <Icon icon={ArrowUpRight01Icon} size={15} />
+          View live page
+        </Button>
+      </AdminHeader>
+
+      <DemoDataNotice />
+
+      <ul className="overflow-clip rounded-lg bg-card ring-1 ring-border">
+        {sections.map((section, index) => (
+          <li
+            key={section.id}
+            className="flex flex-wrap items-start gap-4 border-b border-border/60 px-5 py-4 last:border-b-0"
+          >
+            <span
+              data-numeric
+              aria-hidden
+              className="mt-0.5 w-6 shrink-0 text-[12px] text-muted-foreground"
+            >
+              {String(index + 1).padStart(2, "0")}
+            </span>
+
+            <div className="min-w-0 flex-1">
+              <h2 className="text-[14px] font-medium">{section.name}</h2>
+              <p className="mt-1 text-[12.5px] text-muted-foreground">{section.fields}</p>
+              <p className="mt-2 line-clamp-1 rounded-sm bg-muted/70 px-2 py-1 text-[11.5px] text-muted-foreground">
+                {section.preview}
+              </p>
+            </div>
+
+            <div className="flex shrink-0 gap-2">
+              <Button variant="outline" size="sm" render={<Link href={section.anchor} />}>
+                Preview
+              </Button>
+              <Button variant="ghost" size="sm">
+                <Icon icon={Edit02Icon} size={15} />
+                Edit
+              </Button>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </>
+  )
+}
