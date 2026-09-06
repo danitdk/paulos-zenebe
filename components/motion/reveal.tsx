@@ -32,6 +32,23 @@ const enter: Transition = {
   ease: EASE_OUT_EXPO,
 }
 
+/**
+ * The state every reveal ends in, and the state a reduced-motion reader starts
+ * in. It has to be stated rather than left implied by the absence of props.
+ *
+ * These components render on the server with `useReducedMotion()` false, so the
+ * static HTML carries the hidden start state inline. When the hook flips true
+ * after hydration, dropping the animation props does not clear it: Motion has
+ * nothing to animate towards, so `opacity: 0` and `blur(6px)` stay on the
+ * element and the reader is left looking at an empty section. Pairing
+ * `initial={false}` with an explicit resting target snaps them to visible.
+ */
+const RESTING = {
+  opacity: 1,
+  transform: "translateY(0px)",
+  filter: "blur(0px)",
+} as const
+
 type Direction = "up" | "left" | "right" | "none"
 
 const offsets: Record<Direction, string> = {
@@ -76,7 +93,7 @@ export function Reveal({
 
   if (reduce) {
     return (
-      <Component className={className} {...props}>
+      <Component className={className} initial={false} animate={RESTING} {...props}>
         {children}
       </Component>
     )
@@ -120,7 +137,7 @@ export function RevealGroup({
 
   if (reduce) {
     return (
-      <Component className={className} {...props}>
+      <Component className={className} initial={false} {...props}>
         {children}
       </Component>
     )
@@ -158,7 +175,7 @@ export function RevealItem({
 
   if (reduce) {
     return (
-      <Component className={className} {...props}>
+      <Component className={className} initial={false} animate={RESTING} {...props}>
         {children}
       </Component>
     )
@@ -208,7 +225,16 @@ export function RevealLines({
         // line is not shaved off by the clip.
         <span key={line} className="block overflow-clip pb-[0.12em]">
           {reduce ? (
-            <span className={cn("block", lineClassName)}>{line}</span>
+            // Same reasoning as `RESTING`, and it matters most here: the start
+            // state is `translateY(105%)` inside an `overflow-clip` wrapper, so
+            // a headline left holding it is not merely faded, it is gone.
+            <motion.span
+              className={cn("block", lineClassName)}
+              initial={false}
+              animate={{ transform: "translateY(0%)" }}
+            >
+              {line}
+            </motion.span>
           ) : (
             <motion.span
               className={cn("block", lineClassName)}

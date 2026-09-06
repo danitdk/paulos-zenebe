@@ -6,7 +6,17 @@ import { AdminHeader } from "@/components/admin/admin-shell"
 import { DemoDataNotice } from "@/components/admin/bits"
 import { Icon } from "@/components/site/icon"
 import { Button } from "@/components/ui/button"
-import { capabilities, hero, processSteps, testimonials } from "@/lib/data/content"
+import { categories, featuredProducts } from "@/lib/data/catalog"
+import { commodityGroups } from "@/lib/data/commodities"
+import {
+  capabilities,
+  figures,
+  hero,
+  loop,
+  position,
+  processSteps,
+  testimonials,
+} from "@/lib/data/content"
 
 export const metadata: Metadata = { title: "Landing page" }
 
@@ -37,39 +47,34 @@ const sections = [
     anchor: "/#partners",
   },
   {
-    id: "divisions",
-    name: "Import and export panels",
-    fields: "Two panels, each with a heading, a paragraph and a linked list",
-    preview: "Equipment we install and stand behind · Crops bought where they grow best",
-    anchor: "/#about",
+    id: "loop",
+    name: "The loop",
+    fields:
+      "A heading, a paragraph, one caption per direction of trade and four figures",
+    preview: `${loop.headline} · ${figures.map((figure) => figure.value).join(" · ")}`,
+    anchor: "/",
   },
   {
     id: "catalogue",
     name: "Catalogue grid",
-    fields: "Six category tiles, ordered. Tiles read from the equipment categories",
-    preview: "Monitoring, Laboratory, Imaging, Surgical, Life support, Hospital furniture",
+    fields:
+      "Seven category tiles, ordered. Tiles read from the equipment categories",
+    preview: categories.map((category) => category.name).join(" · "),
     anchor: "/#catalogue",
   },
   {
     id: "featured",
     name: "Featured equipment rail",
     fields: "Driven by the Featured switch on each equipment line",
-    preview: "Six lines currently featured",
+    preview: `${featuredProducts().length} lines currently featured`,
     anchor: "/#catalogue",
   },
   {
     id: "commodities",
     name: "Commodity tabs",
-    fields: "Three crop families, twelve records. Reads from Commodities",
-    preview: "Oilseeds, Pulses, Spices",
+    fields: "Four crop families, sixteen records. Reads from Commodities",
+    preview: commodityGroups.join(" · "),
     anchor: "/#commodities",
-  },
-  {
-    id: "capabilities",
-    name: "Service and support",
-    fields: `${capabilities.length} capabilities, each with a title, a paragraph and an icon`,
-    preview: capabilities.map((capability) => capability.title).join(" · "),
-    anchor: "/#capabilities",
   },
   {
     id: "process",
@@ -79,11 +84,26 @@ const sections = [
     anchor: "/#process",
   },
   {
+    id: "capabilities",
+    name: "Support guarantees",
+    fields: `${capabilities.length} guarantees at the tail of the order sequence, each with a title, a paragraph and an icon`,
+    preview: capabilities.map((capability) => capability.title).join(" · "),
+    anchor: "/#capabilities",
+  },
+  {
     id: "references",
     name: "References",
     fields: `${testimonials.length} quotes with name, role and organisation`,
-    preview: "Placeholder references. Replace with cleared quotes before launch",
+    preview:
+      "Placeholder references. Replace with cleared quotes before launch",
     anchor: "/",
+  },
+  {
+    id: "about",
+    name: "Closing position",
+    fields: "A heading, three paragraphs and one full-width photograph",
+    preview: position.body[0],
+    anchor: "/#about",
   },
   {
     id: "quote",
@@ -125,14 +145,20 @@ export default function AdminPagesPage() {
 
             <div className="min-w-0 flex-1">
               <h2 className="text-[14px] font-medium">{section.name}</h2>
-              <p className="mt-1 text-[12.5px] text-muted-foreground">{section.fields}</p>
+              <p className="mt-1 text-[12.5px] text-muted-foreground">
+                {section.fields}
+              </p>
               <p className="mt-2 line-clamp-1 rounded-sm bg-muted/70 px-2 py-1 text-[11.5px] text-muted-foreground">
                 {section.preview}
               </p>
             </div>
 
             <div className="flex shrink-0 gap-2">
-              <Button variant="outline" size="sm" render={<Link href={section.anchor} />}>
+              <Button
+                variant="outline"
+                size="sm"
+                render={<Link href={section.anchor} />}
+              >
                 Preview
               </Button>
               <Button variant="ghost" size="sm">

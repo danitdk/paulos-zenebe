@@ -32,8 +32,13 @@ export function BrandMark({
           </span>
           {/* The Amharic trading name, set in its own face. Ethiopic is not
               covered by the Latin display font, so without this it would fall
-              back to whatever the operating system happens to ship. */}
-          <span className="mt-1 font-ethiopic text-[10.5px] leading-none text-muted-foreground">
+              back to whatever the operating system happens to ship.
+
+              It steps back with opacity rather than with `muted-foreground`,
+              which is tuned for the paper ground: the footer renders this mark
+              on `--ink`, where that token falls to 2.9:1. Inheriting the current
+              colour clears AA on both grounds. */}
+          <span className="mt-1 font-ethiopic text-[10.5px] leading-none opacity-70">
             ፖል አስመጭ እና ላኪ
           </span>
         </span>
