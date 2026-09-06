@@ -10,7 +10,12 @@ import { cn } from "@/lib/utils"
  *
  * Logos only. Which brand covers which product family is useful information,
  * but it belongs on the product cards and in the catalogue menu, not printed
- * under a logo where it adds nothing a buyer does not already know.
+ * under a logo where it adds nothing a buyer does not already know. The year
+ * is the exception: how long an agreement has run is the thing a buyer is
+ * actually weighing when they read a roster like this.
+ *
+ * The heading is set in plain body type, not as a tracked-out mono cap. The page
+ * had a dozen of those and they had stopped separating anything.
  */
 
 type PlateShape = "square" | "circle" | "rounded" | "rule" | "notch"
@@ -34,18 +39,19 @@ export function PartnerRoster() {
       <div className="frame py-10 md:py-12">
         <h2
           id="partners-heading"
-          className="font-mono text-[11px] tracking-[0.16em] text-muted-foreground uppercase"
+          className="text-[13.5px] text-muted-foreground"
         >
           Manufacturers we represent in Ethiopia
         </h2>
 
-        {/* Column hairlines only appear at `lg`, where the row is genuinely five
-            across. Below that the brands stack and dividers would just add
-            noise, so the grid falls back to vertical spacing alone. */}
+        {/* Column hairlines only appear at `xl`, the first width where five
+            names fit across without truncating. Below that the brands wrap to
+            two rows and dividers would only add noise, so the grid falls back
+            to plain spacing. */}
         <RevealGroup
           as="ul"
           stagger={0.06}
-          className="mt-7 grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-0 lg:gap-y-0 lg:divide-x lg:divide-border"
+          className="mt-7 grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 xl:grid-cols-5 xl:gap-x-0 xl:gap-y-0 xl:divide-x xl:divide-border"
         >
           {partners.map((partner) => {
             const plate = plates[partner.slug]
@@ -53,7 +59,7 @@ export function PartnerRoster() {
               <RevealItem
                 as="li"
                 key={partner.slug}
-                className="flex items-center gap-3 lg:px-6 lg:first:pl-0 lg:last:pr-0"
+                className="flex items-center gap-3 xl:px-6 xl:first:pl-0 xl:last:pr-0"
               >
                 <Monogram initials={plate.initials} shape={plate.shape} />
                 <span className="min-w-0">

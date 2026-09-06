@@ -19,6 +19,10 @@ import { cn } from "@/lib/utils"
  * All seven photographs share one spruce duotone treatment. That is what turns
  * a set of unrelated stock frames into a single catalogue system, and it means
  * the tiles read as a family before any text is read.
+ *
+ * This is now the only place the seven categories are listed. The import panel
+ * that used to sit above it printed the same seven names with the same counts,
+ * one screen earlier.
  */
 
 /**
@@ -42,11 +46,10 @@ export function CatalogBento() {
     <Section id="catalogue">
       <div className="frame">
         <SectionHeading
-          eyebrow="Medical equipment"
           headline="Seven families, installed and serviced by us"
           body="Twenty-nine lines across monitoring, laboratory, imaging, surgical, life support, ward furniture and pharmacy supply. Capital equipment is quoted per project, because the right specification depends on the room it goes into."
         >
-          <CtaLink href="/products">Full catalogue</CtaLink>
+          <CtaLink href="/products">Browse equipment</CtaLink>
         </SectionHeading>
 
         <RevealGroup

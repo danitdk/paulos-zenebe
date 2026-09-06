@@ -35,34 +35,59 @@ export const hero = {
   secondaryCta: { label: "Request a quote", href: "/#quote" },
 } as const
 
-export const about = {
-  headline: "One company, both directions.",
+/**
+ * The loop.
+ *
+ * From the company profile: "The company is mainly supported by its exporter
+ * company to overcome foreign currency problem." In Ethiopia access to hard
+ * currency is the binding constraint on importing anything, so the export desk
+ * is not a second line of business, it is the funding mechanism for the first.
+ * The section built on this copy shows the two directions as two opposing
+ * tracks rather than as two matched panels.
+ */
+export const loop = {
+  headline: "One trade funds the other",
+  body: "Hard currency is the binding constraint on importing anything into Ethiopia. Our coffee and oilseed contracts earn it, and that is what pays for the equipment we bring in. Two directions, one mechanism. That is why we can quote a delivered price and hold it.",
+  outbound:
+    "Coffee, oilseeds, pulses and spices. Bought at origin, graded before loading, and shipped to buyers in North America, Europe, the Gulf and Asia.",
+  inbound:
+    "Diagnostics, imaging, surgical and life-support equipment, plus pharmacy supply. Cleared, delivered and commissioned by us, for hospitals in every region.",
+} as const
+
+/* Figures from the company profile and the published catalogue. Anything the
+   company cannot evidence is left out rather than rounded into a headline, so
+   there is no "customers served" and no uptime percentage here. */
+export const figures = [
+  { value: "2021", label: "Trading since, founded by Paulos Zenebe" },
+  { value: "5", label: "Export markets across four continents" },
+  { value: "29", label: "Medical supply lines in the catalogue" },
+  { value: "16", label: "Commodities shipped from Ethiopian regions" },
+] as const
+
+/**
+ * Closing position. The loop section carries the mechanism and the figures, so
+ * this is only what is left: where the company came from, who it serves, and
+ * where it says it is going.
+ */
+export const position = {
+  headline: "Where this is going",
   body: [
-    "Pole Import and Export started in 2021 exporting coffee and oilseeds. Paulos Zenebe built the import side onto that base, and the order matters: an exporter earns hard currency, and hard currency is what lets anyone bring medical equipment into Ethiopia at all. The export business is what funds the import business.",
-    "That structure is why we can quote a delivered, installed price and hold it. It is also why we stock parts locally instead of asking a hospital to wait on the next foreign exchange allocation. On the export side we supply coffee and oilseeds to buyers in North America, Europe, the Gulf and Asia; on the import side we serve public and specialised hospitals, private clinics, health and educational institutions, and pharmacies in every region of the country.",
-    "The longer objective is to stop importing so much of it. The company intends to move Ethiopia's pharmaceutical and medical equipment market from an import base toward local manufacturing, and to export from there.",
-  ],
-  /* Figures from the company profile and the published catalogue. Anything the
-     company cannot evidence is left out rather than rounded into a headline. */
-  facts: [
-    { value: "2021", label: "Trading since, founded by Paulos Zenebe" },
-    { value: "5", label: "Export markets across four continents" },
-    { value: "29", label: "Medical supply lines in the catalogue" },
-    { value: "16", label: "Commodities shipped from Ethiopian regions" },
+    "Pole Import and Export started in 2021 on the export desk. Paulos Zenebe built the import side onto that base, and the order matters: you cannot bring medical equipment into Ethiopia without hard currency, and an exporter is the one kind of company that earns its own.",
+    "That structure is why we stock parts in Addis instead of asking a hospital to wait on the next foreign exchange allocation, and why we supply public and specialised hospitals, private clinics, health and educational institutions and pharmacies in every region rather than only the capital.",
+    "The longer objective is for the country to import less of this equipment at all. The company intends to move Ethiopia's pharmaceutical and medical equipment market from an import base toward local manufacturing, and to export from there.",
   ],
 } as const
 
+/**
+ * The three guarantees the order sequence below does not already cover.
+ *
+ * "Foreign currency, handled" is now the whole point of the loop section, and
+ * installation, shipping and export inspection are stages in the sequence
+ * itself. Repeating them here as a second list was the page saying the same
+ * thing twice, so what is left is only the support a buyer cannot infer from
+ * the sequence.
+ */
 export const capabilities: Capability[] = [
-  {
-    title: "Foreign currency, handled",
-    body: "Our export earnings cover the currency side of an import. That is the difference between a quoted price that holds and one that moves every time an allocation is delayed, and it is the reason this company can commit to a delivery date at all.",
-    icon: "ExchangeIcon",
-  },
-  {
-    title: "Installation and commissioning",
-    body: "Our engineers uncrate, install and commission on site, then hand over a signed acceptance record. Imaging and anaesthesia installations include the room survey and the gas or shielding checks before the unit is switched on.",
-    icon: "Wrench01Icon",
-  },
   {
     title: "Operator and biomedical training",
     body: "Clinical staff are trained on the unit they will use, and the hospital's biomedical team gets the maintenance walkthrough separately. Training is repeated at no charge when a department turns over.",
@@ -75,13 +100,8 @@ export const capabilities: Capability[] = [
   },
   {
     title: "Nationwide delivery",
-    body: "We deliver into every region of the country, not only Addis Ababa, and to pharmacies and health centres as readily as to specialised hospitals. Remote installations are scheduled with the engineer's travel built into the quote.",
+    body: "We deliver into every region, not only Addis Ababa, and to pharmacies and health centres as readily as to specialised hospitals. Remote installations are scheduled with the engineer's travel built into the quote.",
     icon: "TruckDeliveryIcon",
-  },
-  {
-    title: "Export inspection and shipping",
-    body: "Coffee and commodity lots are cleaned, graded and inspected before loading, and ship with the certificates the destination requires. Contracts are quoted FOB Djibouti or CIF to the buyer's port.",
-    icon: "ShipIcon",
   },
 ]
 

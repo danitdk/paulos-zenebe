@@ -11,8 +11,8 @@ import { imageAlt, images, type ImageKey } from "@/lib/images"
 /**
  * Export commodities.
  *
- * Twelve crops is too many for a flat list and far too many for a spec table
- * with a hairline under every row. They group cleanly into three families, so
+ * Sixteen crops is too many for a flat list and far too many for a spec table
+ * with a hairline under every row. They group cleanly into four families, so
  * the section uses tabs: the buyer picks the family they trade, and each crop
  * becomes a card carrying its origin, season and trade specification.
  *
@@ -24,9 +24,8 @@ export function Commodities() {
     <Section id="commodities">
       <div className="frame">
         <SectionHeading
-          eyebrow="Export commodities"
           headline="Bought by region, graded before loading"
-          body="Twelve crops from the regions that grow them best. Every contract ships against an agreed specification with the inspection certificate the buyer's bank requires."
+          body="Sixteen crops from the regions that grow them best. Every contract ships against an agreed specification with the inspection certificate the buyer's bank requires."
         />
 
         <Reveal className="mt-11 lg:mt-14">
@@ -94,21 +93,27 @@ export function Commodities() {
                             {commodity.capacity}
                           </p>
 
-                          {/* One tinted block for the whole specification. */}
-                          <dl className="mt-auto grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 rounded-sm bg-muted/70 px-3 py-2.5 pt-2.5 text-[11.5px]">
-                            {commodity.spec.map((row) => (
-                              <div key={row.label} className="col-span-2 flex justify-between gap-3">
-                                <dt className="text-muted-foreground">{row.label}</dt>
-                                <dd data-numeric className="text-right">
-                                  {row.value}
-                                </dd>
-                              </div>
-                            ))}
-                          </dl>
-
-                          <p className="mt-3 text-[11px] leading-snug text-muted-foreground">
-                            {commodity.packaging}
-                          </p>
+                          {/* One tinted block for the whole specification, so a
+                              five-line spec reads as a single object rather than
+                              as five bordered rows. Packaging sits in the same
+                              block but outside the list: it is not a spec value,
+                              and a `<dl>` may hold only term and definition
+                              pairs. */}
+                          <div className="mt-auto rounded-sm bg-muted/70 px-3 py-2.5 text-[11.5px]">
+                            <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
+                              {commodity.spec.map((row) => (
+                                <div key={row.label} className="col-span-2 flex justify-between gap-3">
+                                  <dt className="text-muted-foreground">{row.label}</dt>
+                                  <dd data-numeric className="text-right">
+                                    {row.value}
+                                  </dd>
+                                </div>
+                              ))}
+                            </dl>
+                            <p className="mt-1.5 border-t border-border/70 pt-1.5 leading-snug text-muted-foreground">
+                              {commodity.packaging}
+                            </p>
+                          </div>
                         </div>
                       </div>
                     </RevealItem>

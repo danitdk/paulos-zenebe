@@ -101,7 +101,7 @@ export function SiteHeader() {
             : "border-border/70 bg-background"
         )}
       >
-        <div className="frame flex h-16 items-center justify-between gap-6">
+        <div className="frame flex h-16 items-center justify-between gap-4 xl:gap-6">
           <BrandMark />
 
           <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
@@ -161,7 +161,7 @@ export function SiteHeader() {
 }
 
 const navItemClass =
-  "group/nav inline-flex h-9 items-center gap-1.5 rounded-md px-3 text-[14px] font-medium text-muted-foreground transition-colors duration-300 ease-out-expo hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground"
+  "group/nav inline-flex h-9 items-center gap-1.5 rounded-md px-2 text-[13.5px] font-medium whitespace-nowrap text-muted-foreground transition-colors duration-300 ease-out-expo hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground xl:px-3 xl:text-[14px]"
 
 /* -------------------------------------------------------------------------- */
 /*  Mega menu panels                                                          */
@@ -210,7 +210,7 @@ function MedicalPanel() {
             href="/products"
             className="inline-flex items-center gap-1.5 text-[13px] font-medium text-spruce"
           >
-            <span className="link-underline">Full catalogue</span>
+            <span className="link-underline">Browse equipment</span>
             <Icon icon={ArrowRight01Icon} size={14} />
           </Link>
           <Link
@@ -270,7 +270,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
 
   const links = [
     ...primaryNav,
-    { label: "Full catalogue", href: "/products" },
+    { label: "Browse equipment", href: "/products" },
     { label: "Request a quote", href: "/#quote" },
   ]
 

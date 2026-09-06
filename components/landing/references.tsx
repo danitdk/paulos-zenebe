@@ -16,7 +16,7 @@ export function References() {
   const [lead, ...rest] = testimonials
 
   return (
-    <Section tone="paper" size="tight">
+    <Section tone="muted" size="tight">
       <div className="frame">
         <h2 className="sr-only">What our customers say</h2>
 

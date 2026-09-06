@@ -27,6 +27,13 @@ import { image, type ImageKey } from "@/lib/images"
  * The two columns drift at different rates on scroll. That is the whole motion
  * budget for this section, and it is doing real work: the offset is what makes
  * two flat panes read as two separate planes.
+ *
+ * Display scale is set against the panel width rather than picked first. The
+ * headline is two fixed lines of copy, so the only correct size at a given
+ * breakpoint is the largest one that still fits the longest line on one line.
+ * That is why the scale steps DOWN at `lg`: the columns arrive there and the
+ * type panel loses a third of its width in one jump. The panel takes back what
+ * it can, which is why the columns run at 0.78fr rather than even.
  */
 export function Hero() {
   const ref = React.useRef<HTMLElement>(null)
@@ -44,19 +51,19 @@ export function Hero() {
 
   return (
     <section ref={ref} className="relative isolate">
-      <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.92fr)]">
+      <div className="grid lg:grid-cols-[minmax(0,1.22fr)_minmax(0,0.78fr)]">
         {/* Type panel. The left padding resolves to the content frame's gutter
             on wide viewports, so the headline lines up with every section below
             it even though the section itself is full-bleed. */}
         <div
           className={[
-            "flex items-center px-5 pt-14 pb-16 md:px-10 md:pt-16",
-            "lg:py-24 lg:pr-14",
+            "flex items-center px-5 pt-12 pb-16 md:px-10 md:pt-14",
+            "lg:py-20 lg:pr-16",
             "lg:pl-[max(2.5rem,calc((100vw-var(--container-page))/2+2.5rem))]",
           ].join(" ")}
         >
-          <div className="max-w-[34rem]">
-            <h1 className="font-display text-[2.15rem] leading-[1.06] font-extrabold tracking-[-0.035em] sm:text-[2.6rem] lg:text-[3rem]">
+          <div className="max-w-[40rem]">
+            <h1 className="font-display text-[clamp(1.4rem,7.2vw,3rem)] leading-[1.0] font-extrabold tracking-[-0.042em] sm:text-[3rem] md:text-[3.4rem] lg:text-[2.7rem] xl:text-[3.3rem]">
               <RevealLines lines={hero.headline} delay={0.08} />
             </h1>
 
@@ -64,7 +71,7 @@ export function Hero() {
               initial={reduce ? false : { opacity: 0, transform: "translateY(14px)" }}
               animate={{ opacity: 1, transform: "translateY(0px)" }}
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.34 }}
-              className="mt-6 max-w-[32rem] text-[16.5px] leading-relaxed text-muted-foreground"
+              className="mt-7 max-w-[34rem] text-[17px] leading-relaxed text-muted-foreground"
             >
               {hero.subtext}
             </motion.p>
@@ -90,13 +97,13 @@ export function Hero() {
             imageKey="heroColumnAgri"
             drift={agriDrift}
             priority
-            sizes="(min-width: 1024px) 23vw, 50vw"
+            sizes="(min-width: 1024px) 21vw, 50vw"
           />
           <HeroColumn
             imageKey="heroColumnMedical"
             drift={medicalDrift}
             priority
-            sizes="(min-width: 1024px) 23vw, 50vw"
+            sizes="(min-width: 1024px) 21vw, 50vw"
             className="border-l border-border"
           />
         </div>
@@ -125,8 +132,8 @@ function HeroColumn({
     <div
       className={[
         "relative overflow-clip",
-        "aspect-[3/4] sm:aspect-[4/5]",
-        "lg:aspect-auto lg:min-h-[clamp(28rem,66vh,42rem)]",
+        "aspect-[3/4] sm:aspect-[1/1] md:aspect-[5/4]",
+        "lg:aspect-auto lg:min-h-[clamp(30rem,72vh,45rem)]",
         className ?? "",
       ].join(" ")}
     >

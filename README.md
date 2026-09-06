@@ -87,10 +87,25 @@ dual-axis charts.
 
 ## Accessibility
 
-Scanned with axe (WCAG 2.1 and 2.2 AA) across all fourteen routes in both light
-and dark: no violations. Every form control has a label above it, helper text
-in the markup and errors below the field. Forms carry real idle, submitting,
-error and success states.
+Scanned with axe (WCAG 2.1 and 2.2 AA) in both light and dark: no violations on
+the landing page, the catalogue index or a product page. The remaining routes
+have not been rescanned since the landing page rebuild. Every form control has a
+label above it, helper text in the markup and errors below the field. Forms carry
+real idle, submitting, error and success states.
+
+Two defects found during that rebuild are worth knowing about, because both were
+invisible to a default axe run:
+
+- The scroll-reveal primitives render on the server with `useReducedMotion()`
+  false, so the static HTML carries the hidden start state. Dropping the
+  animation props after hydration did not clear it, which left every staggered
+  item, and the entire hero headline, permanently invisible to anyone browsing
+  with reduced motion on. The reduce branches now pair `initial={false}` with an
+  explicit resting target.
+- The brand mark set its Amharic line in `muted-foreground`, which is tuned for
+  the paper ground. The footer renders that mark on `--ink`, where the token
+  falls to 2.9:1. It now steps back with opacity and inherits the current
+  colour, so it clears AA on both grounds.
 
 ## Before this goes live
 

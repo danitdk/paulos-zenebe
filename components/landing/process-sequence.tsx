@@ -2,25 +2,34 @@
 
 import * as React from "react"
 import Image from "next/image"
+import * as icons from "@hugeicons/core-free-icons"
+import type { IconSvgElement } from "@hugeicons/react"
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react"
 
-import { Reveal } from "@/components/motion/reveal"
+import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal"
+import { Icon } from "@/components/site/icon"
 import { Section, SectionHeading } from "@/components/site/section"
-import { processSteps } from "@/lib/data/content"
+import { capabilities, processSteps } from "@/lib/data/content"
 import { imageAlt, images, type ImageKey } from "@/lib/images"
 import type { ProcessStep } from "@/lib/data/types"
 
 /**
- * How an order runs, as a sticky stack. This is the only pinned sequence on the
- * page, and it earns the pin: the five stages are an ordered narrative, so
- * holding each one in place while the next arrives is the layout doing the
- * storytelling rather than decorating it.
+ * How an order runs, as a sticky stack, with the support guarantees attached to
+ * its tail.
+ *
+ * Service used to be its own section above this one, and it repeated the stack:
+ * "installation and commissioning" is stage four, "export inspection and
+ * shipping" is stages one and three, and "foreign currency, handled" is the
+ * entire loop section. Only three guarantees were not already being made
+ * somewhere else on the page, so only three are made here, and they sit at the
+ * end of the sequence where a buyer is asking what happens after the last
+ * stage. They keep `id="capabilities"`, so the nav link and the product-page
+ * link both still land on them.
  *
  * Pinning is CSS `position: sticky`. No scroll library pins anything, no
  * element is measured on the main thread, and there is no plugin to clean up.
  * The only JavaScript is `useScroll` feeding two GPU-composited properties per
- * card, which is what makes the outgoing card recede instead of simply being
- * covered.
+ * card, which is what makes the outgoing card recede instead of being covered.
  *
  * Steps are labelled by their verb. No "Stage 1 of 5" numbering: the verb is
  * the label, and the stack position already carries the order.
@@ -37,7 +46,6 @@ export function ProcessSequence() {
     <Section id="process" tone="ink" className="overflow-clip">
       <div className="frame">
         <SectionHeading
-          eyebrow="How an order runs"
           headline="Five stages, and we are accountable for all of them"
           body="From the first site visit to the fifth year of service. Nothing here is subcontracted to a third party who will not answer the phone."
           tone="ink"
@@ -66,6 +74,8 @@ export function ProcessSequence() {
           />
         ))}
       </div>
+
+      <Guarantees />
     </Section>
   )
 }
@@ -112,7 +122,7 @@ function StackCard({
         className="mb-4 grid overflow-clip rounded-lg bg-card text-card-foreground shadow-floating ring-1 ring-border lg:mb-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)]"
       >
         <div className="flex flex-col justify-center gap-5 p-7 md:p-10 lg:p-12">
-          <p className="font-mono text-[11px] tracking-[0.2em] text-spruce uppercase">
+          <p className="font-display text-[13.5px] font-bold tracking-[-0.01em] text-spruce">
             {step.label}
           </p>
           <h3 className="max-w-[22ch] font-display text-[1.6rem] leading-[1.12] font-extrabold tracking-[-0.03em] lg:text-[2rem]">
@@ -134,6 +144,60 @@ function StackCard({
           />
         </div>
       </motion.article>
+    </div>
+  )
+}
+
+/**
+ * What the stack does not cover. Three items, no card containers and no
+ * dividers: elevation would imply a hierarchy between them that does not exist,
+ * and a hairline under each row is what turns a short list into a table.
+ */
+function Guarantees() {
+  return (
+    <div
+      id="capabilities"
+      className="frame mt-16 lg:mt-24"
+      style={{ scrollMarginTop: "6rem" }}
+    >
+      <div className="h-px w-full bg-[var(--ink-hairline)]" />
+
+      <Reveal className="mt-12">
+        <h3 className="max-w-[24ch] font-display text-[1.5rem] leading-[1.1] font-extrabold tracking-[-0.03em] lg:text-[1.9rem]">
+          What carries on after the fifth stage
+        </h3>
+      </Reveal>
+
+      <RevealGroup
+        stagger={0.07}
+        className="mt-11 grid gap-x-10 gap-y-10 md:grid-cols-3"
+      >
+        {capabilities.map((capability) => {
+          // Icon names live in the data so the copy and its glyph stay
+          // together; the lookup is resolved here rather than in the data.
+          const glyph = (icons as unknown as Record<string, IconSvgElement>)[
+            capability.icon
+          ]
+
+          return (
+            <RevealItem key={capability.title}>
+              {glyph ? (
+                <Icon
+                  icon={glyph}
+                  size={22}
+                  className="text-[var(--spruce-bright)]"
+                />
+              ) : null}
+              <h4 className="mt-4 font-display text-[17px] leading-snug font-bold tracking-[-0.02em]">
+                {capability.title}
+              </h4>
+              <p className="mt-2.5 text-[14.5px] leading-relaxed text-[var(--ink-muted)]">
+                {capability.body}
+              </p>
+            </RevealItem>
+          )
+        })}
+      </RevealGroup>
     </div>
   )
 }
