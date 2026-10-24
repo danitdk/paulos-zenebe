@@ -7,7 +7,7 @@ import { DemoDataNotice } from "@/components/admin/bits"
 import { Icon } from "@/components/site/icon"
 import { Button } from "@/components/ui/button"
 import { formatBytes, formatDate, media } from "@/lib/data/admin"
-import { images, type ImageKey } from "@/lib/images"
+import { resolveImage } from "@/lib/images"
 
 export const metadata: Metadata = { title: "Media" }
 
@@ -47,20 +47,24 @@ export default function AdminMediaPage() {
       </p>
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {media.map((asset) => (
-          <figure
-            key={asset.id}
-            className="group/asset flex flex-col overflow-clip rounded-lg bg-card ring-1 ring-border transition-[transform,box-shadow] duration-500 ease-spatial hover:-translate-y-[2px] hover:shadow-ambient"
-          >
-            <div className="relative aspect-[4/3] bg-muted">
-              <Image
-                src={images[asset.image as ImageKey]}
-                alt=""
-                fill
-                sizes="(min-width: 1280px) 22vw, (min-width: 640px) 45vw, 100vw"
-                className="object-cover"
-              />
-            </div>
+        {media.map((asset) => {
+          const resolved = resolveImage(asset.image, asset.filename)
+          return (
+            <figure
+              key={asset.id}
+              className="group/asset flex flex-col overflow-clip rounded-lg bg-card ring-1 ring-border transition-[transform,box-shadow] duration-500 ease-spatial hover:-translate-y-[2px] hover:shadow-ambient"
+            >
+              <div className="relative aspect-[4/3] bg-muted">
+                <Image
+                  src={resolved.src}
+                  alt={asset.filename}
+                  fill
+                  sizes="(min-width: 1280px) 22vw, (min-width: 640px) 45vw, 100vw"
+                  placeholder={resolved.placeholder}
+                  blurDataURL={resolved.blurDataURL}
+                  className="object-cover"
+                />
+              </div>
 
             <figcaption className="flex flex-1 flex-col gap-2 p-3.5">
               <p className="truncate font-mono text-[11.5px]">{asset.filename}</p>
@@ -99,7 +103,8 @@ export default function AdminMediaPage() {
               </div>
             </figcaption>
           </figure>
-        ))}
+          )
+        })}
       </div>
     </>
   )

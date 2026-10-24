@@ -92,9 +92,58 @@ export const images = {
   processShip,
   processInstall,
   processService,
+
+  // Public path aliases for images located in /public
+  "/img/cat-monitors.webp": catMonitors,
+  "/img/cat-laboratory.webp": catLaboratory,
+  "/img/cat-imaging.webp": catImaging,
+  "/img/cat-surgical.webp": catSurgical,
+  "/img/cat-lifesupport.webp": catLifeSupport,
+  "/img/cat-furniture.webp": catFurniture,
+  "/img/cat-pharma.webp": catPharma,
+  "/img/product-couch.webp": productCouch,
+  "/img/service-lab.webp": serviceLab,
+  "/img/cleanroom.webp": cleanroom,
 } as const
 
 export type ImageKey = keyof typeof images
+
+/**
+ * Public folder paths to ImageKey mapping.
+ */
+export const imagePaths: Record<string, ImageKey> = {
+  "/img/cat-monitors.webp": "catMonitors",
+  "/img/cat-laboratory.webp": "catLaboratory",
+  "/img/cat-imaging.webp": "catImaging",
+  "/img/cat-surgical.webp": "catSurgical",
+  "/img/cat-lifesupport.webp": "catLifeSupport",
+  "/img/cat-furniture.webp": "catFurniture",
+  "/img/cat-pharma.webp": "catPharma",
+  "/img/product-couch.webp": "productCouch",
+  "/img/service-lab.webp": "serviceLab",
+  "/img/cleanroom.webp": "cleanroom",
+  "/img/coffee-beans.webp": "coffeeBeans",
+  "/img/coffee-cherries.webp": "coffeeCherries",
+  "/img/coffee-drying.webp": "coffeeDrying",
+  "/img/coffee-sorting.webp": "coffeeSorting",
+  "/img/coffee-warehouse.webp": "coffeeWarehouse",
+  "/img/division-agri.webp": "divisionAgri",
+  "/img/division-medical.webp": "divisionMedical",
+  "/img/field-plough.webp": "fieldPlough",
+  "/img/field-sesame.webp": "fieldSesame",
+  "/img/harvest.webp": "harvest",
+  "/img/hero-column-agri.webp": "heroColumnAgri",
+  "/img/hero-column-medical.webp": "heroColumnMedical",
+  "/img/hero-theatre.webp": "heroTheatre",
+  "/img/logistics-port.webp": "logisticsPort",
+  "/img/oilseeds-sesame.webp": "oilseedsSesame",
+  "/img/pulses-chickpea.webp": "pulsesChickpea",
+  "/img/spices-cardamom.webp": "spicesCardamom",
+  "/img/spices-ginger.webp": "spicesGinger",
+  "/img/spices-turmeric.webp": "spicesTurmeric",
+  "/img/warehouse-grain.webp": "warehouseGrain",
+  "/img/warehouse-store.webp": "warehouseStore",
+}
 
 /**
  * Alt text lives with the registry rather than at each call site, so the same
@@ -140,8 +189,60 @@ export const imageAlt: Record<ImageKey, string> = {
   processShip: "Container gantry cranes at a shipping port",
   processInstall: "A laboratory worker at a microscope",
   processService: "The control panel and breathing circuit of a mechanical ventilator",
+
+  // Public path aliases
+  "/img/cat-monitors.webp": "The screen and controls of a bedside patient monitor",
+  "/img/cat-laboratory.webp": "A clinical chemistry analyser on a laboratory bench",
+  "/img/cat-imaging.webp": "The gantry and patient table of a medical imaging scanner",
+  "/img/cat-surgical.webp": "An operating theatre prepared with table, lights and equipment trolleys",
+  "/img/cat-lifesupport.webp": "The control panel and breathing circuit of a mechanical ventilator",
+  "/img/cat-furniture.webp": "A hospital recovery bay with trolleys and bedside equipment",
+  "/img/cat-pharma.webp": "Blood sample tubes loaded into a laboratory centrifuge",
+  "/img/product-couch.webp": "A three-section examination couch on a height-adjustable base",
+  "/img/service-lab.webp": "A laboratory worker at a microscope in a district laboratory",
+  "/img/cleanroom.webp": "A laboratory cleanroom with a biological safety cabinet",
 }
 
 export function image(key: ImageKey) {
   return { src: images[key], alt: imageAlt[key] }
 }
+
+/**
+ * Resolves any image key, public path (e.g. "/img/cat-monitors.webp"),
+ * or custom public URL to a Next.js-compatible Image src, alt, and blur placeholder.
+ */
+export function resolveImage(keyOrPath: string, fallbackAlt = ""): {
+  src: any
+  alt: string
+  blurDataURL?: string
+  placeholder?: "blur" | "empty"
+} {
+  if (keyOrPath in images) {
+    const key = keyOrPath as ImageKey
+    const staticImg: any = images[key]
+    return {
+      src: staticImg,
+      alt: imageAlt[key] || fallbackAlt,
+      blurDataURL: staticImg?.blurDataURL,
+      placeholder: staticImg?.blurDataURL ? "blur" : "empty",
+    }
+  }
+
+  const mappedKey = imagePaths[keyOrPath]
+  if (mappedKey && mappedKey in images) {
+    const staticImg: any = images[mappedKey]
+    return {
+      src: staticImg,
+      alt: imageAlt[mappedKey] || fallbackAlt,
+      blurDataURL: staticImg?.blurDataURL,
+      placeholder: staticImg?.blurDataURL ? "blur" : "empty",
+    }
+  }
+
+  return {
+    src: keyOrPath,
+    alt: fallbackAlt,
+    placeholder: "empty",
+  }
+}
+

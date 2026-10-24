@@ -8,7 +8,7 @@ import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons"
 import { Icon } from "@/components/site/icon"
 import { Section, SectionHeading } from "@/components/site/section"
 import { availabilityLabel, featuredProducts } from "@/lib/data/catalog"
-import { imageAlt, images, type ImageKey } from "@/lib/images"
+import { resolveImage } from "@/lib/images"
 import { cn } from "@/lib/utils"
 import type { Product } from "@/lib/data/types"
 
@@ -128,7 +128,7 @@ function RailButton({
 }
 
 function ProductCard({ product }: { product: Product }) {
-  const key = product.image as ImageKey
+  const resolved = resolveImage(product.image, `${product.brand} ${product.name}`)
 
   return (
     <article
@@ -141,11 +141,12 @@ function ProductCard({ product }: { product: Product }) {
       >
         <div className="bezel-core relative aspect-[4/3] overflow-clip">
           <Image
-            src={images[key]}
-            alt={imageAlt[key]}
+            src={resolved.src}
+            alt={resolved.alt || `${product.brand} ${product.name}`}
             fill
             sizes="19rem"
-            placeholder="blur"
+            placeholder={resolved.placeholder}
+            blurDataURL={resolved.blurDataURL}
             className="object-cover transition-transform duration-[900ms] ease-spatial group-hover/card:scale-[1.05]"
           />
         </div>

@@ -10,7 +10,7 @@ import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal"
 import { Icon } from "@/components/site/icon"
 import { Section, SectionHeading } from "@/components/site/section"
 import { capabilities, processSteps } from "@/lib/data/content"
-import { imageAlt, images, type ImageKey } from "@/lib/images"
+import { resolveImage } from "@/lib/images"
 import type { ProcessStep } from "@/lib/data/types"
 
 /**
@@ -104,7 +104,7 @@ function StackCard({
   const opacity = useTransform(scrollYProgress, [0, 0.7, 1], [1, 0.8, 0.35])
 
   const isLast = index === total - 1
-  const key = step.image as ImageKey
+  const resolved = resolveImage(step.image, step.headline)
 
   return (
     <div
@@ -133,13 +133,14 @@ function StackCard({
           </p>
         </div>
 
-        <div className="relative order-first aspect-[16/10] lg:order-last lg:aspect-auto lg:min-h-[22rem]">
+        <div className="relative order-first aspect-[16/10] overflow-hidden lg:order-last lg:aspect-auto lg:min-h-[22rem]">
           <Image
-            src={images[key]}
-            alt={imageAlt[key]}
+            src={resolved.src}
+            alt={resolved.alt || step.headline}
             fill
             sizes="(min-width: 1024px) 40vw, 100vw"
-            placeholder="blur"
+            placeholder={resolved.placeholder}
+            blurDataURL={resolved.blurDataURL}
             className="object-cover"
           />
         </div>

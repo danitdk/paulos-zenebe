@@ -15,7 +15,7 @@ import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal"
 import { Icon } from "@/components/site/icon"
 import { cn } from "@/lib/utils"
 import { figures, loop } from "@/lib/data/content"
-import { imageAlt, images, type ImageKey } from "@/lib/images"
+import { resolveImage, type ImageKey } from "@/lib/images"
 
 /**
  * The loop.
@@ -168,25 +168,29 @@ function Track({
         style={reduce ? { transform: "translateX(-6%)" } : { x: drift }}
         className="flex min-w-max gap-3 will-change-transform"
       >
-        {keys.map((key) => (
-          <div
-            key={key}
-            className={cn(
-              "relative w-[52vw] shrink-0 overflow-clip rounded-lg sm:w-[34vw]",
-              ratio,
-              width
-            )}
-          >
-            <Image
-              src={images[key]}
-              alt={imageAlt[key]}
-              fill
-              sizes="(min-width: 1024px) 30vw, (min-width: 640px) 34vw, 52vw"
-              placeholder="blur"
-              className="object-cover"
-            />
-          </div>
-        ))}
+        {keys.map((key) => {
+          const resolved = resolveImage(key)
+          return (
+            <div
+              key={key}
+              className={cn(
+                "relative w-[52vw] shrink-0 overflow-clip rounded-lg sm:w-[34vw]",
+                ratio,
+                width
+              )}
+            >
+              <Image
+                src={resolved.src}
+                alt={resolved.alt}
+                fill
+                sizes="(min-width: 1024px) 30vw, (min-width: 640px) 34vw, 52vw"
+                placeholder={resolved.placeholder}
+                blurDataURL={resolved.blurDataURL}
+                className="object-cover"
+              />
+            </div>
+          )
+        })}
       </motion.div>
     </div>
   )

@@ -8,7 +8,7 @@ import { EmptyState } from "@/components/admin/bits"
 import { DataTable, type AdminColumn } from "@/components/admin/data-table"
 import { Button } from "@/components/ui/button"
 import { availabilityLabel, categories } from "@/lib/data/catalog"
-import { images, type ImageKey } from "@/lib/images"
+import { resolveImage } from "@/lib/images"
 import { cn } from "@/lib/utils"
 import type { Product } from "@/lib/data/types"
 
@@ -37,25 +37,30 @@ export function ProductsTable({ products }: { products: Product[] }) {
         id: "name",
         header: "Line",
         accessorFn: (row) => `${row.name} ${row.brand} ${row.model}`,
-        cell: ({ row }) => (
-          <div className="flex min-w-0 items-center gap-3">
-            <span className="relative size-9 shrink-0 overflow-clip rounded-sm ring-1 ring-border">
-              <Image
-                src={images[row.original.image as ImageKey]}
-                alt=""
-                fill
-                sizes="36px"
-                className="object-cover"
-              />
-            </span>
-            <span className="min-w-0">
-              <span className="block truncate font-medium">{row.original.name}</span>
-              <span className="mt-0.5 block truncate font-mono text-[11px] text-muted-foreground">
-                {row.original.brand} · {row.original.model}
+        cell: ({ row }) => {
+          const resolved = resolveImage(row.original.image, row.original.name)
+          return (
+            <div className="flex min-w-0 items-center gap-3">
+              <span className="relative size-9 shrink-0 overflow-clip rounded-sm ring-1 ring-border">
+                <Image
+                  src={resolved.src}
+                  alt={row.original.name}
+                  fill
+                  sizes="36px"
+                  placeholder={resolved.placeholder}
+                  blurDataURL={resolved.blurDataURL}
+                  className="object-cover"
+                />
               </span>
-            </span>
-          </div>
-        ),
+              <span className="min-w-0">
+                <span className="block truncate font-medium">{row.original.name}</span>
+                <span className="mt-0.5 block truncate font-mono text-[11px] text-muted-foreground">
+                  {row.original.brand} · {row.original.model}
+                </span>
+              </span>
+            </div>
+          )
+        },
       },
       {
         id: "category",

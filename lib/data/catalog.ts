@@ -61,49 +61,49 @@ export const categories: ProductCategory[] = [
     slug: "monitors",
     name: "Monitoring and infusion",
     blurb: "Bedside and transport monitoring, plus volumetric and syringe infusion.",
-    image: "catMonitors",
+    image: "/img/cat-monitors.webp",
     productCount: 5,
   },
   {
     slug: "laboratory",
     name: "Laboratory",
     blurb: "Haematology, chemistry, electrolyte, hormone and urine analysis benches.",
-    image: "catLaboratory",
+    image: "/img/cat-laboratory.webp",
     productCount: 6,
   },
   {
     slug: "imaging",
     name: "Imaging",
     blurb: "Radiography, mammography, ultrasound and mobile C-arm systems.",
-    image: "catImaging",
+    image: "/img/cat-imaging.webp",
     productCount: 4,
   },
   {
     slug: "surgical",
     name: "Surgical",
     blurb: "Anesthesia delivery, electrosurgery, operating tables and theatre lighting.",
-    image: "catSurgical",
+    image: "/img/cat-surgical.webp",
     productCount: 4,
   },
   {
     slug: "life-support",
     name: "Life support",
     blurb: "Adult and paediatric ventilation and enteral feeding systems.",
-    image: "catLifeSupport",
+    image: "/img/cat-lifesupport.webp",
     productCount: 3,
   },
   {
     slug: "hospital-furniture",
     name: "Hospital furniture",
     blurb: "Ward beds, examination and delivery couches, stretchers and trolleys.",
-    image: "catFurniture",
+    image: "/img/cat-furniture.webp",
     productCount: 4,
   },
   {
     slug: "pharmaceuticals",
     name: "Pharmaceuticals and diagnostics",
     blurb: "Rapid diagnostic kits, reagents and pharmacy supply for clinics and pharmacies.",
-    image: "catPharma",
+    image: "/img/cat-pharma.webp",
     productCount: 3,
   },
 ]
@@ -122,7 +122,7 @@ export const products: Product[] = [
       "A ward and recovery-room monitor sized for general wards rather than intensive care. It tracks ECG, respiration, SpO2, non-invasive blood pressure, pulse rate and dual-channel temperature, and holds seventy-two hours of full trend data so a ward round can review overnight events without a central station.",
       "The unit runs from mains or its internal battery, which matters on sites where the grid drops during the rainy season. Alarm limits survive a power interruption, and the display returns to the same patient profile on restart.",
     ],
-    image: "catMonitors",
+    image: "/img/cat-monitors.webp",
     availability: "in-stock",
     leadTimeDays: 5,
     specs: [
@@ -153,7 +153,7 @@ export const products: Product[] = [
       "A sealed, handle-mounted monitor for moving patients between theatre, imaging and the ward. It carries the same parameter set as the bedside unit in a housing rated for wipe-down cleaning and rough handling.",
       "Six hours of battery runtime covers a district referral journey. The screen switches to a high-contrast layout that stays readable in direct sunlight.",
     ],
-    image: "catMonitors",
+    image: "/img/cat-monitors.webp",
     availability: "in-stock",
     leadTimeDays: 7,
     specs: [
@@ -183,7 +183,7 @@ export const products: Product[] = [
       "A clinic-grade electrocardiograph that acquires all twelve leads simultaneously and prints six channels on thermal paper. On-board measurement and interpretation gives a general practitioner a first read before referral.",
       "Records can be stored internally or exported to a PC, which suits sites that are part way through digitising records.",
     ],
-    image: "catMonitors",
+    image: "/img/cat-monitors.webp",
     availability: "in-stock",
     leadTimeDays: 5,
     specs: [
@@ -213,7 +213,7 @@ export const products: Product[] = [
       "A general-purpose infusion pump for ward and theatre use, covering flow rates from a neonatal trickle up to rapid fluid replacement. Occlusion pressure is adjustable so the alarm suits the line in use rather than a fixed factory setting.",
       "Pumps stack three high on a single pole clamp, which keeps a multi-line bedside tidy.",
     ],
-    image: "catMonitors",
+    image: "/img/cat-monitors.webp",
     availability: "lead-time",
     leadTimeDays: 21,
     specs: [
@@ -238,7 +238,7 @@ export const products: Product[] = [
       "Two syringe channels in one chassis, each independently programmed, for anaesthesia and intensive care where two agents run together. The pump recognises common syringe brands and sizes and sets the plunger force accordingly.",
       "A bolus function with a recorded dose history supports theatre documentation.",
     ],
-    image: "catMonitors",
+    image: "/img/cat-monitors.webp",
     availability: "lead-time",
     leadTimeDays: 21,
     specs: [
@@ -266,7 +266,7 @@ export const products: Product[] = [
       "Reagent consumption per test is low, which is the number that decides the running cost once the machine is installed. Closed-vial sampling reduces handling for staff.",
       "We hold reagents and the common wear parts in Addis Ababa, so a consumable order does not wait on an import cycle.",
     ],
-    image: "catLaboratory",
+    image: "/img/cat-laboratory.webp",
     availability: "in-stock",
     leadTimeDays: 10,
     specs: [
@@ -297,7 +297,7 @@ export const products: Product[] = [
       "A photometric chemistry bench for liver, renal, lipid and glucose panels. Two hundred tests an hour clears a busy outpatient list, and the refrigerated reagent tray keeps open reagents stable across a full working day.",
       "Method parameters are open, so an existing laboratory protocol can be entered rather than worked around.",
     ],
-    image: "catLaboratory",
+    image: "/img/cat-laboratory.webp",
     availability: "lead-time",
     leadTimeDays: 30,
     specs: [
@@ -326,7 +326,7 @@ export const products: Product[] = [
       "An ion-selective electrode analyser for the panel that emergency and dialysis units need back inside minutes. Results in about a minute from a hundred microlitres of serum, plasma or whole blood.",
       "Electrodes are replaced individually, so a single failing channel does not take the instrument out of service.",
     ],
-    image: "catLaboratory",
+    image: "/img/cat-laboratory.webp",
     availability: "in-stock",
     leadTimeDays: 14,
     specs: [
@@ -351,7 +351,7 @@ export const products: Product[] = [
       "A semi-automatic strip reader that removes the visual-comparison step from routine urinalysis. Eleven parameters, a hundred and twenty strips an hour, and a printed result that goes straight into the patient file.",
       "Small enough for a screening room rather than only the main laboratory bench.",
     ],
-    image: "catLaboratory",
+    image: "/img/cat-laboratory.webp",
     availability: "in-stock",
     leadTimeDays: 7,
     specs: [
@@ -376,7 +376,7 @@ export const products: Product[] = [
       "A chemiluminescence immunoassay analyser for the hormone and marker work that currently leaves most district hospitals as a referred sample. Bringing it in-house shortens a diagnostic pathway by days.",
       "Assay kits are barcoded, and the instrument reads lot calibration from the pack rather than relying on manual entry.",
     ],
-    image: "catLaboratory",
+    image: "/img/cat-laboratory.webp",
     availability: "indent-order",
     leadTimeDays: 60,
     specs: [
@@ -406,7 +406,7 @@ export const products: Product[] = [
       "A teaching and routine-diagnostic microscope with four achromatic objectives and LED illumination. The LED path removes the halogen bulb as a consumable, which is the part that usually strands a rural laboratory.",
       "Supplied with a dust cover and immersion oil, and the mechanical stage is rated for continuous daily use rather than occasional teaching.",
     ],
-    image: "microscope",
+    image: "/img/service-lab.webp",
     availability: "in-stock",
     leadTimeDays: 5,
     specs: [
@@ -434,7 +434,7 @@ export const products: Product[] = [
       "The five-hundred milliampere generator covers chest, abdomen, skeletal and paediatric technique across a district hospital's full referral range.",
       "Installation includes room survey, lead-shielding verification against the room drawings, and radiographer training on the new exposure charts.",
     ],
-    image: "catImaging",
+    image: "/img/cat-imaging.webp",
     availability: "indent-order",
     leadTimeDays: 90,
     specs: [
@@ -464,7 +464,7 @@ export const products: Product[] = [
       "A general-purpose colour doppler system for obstetrics, abdominal and vascular work. Three probes cover the range a district hospital actually scans, and the trolley moves between the antenatal clinic and the ward.",
       "Measurement packages for obstetric dating and cardiac output are pre-loaded, and reports export as PDF for the patient file.",
     ],
-    image: "catImaging",
+    image: "/img/cat-imaging.webp",
     availability: "lead-time",
     leadTimeDays: 45,
     specs: [
@@ -494,7 +494,7 @@ export const products: Product[] = [
       "A mobile fluoroscopy unit for orthopaedic reduction, pinning and general theatre guidance. The nine-inch intensifier and motorised orbital movement cover the working range of a general operating theatre.",
       "Dose is held down by pulsed fluoroscopy and last-image hold, which matters when a case runs long.",
     ],
-    image: "catImaging",
+    image: "/img/cat-imaging.webp",
     availability: "indent-order",
     leadTimeDays: 90,
     specs: [
@@ -524,7 +524,7 @@ export const products: Product[] = [
       "A full-field digital mammography unit for screening and diagnostic work. Automatic exposure control adapts to breast density, which is what keeps repeat rates down in a screening programme.",
       "The gantry accepts a stereotactic biopsy attachment, so a service can add intervention later without replacing the system.",
     ],
-    image: "catImaging",
+    image: "/img/cat-imaging.webp",
     availability: "indent-order",
     leadTimeDays: 120,
     specs: [
@@ -556,7 +556,7 @@ export const products: Product[] = [
       "The integrated ventilator and monitoring mean an anaesthetist is not assembling a workstation from separate pieces, which is where most theatre alarms and disconnections originate.",
       "Commissioning includes a full pipeline and leak check against the theatre's own gas supply, plus a maintenance briefing for the biomedical team.",
     ],
-    image: "catSurgical",
+    image: "/img/cat-surgical.webp",
     availability: "lead-time",
     leadTimeDays: 60,
     specs: [
@@ -588,7 +588,7 @@ export const products: Product[] = [
       "A general-surgery diathermy generator with monopolar cut, blend and coagulation plus bipolar modes. Return-electrode contact-quality monitoring stops the case before a burn rather than after it.",
       "Output is held constant against changing tissue impedance, so the surgeon's setting behaves the same at the start and end of a long dissection.",
     ],
-    image: "catSurgical",
+    image: "/img/cat-surgical.webp",
     availability: "in-stock",
     leadTimeDays: 14,
     specs: [
@@ -613,7 +613,7 @@ export const products: Product[] = [
       "A general operating table with electro-hydraulic height, trend, lateral tilt and back-section control from a handset, and a mechanical override for a power failure mid-case.",
       "The carbon-fibre tabletop is radiolucent along its full length, so a C-arm can work without repositioning the patient.",
     ],
-    image: "catSurgical",
+    image: "/img/cat-surgical.webp",
     availability: "lead-time",
     leadTimeDays: 45,
     specs: [
@@ -643,7 +643,7 @@ export const products: Product[] = [
       "A twin-dome ceiling operating light with adjustable field size and colour temperature. LED emitters run cool, which keeps the surgeon's field comfortable through a long case and removes bulb replacement from theatre downtime.",
       "Ceiling mounting is quoted after a structural check of the slab, and the arm reach is specified against the theatre drawings.",
     ],
-    image: "catSurgical",
+    image: "/img/cat-surgical.webp",
     availability: "lead-time",
     leadTimeDays: 45,
     specs: [
@@ -676,7 +676,7 @@ export const products: Product[] = [
       "Volume, pressure, SIMV, CPAP and non-invasive modes are all present, with automatic leak compensation for mask ventilation.",
       "Ninety minutes of internal battery covers a generator changeover or an intra-hospital transfer.",
     ],
-    image: "catLifeSupport",
+    image: "/img/cat-lifesupport.webp",
     availability: "lead-time",
     leadTimeDays: 45,
     specs: [
@@ -708,7 +708,7 @@ export const products: Product[] = [
       "A compact ventilator for referral transport, where the alternative is usually hand ventilation for several hours. Runs from a cylinder and internal battery with no external power or air supply.",
       "Controls are deliberately few and physical, so settings can be changed in a moving vehicle without navigating a menu.",
     ],
-    image: "catLifeSupport",
+    image: "/img/cat-lifesupport.webp",
     availability: "lead-time",
     leadTimeDays: 30,
     specs: [
@@ -733,7 +733,7 @@ export const products: Product[] = [
       "A dedicated enteral feeding pump for intensive care and long-stay wards. Setting a dose target rather than a rate makes a nursing handover unambiguous, and the pump stops itself at the target.",
       "The keypad and rotor are sealed for wipe-down cleaning, which is the failure point on general-purpose pumps used for feed.",
     ],
-    image: "catLifeSupport",
+    image: "/img/cat-lifesupport.webp",
     availability: "in-stock",
     leadTimeDays: 14,
     specs: [
@@ -760,7 +760,7 @@ export const products: Product[] = [
       "An intensive-care bed with five powered functions, side rails with integrated controls, and a mechanical CPR release on the back section. The battery holds positioning through a power cut, which is not optional on an intensive-care bed.",
       "The four-section radiolucent base takes a mobile X-ray cassette without moving the patient, and the castors include a fifth steering wheel for corridor transfer.",
     ],
-    image: "catFurniture",
+    image: "/img/cat-furniture.webp",
     availability: "lead-time",
     leadTimeDays: 45,
     specs: [
@@ -791,7 +791,7 @@ export const products: Product[] = [
       "A general ward bed specified for volume purchase. Three cranks give height, back and knee adjustment with no electrical parts to fail or to depend on a supply.",
       "The powder-coated frame and ABS panels are chosen for wipe-down cleaning and for a service life measured in years of continuous ward use.",
     ],
-    image: "catFurniture",
+    image: "/img/cat-furniture.webp",
     availability: "in-stock",
     leadTimeDays: 21,
     specs: [
@@ -816,7 +816,7 @@ export const products: Product[] = [
       "An outpatient examination couch with gas-assisted back and leg adjustment, sized for consulting rooms rather than theatre. The upholstery is a seam-sealed wipe-clean vinyl.",
       "Also configured as a gynaecology couch with stirrups and a drainage tray on request.",
     ],
-    image: "catFurniture",
+    image: "/img/product-couch.webp",
     availability: "in-stock",
     leadTimeDays: 14,
     specs: [
@@ -842,7 +842,7 @@ export const products: Product[] = [
       "A rapid antigen test for use where microscopy is not available or not staffed around the clock. Results in fifteen minutes from a finger-prick sample, distinguishing falciparum from the other species that matter for treatment choice.",
       "Kits ship with the buffer, lancets and capillary tubes in the box, because a kit that arrives without its buffer is a kit that cannot be used. Shelf life is stated on the carton and stock is rotated first-expiry-first-out from our store.",
     ],
-    image: "catPharma",
+    image: "/img/cat-pharma.webp",
     availability: "in-stock",
     leadTimeDays: 3,
     specs: [
@@ -868,7 +868,7 @@ export const products: Product[] = [
       "The consumable set the five-part haematology analyser runs on. We stock it locally and in depth, because a reagent order that waits on an import cycle is the single most common reason a working analyser sits idle.",
       "Supplied with the matching three-level control set so a laboratory can verify the instrument on the same delivery rather than ordering controls separately.",
     ],
-    image: "catPharma",
+    image: "/img/cat-pharma.webp",
     availability: "in-stock",
     leadTimeDays: 2,
     specs: [
@@ -892,7 +892,7 @@ export const products: Product[] = [
       "The consumable line a clinic or pharmacy reorders every month, supplied on a standing order with a fixed delivery day rather than as a series of emergency purchases.",
       "Quantities and the mix are set per site after a first order, and the price is held for the quarter. Delivery covers every region, not only Addis Ababa.",
     ],
-    image: "catPharma",
+    image: "/img/cat-pharma.webp",
     availability: "in-stock",
     leadTimeDays: 5,
     specs: [
@@ -917,7 +917,7 @@ export const products: Product[] = [
       "A casualty trolley with foot-pedal hydraulic height, trend and reverse trend, and a radiolucent top for resuscitation imaging without transfer.",
       "Side rails drop fully, and the frame carries an oxygen cylinder holder and an IV pole as standard rather than as accessories.",
     ],
-    image: "catFurniture",
+    image: "/img/cat-furniture.webp",
     availability: "in-stock",
     leadTimeDays: 21,
     specs: [
