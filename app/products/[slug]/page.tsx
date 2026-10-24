@@ -93,7 +93,7 @@ export default async function ProductPage(props: PageProps<"/products/[slug]">) 
 
         <div className="frame grid gap-10 pb-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16 lg:pb-24">
           <Reveal className="bezel lg:sticky lg:top-28 lg:self-start">
-            <div className="bezel-core relative aspect-[4/3] overflow-hidden">
+            <div className="bezel-core relative aspect-[4/3] overflow-hidden bg-white">
               <Image
                 src={resolved.src}
                 alt={resolved.alt || `${product.brand} ${product.name}`}
@@ -102,7 +102,11 @@ export default async function ProductPage(props: PageProps<"/products/[slug]">) 
                 sizes="(min-width: 1024px) 46vw, 100vw"
                 placeholder={resolved.placeholder}
                 blurDataURL={resolved.blurDataURL}
-                className="object-cover"
+                className={cn(
+                  product.image.startsWith("/product-2.jpg")
+                    ? "object-contain p-4"
+                    : "object-cover"
+                )}
               />
             </div>
           </Reveal>
@@ -236,7 +240,7 @@ export default async function ProductPage(props: PageProps<"/products/[slug]">) 
                         href={`/products/${item.slug}`}
                         className="bezel group/card flex h-full flex-col transition-[transform,box-shadow] duration-500 ease-spatial hover:-translate-y-[3px] hover:shadow-raised"
                       >
-                        <div className="bezel-core relative aspect-[4/3] overflow-hidden">
+                        <div className="bezel-core relative aspect-[4/3] overflow-hidden bg-white">
                           <Image
                             src={itemResolved.src}
                             alt={itemResolved.alt || `${item.brand} ${item.name}`}
@@ -244,7 +248,12 @@ export default async function ProductPage(props: PageProps<"/products/[slug]">) 
                             sizes="(min-width: 1024px) 30vw, 100vw"
                             placeholder={itemResolved.placeholder}
                             blurDataURL={itemResolved.blurDataURL}
-                            className="object-cover transition-transform duration-[900ms] ease-spatial group-hover/card:scale-[1.05]"
+                            className={cn(
+                              "transition-transform duration-[900ms] ease-spatial group-hover/card:scale-[1.05]",
+                              item.image.startsWith("/product-2.jpg")
+                                ? "object-contain p-2"
+                                : "object-cover"
+                            )}
                           />
                         </div>
                         <div className="px-3.5 pt-4 pb-3.5">

@@ -141,7 +141,11 @@ function StackCard({
             sizes="(min-width: 1024px) 40vw, 100vw"
             placeholder={resolved.placeholder}
             blurDataURL={resolved.blurDataURL}
-            className="object-cover"
+            className="object-cover transition-transform duration-700 ease-spatial hover:scale-[1.03]"
+          />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent"
           />
         </div>
       </motion.article>

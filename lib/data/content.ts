@@ -110,31 +110,31 @@ export const processSteps: ProcessStep[] = [
     label: "Export",
     headline: "The trade that funds the other one",
     body: "Coffee and oilseeds are bought at origin, cleaned, graded and shipped to buyers in North America, Europe, the Gulf and Asia. What comes back is the hard currency that pays for everything on the import side, which is why we treat the export desk as the foundation of the company rather than a second line of business.",
-    image: "processExport",
+    image: "/stages/export.jpg",
   },
   {
     label: "Specify",
     headline: "We start from the room, not the brochure",
     body: "Most equipment that ends up unused was specified from a catalogue page. We ask what the department actually does, what power and water it has, and who will maintain the unit. Then we quote against that, and say plainly when a cheaper model is the right answer.",
-    image: "processSpecify",
+    image: "/stages/specify.jpg",
   },
   {
     label: "Ship",
     headline: "Cleared on our account, not yours",
     body: "Permits, freight, customs and duty are our problem, and so is the currency. Equipment arrives at the hospital gate cleared and crated, anywhere in the country, rather than sitting at Modjo waiting on an allocation.",
-    image: "processShip",
+    image: "/stages/ship.jpg",
   },
   {
     label: "Install",
     headline: "Commissioned, then signed off",
     body: "An engineer installs, calibrates and runs the acceptance tests with your biomedical team present. You get the acceptance record, the calibration certificate and the training register, all in one file.",
-    image: "processInstall",
+    image: "/stages/install.jpg",
   },
   {
     label: "Service",
     headline: "The part of the sale that lasts longest",
     body: "Scheduled maintenance, stocked parts and a named engineer. Equipment that works in year five is what makes the next order easy, so this is the part of the business we resource most heavily.",
-    image: "processService",
+    image: "/stages/service.jpg",
   },
 ]
 

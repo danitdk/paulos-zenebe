@@ -201,6 +201,22 @@ export const imageAlt: Record<ImageKey, string> = {
   "/img/product-couch.webp": "A three-section examination couch on a height-adjustable base",
   "/img/service-lab.webp": "A laboratory worker at a microscope in a district laboratory",
   "/img/cleanroom.webp": "A laboratory cleanroom with a biological safety cabinet",
+
+  // Category card background images
+  "/categories/monitoring.jpg": "Bedside vital signs and patient monitor setup",
+  "/categories/laboratory.jpg": "Clinical laboratory benches, samples, and pipetting",
+  "/categories/imaging.jpg": "Radiology room with MRI/CT scanner and patient table",
+  "/categories/surgical.jpg": "Clean operating theatre with surgical table and ceiling lights",
+  "/categories/furniture.jpg": "Hospital ward room with adjustable clinical bed and furniture",
+  "/categories/pharmaceuticals.jpg": "Pharmaceutical vaccine vial and diagnostic injection syringe",
+  "/categories/family-7.jpg": "Nebulizer and respiratory life support therapy system",
+
+  // Five stages process background images
+  "/stages/export.jpg": "Ethiopian coffee beans in a burlap sack in a warehouse",
+  "/stages/specify.jpg": "Hospital architectural planning and room setup blueprint drafting",
+  "/stages/ship.jpg": "Container ship at an international cargo port terminal with gantry cranes",
+  "/stages/install.jpg": "Biomedical engineers calibrating and testing hospital equipment",
+  "/stages/service.jpg": "Medical maintenance engineers servicing a laboratory microscope",
 }
 
 export function image(key: ImageKey) {
@@ -241,7 +257,7 @@ export function resolveImage(keyOrPath: string, fallbackAlt = ""): {
 
   return {
     src: keyOrPath,
-    alt: fallbackAlt,
+    alt: (imageAlt as Record<string, string>)[keyOrPath] || fallbackAlt,
     placeholder: "empty",
   }
 }

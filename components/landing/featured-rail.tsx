@@ -23,6 +23,7 @@ import type { Product } from "@/lib/data/types"
 export function FeaturedRail() {
   const railRef = React.useRef<HTMLDivElement>(null)
   const [edges, setEdges] = React.useState({ start: true, end: false })
+  // Ready to install medical equipment lines
   const products = featuredProducts()
 
   const measure = React.useCallback(() => {
@@ -139,7 +140,7 @@ function ProductCard({ product }: { product: Product }) {
         href={`/products/${product.slug}`}
         className="bezel group/card block h-full transition-[transform,box-shadow] duration-500 ease-spatial hover:-translate-y-[3px] hover:shadow-raised"
       >
-        <div className="bezel-core relative aspect-[4/3] overflow-clip">
+        <div className="bezel-core relative aspect-[4/3] overflow-clip bg-white">
           <Image
             src={resolved.src}
             alt={resolved.alt || `${product.brand} ${product.name}`}
@@ -147,7 +148,12 @@ function ProductCard({ product }: { product: Product }) {
             sizes="19rem"
             placeholder={resolved.placeholder}
             blurDataURL={resolved.blurDataURL}
-            className="object-cover transition-transform duration-[900ms] ease-spatial group-hover/card:scale-[1.05]"
+            className={cn(
+              "transition-transform duration-[900ms] ease-spatial group-hover/card:scale-[1.05]",
+              product.image.startsWith("/product-2.jpg")
+                ? "object-contain p-2"
+                : "object-cover"
+            )}
           />
         </div>
 
