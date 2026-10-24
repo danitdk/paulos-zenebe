@@ -1,12 +1,11 @@
+import Image from "next/image"
 import Link from "next/link"
 
 import { cn } from "@/lib/utils"
 
 /**
- * The company has no supplied logo, so the identity here is typographic: a
- * machined monogram plate set against the wordmark in the display face. It is
- * a placeholder in the same sense the photography is, and it is deliberately
- * simple enough to swap for a real mark without touching layout.
+ * Brand mark using the official logo from `/public/logo.png`.
+ * Scaled cleanly to fit header and footer navigation with preserved aspect ratio.
  */
 export function BrandMark({
   className,
@@ -19,12 +18,14 @@ export function BrandMark({
 }) {
   const content = (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <span
-        aria-hidden
-        className="grid size-8 shrink-0 place-items-center rounded-sm bg-spruce font-display text-[13px] font-extrabold tracking-[-0.04em] text-[var(--spruce-ink)]"
-      >
-        PL
-      </span>
+      <Image
+        src="/logo.png"
+        alt="Pole Import and Export"
+        width={44}
+        height={44}
+        priority
+        className="h-10 w-auto sm:h-11 max-w-[48px] shrink-0 rounded-md object-contain"
+      />
       {variant === "full" ? (
         <span className="flex flex-col leading-none">
           <span className="font-display text-[15px] leading-none font-bold tracking-[-0.025em]">
