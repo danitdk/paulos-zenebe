@@ -16,7 +16,7 @@ import {
   products,
   relatedProducts,
 } from "@/lib/data/catalog"
-import { imageAlt, images, type ImageKey } from "@/lib/images"
+import { resolveImage } from "@/lib/images"
 import { cn } from "@/lib/utils"
 
 export function generateStaticParams() {
@@ -51,7 +51,7 @@ export default async function ProductPage(props: PageProps<"/products/[slug]">) 
 
   const category = getCategory(product.category)
   const related = relatedProducts(product)
-  const key = product.image as ImageKey
+  const resolved = resolveImage(product.image, `${product.brand} ${product.name}`)
   const inStock = product.availability === "in-stock"
 
   return (
@@ -93,15 +93,20 @@ export default async function ProductPage(props: PageProps<"/products/[slug]">) 
 
         <div className="frame grid gap-10 pb-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16 lg:pb-24">
           <Reveal className="bezel lg:sticky lg:top-28 lg:self-start">
-            <div className="bezel-core relative aspect-[4/3]">
+            <div className="bezel-core relative aspect-[4/3] overflow-hidden bg-white">
               <Image
-                src={images[key]}
-                alt={imageAlt[key]}
+                src={resolved.src}
+                alt={resolved.alt || `${product.brand} ${product.name}`}
                 fill
                 priority
                 sizes="(min-width: 1024px) 46vw, 100vw"
-                placeholder="blur"
-                className="object-cover"
+                placeholder={resolved.placeholder}
+                blurDataURL={resolved.blurDataURL}
+                className={cn(
+                  product.image.startsWith("/product-2.jpg")
+                    ? "object-contain p-4"
+                    : "object-cover"
+                )}
               />
             </div>
           </Reveal>
@@ -228,21 +233,27 @@ export default async function ProductPage(props: PageProps<"/products/[slug]">) 
                 className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
               >
                 {related.map((item) => {
-                  const itemKey = item.image as ImageKey
+                  const itemResolved = resolveImage(item.image, `${item.brand} ${item.name}`)
                   return (
                     <RevealItem as="article" key={item.slug} className="h-full">
                       <Link
                         href={`/products/${item.slug}`}
                         className="bezel group/card flex h-full flex-col transition-[transform,box-shadow] duration-500 ease-spatial hover:-translate-y-[3px] hover:shadow-raised"
                       >
-                        <div className="bezel-core relative aspect-[4/3]">
+                        <div className="bezel-core relative aspect-[4/3] overflow-hidden bg-white">
                           <Image
-                            src={images[itemKey]}
-                            alt={imageAlt[itemKey]}
+                            src={itemResolved.src}
+                            alt={itemResolved.alt || `${item.brand} ${item.name}`}
                             fill
                             sizes="(min-width: 1024px) 30vw, 100vw"
-                            placeholder="blur"
-                            className="object-cover transition-transform duration-[900ms] ease-spatial group-hover/card:scale-[1.05]"
+                            placeholder={itemResolved.placeholder}
+                            blurDataURL={itemResolved.blurDataURL}
+                            className={cn(
+                              "transition-transform duration-[900ms] ease-spatial group-hover/card:scale-[1.05]",
+                              item.image.startsWith("/product-2.jpg")
+                                ? "object-contain p-2"
+                                : "object-cover"
+                            )}
                           />
                         </div>
                         <div className="px-3.5 pt-4 pb-3.5">

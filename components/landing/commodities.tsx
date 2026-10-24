@@ -6,7 +6,7 @@ import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal"
 import { Section, SectionHeading } from "@/components/site/section"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { commodityGroups, commoditiesByGroup } from "@/lib/data/commodities"
-import { imageAlt, images, type ImageKey } from "@/lib/images"
+import { resolveImage } from "@/lib/images"
 
 /**
  * Export commodities.
@@ -58,19 +58,22 @@ export function Commodities() {
                   amount={0.1}
                   className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4"
                 >
-                  {commoditiesByGroup(group).map((commodity) => (
-                    <RevealItem as="article" key={commodity.slug} className="bezel h-full">
-                      <div className="flex h-full flex-col">
-                        <div className="bezel-core relative aspect-[5/3]">
-                          <Image
-                            src={images[commodity.image as ImageKey]}
-                            alt={imageAlt[commodity.image as ImageKey]}
-                            fill
-                            sizes="(min-width: 1280px) 20vw, (min-width: 640px) 45vw, 100vw"
-                            placeholder="blur"
-                            className="object-cover"
-                          />
-                        </div>
+                  {commoditiesByGroup(group).map((commodity) => {
+                    const resolved = resolveImage(commodity.image, commodity.name)
+                    return (
+                      <RevealItem as="article" key={commodity.slug} className="bezel h-full">
+                        <div className="flex h-full flex-col">
+                          <div className="bezel-core relative aspect-[5/3] overflow-hidden">
+                            <Image
+                              src={resolved.src}
+                              alt={resolved.alt || commodity.name}
+                              fill
+                              sizes="(min-width: 1280px) 20vw, (min-width: 640px) 45vw, 100vw"
+                              placeholder={resolved.placeholder}
+                              blurDataURL={resolved.blurDataURL}
+                              className="object-cover"
+                            />
+                          </div>
 
                         <div className="flex flex-1 flex-col px-3.5 pt-4 pb-3.5">
                           <h3 className="font-display text-[17px] leading-tight font-bold tracking-[-0.02em]">
@@ -117,7 +120,8 @@ export function Commodities() {
                         </div>
                       </div>
                     </RevealItem>
-                  ))}
+                    )
+                  })}
                 </RevealGroup>
               </TabsContent>
             ))}

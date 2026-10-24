@@ -7,7 +7,7 @@ import { CtaLink } from "@/components/site/cta"
 import { Icon } from "@/components/site/icon"
 import { Section, SectionHeading } from "@/components/site/section"
 import { categories } from "@/lib/data/catalog"
-import { imageAlt, images, type ImageKey } from "@/lib/images"
+import { resolveImage } from "@/lib/images"
 import { cn } from "@/lib/utils"
 
 /**
@@ -67,7 +67,7 @@ export function CatalogBento() {
                 name={category.name}
                 blurb={category.blurb}
                 count={category.productCount}
-                imageKey={category.image as ImageKey}
+                imageSrc={category.image}
                 lead={index === 0}
               />
             </RevealItem>
@@ -83,16 +83,18 @@ function CategoryTile({
   name,
   blurb,
   count,
-  imageKey,
+  imageSrc,
   lead,
 }: {
   href: string
   name: string
   blurb: string
   count: number
-  imageKey: ImageKey
+  imageSrc: string
   lead: boolean
 }) {
+  const resolved = resolveImage(imageSrc, name)
+
   return (
     <Link
       href={href}
@@ -103,11 +105,12 @@ function CategoryTile({
       )}
     >
       <Image
-        src={images[imageKey]}
-        alt={imageAlt[imageKey]}
+        src={resolved.src}
+        alt={resolved.alt || name}
         fill
         sizes={lead ? "(min-width: 1024px) 44vw, 100vw" : "(min-width: 1024px) 24vw, 50vw"}
-        placeholder="blur"
+        placeholder={resolved.placeholder}
+        blurDataURL={resolved.blurDataURL}
         className="object-cover transition-transform duration-[900ms] ease-spatial group-hover/tile:scale-[1.04]"
       />
 

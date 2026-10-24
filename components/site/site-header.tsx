@@ -18,7 +18,7 @@ import { ThemeToggle } from "@/components/site/theme-toggle"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { categories } from "@/lib/data/catalog"
 import { commodityGroups, commoditiesByGroup } from "@/lib/data/commodities"
-import { images } from "@/lib/images"
+import { resolveImage } from "@/lib/images"
 import { company, layer, primaryNav } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
@@ -171,31 +171,36 @@ function MedicalPanel() {
   return (
     <div className="grid w-[52rem] grid-cols-[1fr_15rem]">
       <div className="grid grid-cols-2 gap-x-6 gap-y-1 p-5">
-        {categories.map((category) => (
-          <Link
-            key={category.slug}
-            href={`/products?category=${category.slug}`}
-            className="group/cat flex items-start gap-3 rounded-md p-2.5 transition-colors duration-300 ease-out-expo hover:bg-muted"
-          >
-            <span className="relative size-11 shrink-0 overflow-clip rounded-sm ring-1 ring-border">
-              <Image
-                src={images[category.image as keyof typeof images]}
-                alt=""
-                fill
-                sizes="44px"
-                className="object-cover"
-              />
-            </span>
-            <span className="min-w-0">
-              <span className="block text-[13.5px] font-medium text-foreground">
-                {category.name}
+        {categories.map((category) => {
+          const resolved = resolveImage(category.image, category.name)
+          return (
+            <Link
+              key={category.slug}
+              href={`/products?category=${category.slug}`}
+              className="group/cat flex items-start gap-3 rounded-md p-2.5 transition-colors duration-300 ease-out-expo hover:bg-muted"
+            >
+              <span className="relative size-11 shrink-0 overflow-clip rounded-sm ring-1 ring-border">
+                <Image
+                  src={resolved.src}
+                  alt={category.name}
+                  fill
+                  sizes="44px"
+                  placeholder={resolved.placeholder}
+                  blurDataURL={resolved.blurDataURL}
+                  className="object-cover"
+                />
               </span>
-              <span className="mt-0.5 block text-[12px] leading-snug text-muted-foreground">
-                {category.blurb}
+              <span className="min-w-0">
+                <span className="block text-[13.5px] font-medium text-foreground">
+                  {category.name}
+                </span>
+                <span className="mt-0.5 block text-[12px] leading-snug text-muted-foreground">
+                  {category.blurb}
+                </span>
               </span>
-            </span>
-          </Link>
-        ))}
+            </Link>
+          )
+        })}
       </div>
 
       <div className="flex flex-col justify-between gap-4 border-l border-border bg-muted/40 p-5">

@@ -59,6 +59,16 @@ export const metadata: Metadata = {
     locale: "en_ET",
     type: "website",
   },
+  icons: {
+    icon: [
+      { url: "/logo.png" },
+      { url: "/logo.png", type: "image/png" },
+    ],
+    shortcut: ["/logo.png"],
+    apple: [
+      { url: "/logo.png", sizes: "180x180", type: "image/png" },
+    ],
+  },
   robots: { index: true, follow: true },
 }
 

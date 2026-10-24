@@ -7,7 +7,7 @@ import { Cta } from "@/components/site/cta"
 import { SiteFooter } from "@/components/site/site-footer"
 import { SiteHeader } from "@/components/site/site-header"
 import { availabilityLabel, categories, products } from "@/lib/data/catalog"
-import { imageAlt, images, type ImageKey } from "@/lib/images"
+import { resolveImage } from "@/lib/images"
 import { cn } from "@/lib/utils"
 import type { Product } from "@/lib/data/types"
 
@@ -162,21 +162,27 @@ function FilterLink({
 }
 
 function CatalogCard({ product }: { product: Product }) {
-  const key = product.image as ImageKey
+  const resolved = resolveImage(product.image, `${product.brand} ${product.name}`)
 
   return (
     <Link
       href={`/products/${product.slug}`}
       className="bezel group/card flex h-full flex-col transition-[transform,box-shadow] duration-500 ease-spatial hover:-translate-y-[3px] hover:shadow-raised"
     >
-      <div className="bezel-core relative aspect-[4/3]">
+      <div className="bezel-core relative aspect-[4/3] overflow-hidden bg-white">
         <Image
-          src={images[key]}
-          alt={imageAlt[key]}
+          src={resolved.src}
+          alt={resolved.alt || `${product.brand} ${product.name}`}
           fill
           sizes="(min-width: 1280px) 24vw, (min-width: 640px) 45vw, 100vw"
-          placeholder="blur"
-          className="object-cover transition-transform duration-[900ms] ease-spatial group-hover/card:scale-[1.05]"
+          placeholder={resolved.placeholder}
+          blurDataURL={resolved.blurDataURL}
+          className={cn(
+            "transition-transform duration-[900ms] ease-spatial group-hover/card:scale-[1.05]",
+            product.image.startsWith("/product-2.jpg")
+              ? "object-contain p-2"
+              : "object-cover"
+          )}
         />
       </div>
 

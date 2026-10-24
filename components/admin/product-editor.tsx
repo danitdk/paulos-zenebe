@@ -23,7 +23,7 @@ import { Switch } from "@/components/ui/switch"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
 import { categories, partners } from "@/lib/data/catalog"
-import { images, type ImageKey } from "@/lib/images"
+import { resolveImage } from "@/lib/images"
 import { media } from "@/lib/data/admin"
 import { cn } from "@/lib/utils"
 import type { Product } from "@/lib/data/types"
@@ -439,10 +439,12 @@ export function ProductEditor({ product }: { product?: Product }) {
                   >
                     <span className="relative block aspect-[4/3]">
                       <Image
-                        src={images[asset.image as ImageKey]}
-                        alt=""
+                        src={resolveImage(asset.image, asset.filename).src}
+                        alt={asset.filename}
                         fill
                         sizes="(min-width: 1024px) 20vw, 45vw"
+                        placeholder={resolveImage(asset.image, asset.filename).placeholder}
+                        blurDataURL={resolveImage(asset.image, asset.filename).blurDataURL}
                         className="object-cover"
                       />
                       {selected ? (
