@@ -150,7 +150,7 @@ export const imagePaths: Record<string, ImageKey> = {
  * photo is always described the same way. Descriptions state what is in frame,
  * not what the section is about.
  */
-export const imageAlt: Record<ImageKey, string> = {
+export const imageAlt: Record<string, string> = {
   heroColumnAgri: "Workers sorting coffee beans by hand on a raised drying bed",
   heroColumnMedical: "An operating theatre with an operating table and ceiling lights",
   heroTheatre: "An operating theatre with an operating table, ceiling lights and anaesthesia trolley",
@@ -257,7 +257,7 @@ export function resolveImage(keyOrPath: string, fallbackAlt = ""): {
 
   return {
     src: keyOrPath,
-    alt: (imageAlt as Record<string, string>)[keyOrPath] || fallbackAlt,
+    alt: imageAlt[keyOrPath] || fallbackAlt,
     placeholder: "empty",
   }
 }
