@@ -1,4 +1,4 @@
-# Paulos Zenebe Import and Export.
+# Paulos Zenebe Import and Export..
 
 Website and admin CMS for an Ethiopian family business that imports medical
 equipment and exports home-grown oilseeds, pulses and spices. A rebuild of
