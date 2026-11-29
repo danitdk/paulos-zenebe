@@ -1,15 +1,12 @@
 import type { Metadata } from "next"
-import Image from "next/image"
 import Link from "next/link"
 
-import { RevealGroup, RevealItem } from "@/components/motion/reveal"
 import { Cta } from "@/components/site/cta"
 import { SiteFooter } from "@/components/site/site-footer"
 import { SiteHeader } from "@/components/site/site-header"
-import { availabilityLabel, categories, products } from "@/lib/data/catalog"
-import { resolveImage } from "@/lib/images"
+import { CatalogGrid } from "@/components/products/product-detail-modal"
+import { categories, products } from "@/lib/data/catalog"
 import { cn } from "@/lib/utils"
-import type { Product } from "@/lib/data/types"
 
 export const metadata: Metadata = {
   title: "Medical equipment catalogue",
@@ -108,17 +105,7 @@ export default async function ProductsPage(props: PageProps<"/products">) {
             {visible.length === 0 ? (
               <EmptyState />
             ) : (
-              <RevealGroup
-                stagger={0.05}
-                amount={0.05}
-                className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-3"
-              >
-                {visible.map((product) => (
-                  <RevealItem as="article" key={product.slug} className="h-full">
-                    <CatalogCard product={product} />
-                  </RevealItem>
-                ))}
-              </RevealGroup>
+              <CatalogGrid products={visible} />
             )}
           </div>
         </div>
@@ -158,65 +145,6 @@ function FilterLink({
         </span>
       </Link>
     </li>
-  )
-}
-
-function CatalogCard({ product }: { product: Product }) {
-  const resolved = resolveImage(product.image, `${product.brand} ${product.name}`)
-
-  return (
-    <Link
-      href={`/products/${product.slug}`}
-      className="bezel group/card flex h-full flex-col transition-[transform,box-shadow] duration-500 ease-spatial hover:-translate-y-[3px] hover:shadow-raised"
-    >
-      <div className="bezel-core relative aspect-[4/3] overflow-hidden bg-white">
-        <Image
-          src={resolved.src}
-          alt={resolved.alt || `${product.brand} ${product.name}`}
-          fill
-          sizes="(min-width: 1280px) 24vw, (min-width: 640px) 45vw, 100vw"
-          placeholder={resolved.placeholder}
-          blurDataURL={resolved.blurDataURL}
-          className={cn(
-            "transition-transform duration-[900ms] ease-spatial group-hover/card:scale-[1.05]",
-            product.image.startsWith("/product-2.jpg")
-              ? "object-contain p-2"
-              : "object-cover"
-          )}
-        />
-      </div>
-
-      <div className="flex flex-1 flex-col px-3.5 pt-4 pb-3.5">
-        <p className="font-mono text-[10.5px] tracking-[0.08em] text-muted-foreground uppercase">
-          {product.brand} · {product.model}
-        </p>
-        <h3 className="mt-2 font-display text-[16px] leading-snug font-bold tracking-[-0.02em]">
-          {product.name}
-        </h3>
-        <p className="mt-2 line-clamp-3 text-[13px] leading-snug text-muted-foreground">
-          {product.summary}
-        </p>
-
-        <div className="rule-fade mt-4" />
-
-        <div className="mt-3 flex items-center justify-between gap-3">
-          <span
-            className={cn(
-              "inline-flex items-center gap-1.5 text-[11.5px] font-medium",
-              product.availability === "in-stock" ? "text-spruce" : "text-muted-foreground"
-            )}
-          >
-            {product.availability === "in-stock" ? (
-              <span aria-hidden className="size-1.5 rounded-full bg-spruce" />
-            ) : null}
-            {availabilityLabel[product.availability]}
-          </span>
-          <span data-numeric className="text-[11px] text-muted-foreground">
-            {product.leadTimeDays} day lead
-          </span>
-        </div>
-      </div>
-    </Link>
   )
 }
 
