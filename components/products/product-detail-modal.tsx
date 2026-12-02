@@ -12,7 +12,6 @@ import {
 
 import { Icon } from "@/components/site/icon"
 import { Button } from "@/components/ui/button"
-import { RevealGroup, RevealItem } from "@/components/motion/reveal"
 import { availabilityLabel, getCategory } from "@/lib/data/catalog"
 import { resolveImage } from "@/lib/images"
 import { cn } from "@/lib/utils"
@@ -30,6 +29,7 @@ export function CompactProductCard({
   product: Product
   onSelect: (product: Product) => void
 }) {
+  const [imgError, setImgError] = React.useState(false)
   const resolved = resolveImage(product.image, `${product.brand} ${product.name}`)
   const category = getCategory(product.category)
 
@@ -48,21 +48,33 @@ export function CompactProductCard({
         className="flex flex-1 flex-col cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-spruce rounded-lg"
       >
         {/* Product image */}
-        <div className="bezel-core relative aspect-[4/3] overflow-hidden bg-white">
-          <Image
-            src={resolved.src}
-            alt={resolved.alt || `${product.brand} ${product.name}`}
-            fill
-            sizes="(min-width: 1280px) 24vw, (min-width: 640px) 45vw, 100vw"
-            placeholder={resolved.placeholder}
-            blurDataURL={resolved.blurDataURL}
-            className={cn(
-              "transition-transform duration-[900ms] ease-spatial group-hover/card:scale-[1.05]",
-              product.image.startsWith("/product-2.jpg")
-                ? "object-contain p-2.5"
-                : "object-cover"
-            )}
-          />
+        <div className="bezel-core relative aspect-[4/3] w-full overflow-hidden bg-white">
+          {imgError ? (
+            <div className="flex h-full w-full flex-col items-center justify-center gap-1 bg-muted/40 p-4 text-center">
+              <span className="font-mono text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">
+                {product.brand}
+              </span>
+              <span className="text-[12px] font-medium text-foreground/70 line-clamp-2">
+                {product.model}
+              </span>
+            </div>
+          ) : (
+            <Image
+              src={resolved.src}
+              alt={resolved.alt || `${product.brand} ${product.name}`}
+              fill
+              sizes="(min-width: 1280px) 24vw, (min-width: 640px) 45vw, 100vw"
+              placeholder={resolved.placeholder}
+              blurDataURL={resolved.blurDataURL}
+              onError={() => setImgError(true)}
+              className={cn(
+                "transition-transform duration-[900ms] ease-spatial group-hover/card:scale-[1.05]",
+                product.image.startsWith("/product-2.jpg")
+                  ? "object-contain p-2.5"
+                  : "object-cover"
+              )}
+            />
+          )}
         </div>
 
         {/* Card details */}
@@ -348,7 +360,7 @@ export function ProductDetailModal({
                 href={`/#quote?subject=${encodeURIComponent(product.name)}`}
                 onClick={onClose}
               >
-                Request Quote
+                Contact Us
               </a>
             </Button>
           </div>
@@ -368,20 +380,16 @@ export function CatalogGrid({ products }: { products: Product[] }) {
 
   return (
     <>
-      <RevealGroup
-        stagger={0.05}
-        amount={0.05}
-        className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-3"
-      >
+      <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3 animate-in fade-in-0 duration-200">
         {products.map((product) => (
-          <RevealItem as="div" key={product.slug} className="h-full">
+          <div key={product.slug} className="h-full">
             <CompactProductCard
               product={product}
               onSelect={setSelectedProduct}
             />
-          </RevealItem>
+          </div>
         ))}
-      </RevealGroup>
+      </div>
 
       <ProductDetailModal
         product={selectedProduct}

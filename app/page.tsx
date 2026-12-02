@@ -35,7 +35,6 @@ export default function Page() {
       <SiteHeader />
       <main>
         <Hero />
-        <PartnerRoster />
         <Loop />
         <CatalogBento />
         <FeaturedRail />
@@ -44,6 +43,7 @@ export default function Page() {
         <References />
         <Position />
         <QuoteForm />
+        <PartnerRoster />
       </main>
       <SiteFooter />
     </>

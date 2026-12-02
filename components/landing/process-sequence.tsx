@@ -15,24 +15,7 @@ import type { ProcessStep } from "@/lib/data/types"
 
 /**
  * How an order runs, as a sticky stack, with the support guarantees attached to
- * its tail.
- *
- * Service used to be its own section above this one, and it repeated the stack:
- * "installation and commissioning" is stage four, "export inspection and
- * shipping" is stages one and three, and "foreign currency, handled" is the
- * entire loop section. Only three guarantees were not already being made
- * somewhere else on the page, so only three are made here, and they sit at the
- * end of the sequence where a buyer is asking what happens after the last
- * stage. They keep `id="capabilities"`, so the nav link and the product-page
- * link both still land on them.
- *
- * Pinning is CSS `position: sticky`. No scroll library pins anything, no
- * element is measured on the main thread, and there is no plugin to clean up.
- * The only JavaScript is `useScroll` feeding two GPU-composited properties per
- * card, which is what makes the outgoing card recede instead of being covered.
- *
- * Steps are labelled by their verb. No "Stage 1 of 5" numbering: the verb is
- * the label, and the stack position already carries the order.
+ * its tail on a clean light slate ground.
  */
 export function ProcessSequence() {
   const ref = React.useRef<HTMLDivElement>(null)
@@ -52,10 +35,9 @@ export function ProcessSequence() {
         />
       </div>
 
-      {/* Sequence progress. A hairline track, not a filled bar: it tells you
-          where you are in the stack and nothing else. */}
+      {/* Sequence progress. */}
       <div className="frame mt-10">
-        <div className="relative h-px w-full bg-[var(--ink-hairline)]">
+        <div className="relative h-px w-full bg-border">
           <motion.div
             aria-hidden
             className="absolute inset-y-0 left-0 w-full origin-left bg-spruce"
@@ -92,9 +74,6 @@ function StackCard({
   const ref = React.useRef<HTMLDivElement>(null)
   const reduce = useReducedMotion()
 
-  // Progress from the moment this card pins to the moment it has been fully
-  // scrolled past. Driving scale and opacity from it is what creates the depth
-  // between the pinned card and the one arriving over it.
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end start"],
@@ -109,7 +88,6 @@ function StackCard({
   return (
     <div
       ref={ref}
-      // The last card does not need to recede, so it also does not need to pin.
       className={isLast ? "relative" : "lg:sticky lg:top-24"}
       style={{ zIndex: index + 1 }}
     >
@@ -153,11 +131,6 @@ function StackCard({
   )
 }
 
-/**
- * What the stack does not cover. Three items, no card containers and no
- * dividers: elevation would imply a hierarchy between them that does not exist,
- * and a hairline under each row is what turns a short list into a table.
- */
 function Guarantees() {
   return (
     <div
@@ -165,7 +138,7 @@ function Guarantees() {
       className="frame mt-16 lg:mt-24"
       style={{ scrollMarginTop: "6rem" }}
     >
-      <div className="h-px w-full bg-[var(--ink-hairline)]" />
+      <div className="h-px w-full bg-border" />
 
       <Reveal className="mt-12">
         <h3 className="max-w-[24ch] font-display text-[1.5rem] leading-[1.1] font-extrabold tracking-[-0.03em] lg:text-[1.9rem]">
@@ -178,8 +151,6 @@ function Guarantees() {
         className="mt-11 grid gap-x-10 gap-y-10 md:grid-cols-3"
       >
         {capabilities.map((capability) => {
-          // Icon names live in the data so the copy and its glyph stay
-          // together; the lookup is resolved here rather than in the data.
           const glyph = (icons as unknown as Record<string, IconSvgElement>)[
             capability.icon
           ]
@@ -190,13 +161,13 @@ function Guarantees() {
                 <Icon
                   icon={glyph}
                   size={22}
-                  className="text-[var(--spruce-bright)]"
+                  className="text-spruce"
                 />
               ) : null}
               <h4 className="mt-4 font-display text-[17px] leading-snug font-bold tracking-[-0.02em]">
                 {capability.title}
               </h4>
-              <p className="mt-2.5 text-[14.5px] leading-relaxed text-[var(--ink-muted)]">
+              <p className="mt-2.5 text-[14.5px] leading-relaxed text-muted-foreground">
                 {capability.body}
               </p>
             </RevealItem>

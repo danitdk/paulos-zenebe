@@ -2,29 +2,157 @@
 
 import * as React from "react"
 import Image from "next/image"
+import { useSearchParams } from "next/navigation"
 import { Cancel01Icon, CheckmarkCircle02Icon } from "@hugeicons/core-free-icons"
 
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal"
 import { Icon } from "@/components/site/icon"
 import { Section, SectionHeading } from "@/components/site/section"
 import { Button } from "@/components/ui/button"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { commodityGroups, commoditiesByGroup } from "@/lib/data/commodities"
+import { Tabs, TabsContent } from "@/components/ui/tabs"
+import { Tabs as TabsPrimitive } from "@base-ui/react/tabs"
+import {
+  commodityGroups,
+  commoditiesByGroup,
+  commodities,
+} from "@/lib/data/commodities"
 import { resolveImage } from "@/lib/images"
+import { cn } from "@/lib/utils"
 import type { Commodity } from "@/lib/data/types"
 
 /**
- * Export commodities.
- *
- * Sixteen crops across four families (Coffee, Oilseeds, Pulses, Spices).
- * Default card view is kept clean and compact, displaying only the image,
- * title, scientific/trade name, and a "Read Details" button.
- *
- * Full origin, shipping season, capacity, packaging and chemical/trade
- * specifications are surfaced in an interactive detail modal with quote action.
+ * Inner component wrapped in Suspense for useSearchParams support.
  */
-export function Commodities() {
+function CommoditiesContent() {
+  const searchParams = useSearchParams()
   const [selectedCommodity, setSelectedCommodity] = React.useState<Commodity | null>(null)
+  const [activeGroup, setActiveGroup] = React.useState<(typeof commodityGroups)[number]>("Coffee")
+
+  // Helper to resolve group and/or commodity and update state
+  const applySelection = React.useCallback(
+    (groupName?: string | null, commoditySlug?: string | null, shouldScroll = false) => {
+      let resolvedGroup: (typeof commodityGroups)[number] | null = null
+      let resolvedCommodity: Commodity | null = null
+
+      if (commoditySlug) {
+        const normalizedSlug = commoditySlug.toLowerCase().trim()
+        const found = commodities.find(
+          (c) =>
+            c.slug.toLowerCase() === normalizedSlug ||
+            c.name.toLowerCase().includes(normalizedSlug)
+        )
+        if (found) {
+          resolvedCommodity = found
+          resolvedGroup = found.group
+        }
+      }
+
+      if (!resolvedGroup && groupName) {
+        const normalizedGroup = groupName.toLowerCase().trim()
+        const foundGroup = commodityGroups.find(
+          (g) => g.toLowerCase() === normalizedGroup
+        )
+        if (foundGroup) {
+          resolvedGroup = foundGroup
+        }
+      }
+
+      if (resolvedGroup) {
+        setActiveGroup(resolvedGroup)
+      }
+
+      if (resolvedCommodity) {
+        setSelectedCommodity(resolvedCommodity)
+      }
+
+      if (shouldScroll && typeof window !== "undefined") {
+        requestAnimationFrame(() => {
+          const el = document.getElementById("commodities")
+          if (el) {
+            el.scrollIntoView({ behavior: "smooth", block: "start" })
+          }
+        })
+      }
+    },
+    []
+  )
+
+  // Listen to URL search parameters on mount and changes
+  React.useEffect(() => {
+    const groupParam =
+      searchParams.get("group") ||
+      searchParams.get("category") ||
+      searchParams.get("family")
+    const commodityParam =
+      searchParams.get("commodity") ||
+      searchParams.get("item") ||
+      searchParams.get("slug")
+
+    const hasCommoditiesHash =
+      typeof window !== "undefined" && window.location.hash === "#commodities"
+
+    if (groupParam || commodityParam) {
+      applySelection(groupParam, commodityParam, true)
+    } else if (hasCommoditiesHash) {
+      const el = document.getElementById("commodities")
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" })
+      }
+    }
+  }, [searchParams, applySelection])
+
+  // Listen to same-page custom events from navigation
+  React.useEffect(() => {
+    const handleCustomSelect = (e: Event) => {
+      const detail = (e as CustomEvent<{ group?: string; commoditySlug?: string }>).detail
+      if (detail) {
+        applySelection(detail.group, detail.commoditySlug, true)
+      }
+    }
+
+    window.addEventListener("commodity-select", handleCustomSelect)
+    return () => window.removeEventListener("commodity-select", handleCustomSelect)
+  }, [applySelection])
+
+  // Close modal and remove commodity query param from URL without reloading
+  const handleCloseModal = React.useCallback(() => {
+    setSelectedCommodity(null)
+    if (typeof window !== "undefined") {
+      const url = new URL(window.location.href)
+      let changed = false
+      for (const param of ["commodity", "item", "slug"]) {
+        if (url.searchParams.has(param)) {
+          url.searchParams.delete(param)
+          changed = true
+        }
+      }
+      if (changed) {
+        const query = url.searchParams.toString()
+        const newUrl =
+          url.pathname + (query ? `?${query}` : "") + (url.hash || "#commodities")
+        window.history.replaceState(null, "", newUrl)
+      }
+    }
+  }, [])
+
+  // Sync tab clicks with URL
+  const handleTabChange = React.useCallback((val: string | number | null) => {
+    if (typeof val === "string") {
+      const newGroup = val as (typeof commodityGroups)[number]
+      setActiveGroup(newGroup)
+      if (typeof window !== "undefined") {
+        const url = new URL(window.location.href)
+        url.searchParams.set("group", newGroup)
+        url.searchParams.delete("commodity")
+        url.searchParams.delete("item")
+        url.searchParams.delete("slug")
+        const query = url.searchParams.toString()
+        const newUrl =
+          url.pathname + (query ? `?${query}` : "") + (url.hash || "#commodities")
+        window.history.replaceState(null, "", newUrl)
+      }
+    }
+  }, [])
 
   return (
     <Section id="commodities">
@@ -35,32 +163,86 @@ export function Commodities() {
         />
 
         <Reveal className="mt-11 lg:mt-14">
-          <Tabs defaultValue="Coffee" className="gap-8">
-            <div className="-mx-5 overflow-x-auto px-5 md:-mx-0 md:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-              <TabsList
-                variant="line"
-                className="h-auto min-w-max gap-0 rounded-none border-b border-border p-0"
+          <Tabs
+            value={activeGroup}
+            onValueChange={handleTabChange}
+            className="gap-8"
+          >
+            {/* Tactile 3D Pill Filter Tabs Bar inside Subtle Recessed Tray */}
+            <div className="-mx-5 overflow-x-auto px-5 py-3 md:-mx-0 md:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              <TabsPrimitive.List
+                role="tablist"
+                aria-label="Filter export commodities by family"
+                activateOnFocus
+                className={cn(
+                  "inline-flex min-w-max items-center gap-2 sm:gap-3 p-1.5 sm:p-2 rounded-full",
+                  "bg-muted/70 dark:bg-muted/30 border border-border/80 dark:border-border/60",
+                  "shadow-[inset_0_2px_4px_rgba(0,0,0,0.06),inset_0_1px_2px_rgba(0,0,0,0.04)]",
+                  "dark:shadow-[inset_0_2px_5px_rgba(0,0,0,0.4),inset_0_1px_2px_rgba(0,0,0,0.25)]"
+                )}
               >
-                {commodityGroups.map((group) => (
-                  <TabsTrigger
-                    key={group}
-                    value={group}
-                    className="h-10 flex-none rounded-none px-4 font-display text-[15px] font-semibold tracking-[-0.01em] after:bottom-[-1px] after:h-[2px] after:bg-spruce data-active:bg-transparent data-active:text-foreground dark:data-active:bg-transparent"
-                  >
-                    {group}
-                    <span
-                      data-numeric
-                      className="ml-1.5 text-[11px] font-normal text-muted-foreground"
+                {commodityGroups.map((group, index) => {
+                  const isActive = activeGroup === group
+                  const stepNumber = index + 1
+
+                  return (
+                    <TabsPrimitive.Tab
+                      key={group}
+                      value={group}
+                      className={cn(
+                        "group/tab relative inline-flex items-center gap-2.5 rounded-full px-5 py-2.5 sm:px-6 sm:py-2.5",
+                        "font-display text-[15px] sm:text-base font-semibold tracking-[-0.01em] cursor-pointer select-none",
+                        "transition-all duration-150 ease-out",
+                        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-spruce focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                        isActive
+                          ? cn(
+                              "bg-gradient-to-b from-[color-mix(in_oklch,var(--spruce)_93%,white)] to-[color-mix(in_oklch,var(--spruce)_87%,black)]",
+                              "text-[var(--spruce-ink)]",
+                              "border border-spruce/90",
+                              "border-b-[3.5px] border-b-[oklch(0.32_0.085_158)] dark:border-b-[oklch(0.50_0.11_158)]",
+                              "shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_3px_10px_-2px_color-mix(in_oklch,var(--spruce)_35%,transparent)]",
+                              "dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_3px_12px_-2px_color-mix(in_oklch,var(--spruce)_40%,transparent)]",
+                              "hover:-translate-y-0.5 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_5px_14px_-2px_color-mix(in_oklch,var(--spruce)_45%,transparent)]",
+                              "active:translate-y-[2px] active:border-b-[1.5px] active:shadow-[inset_0_2px_4px_rgba(0,0,0,0.25)]"
+                            )
+                          : cn(
+                              "bg-card dark:bg-card/90 text-foreground/85 dark:text-foreground/75",
+                              "border border-border/90 dark:border-border/70",
+                              "border-b-[3.5px] border-b-border dark:border-b-neutral-700/80",
+                              "shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_2px_4px_rgba(0,0,0,0.04)]",
+                              "dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_2px_4px_rgba(0,0,0,0.25)]",
+                              "hover:-translate-y-0.5 hover:border-spruce/40 hover:text-foreground",
+                              "hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_4px_10px_rgba(0,0,0,0.07)]",
+                              "dark:hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_4px_10px_rgba(0,0,0,0.4)]",
+                              "active:translate-y-[2px] active:border-b-[1.5px] active:shadow-[inset_0_1px_2px_rgba(0,0,0,0.08)]"
+                            )
+                      )}
                     >
-                      {commoditiesByGroup(group).length}
-                    </span>
-                  </TabsTrigger>
-                ))}
-              </TabsList>
+                      <span
+                        data-numeric
+                        className={cn(
+                          "inline-flex items-center justify-center size-5.5 rounded-full",
+                          "text-[11.5px] font-bold tracking-tight transition-all duration-150",
+                          isActive
+                            ? "bg-black/15 dark:bg-black/25 text-[var(--spruce-ink)] border border-white/25 dark:border-white/15 shadow-[inset_0_1px_2px_rgba(0,0,0,0.25)]"
+                            : "bg-muted/90 dark:bg-muted/80 text-muted-foreground border border-border/70 group-hover/tab:border-spruce/30 group-hover/tab:text-foreground shadow-[inset_0_1px_1.5px_rgba(0,0,0,0.06)] dark:shadow-[inset_0_1px_1.5px_rgba(0,0,0,0.25)]"
+                        )}
+                      >
+                        {stepNumber}
+                      </span>
+                      <span>{group}</span>
+                    </TabsPrimitive.Tab>
+                  )
+                })}
+              </TabsPrimitive.List>
             </div>
 
             {commodityGroups.map((group) => (
-              <TabsContent key={group} value={group} className="mt-8">
+              <TabsContent
+                key={group}
+                value={group}
+                className="mt-8 animate-in fade-in-0 slide-in-from-bottom-2 duration-300 ease-spatial outline-none"
+              >
                 <RevealGroup
                   stagger={0.06}
                   amount={0.1}
@@ -84,10 +266,38 @@ export function Commodities() {
         <CommodityDetailModal
           commodity={selectedCommodity}
           isOpen={Boolean(selectedCommodity)}
-          onClose={() => setSelectedCommodity(null)}
+          onClose={handleCloseModal}
         />
       </div>
     </Section>
+  )
+}
+
+/**
+ * Export commodities.
+ *
+ * Sixteen crops across four families (Coffee, Oilseeds, Pulses, Spices).
+ * Category filter tabs are styled as prominent, interactive pills with clear
+ * active/inactive/hover states, elevated shadows, and live count badges.
+ *
+ * Wrapped in React.Suspense to safely support useSearchParams in Next.js.
+ */
+export function Commodities() {
+  return (
+    <React.Suspense
+      fallback={
+        <Section id="commodities">
+          <div className="frame min-h-[400px]">
+            <SectionHeading
+              headline="Bought by region, graded before loading"
+              body="Sixteen crops from the regions that grow them best. Every contract ships against an agreed specification with the inspection certificate the buyer's bank requires."
+            />
+          </div>
+        </Section>
+      }
+    >
+      <CommoditiesContent />
+    </React.Suspense>
   )
 }
 
@@ -354,7 +564,7 @@ function CommodityDetailModal({
                 href={`/#quote?subject=${encodeURIComponent(commodity.name)}`}
                 onClick={onClose}
               >
-                Request Quote
+                Contact Us
               </a>
             </Button>
           </div>

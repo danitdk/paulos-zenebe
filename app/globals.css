@@ -2,7 +2,8 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
+/* Dark mode is permanently disabled; disable Tailwind `dark:` variant overrides. */
+@custom-variant dark (&:where(.dark-disabled));
 
 /* ==========================================================================
    PAULOS ZENEBE - DESIGN SYSTEM
@@ -132,51 +133,53 @@
 }
 
 /* --------------------------------------------------------------------------
-   LIGHT: "Paper". Olive-tinted off-white stock, deep olive ink.
+   LIGHT ONLY: Crisp white primary ground, neutral slate secondary surfaces,
+   slate ink, and the locked deep-spruce forest accent.
    -------------------------------------------------------------------------- */
 :root {
+  color-scheme: light;
   --radius: 0.5rem;
 
-  --background: oklch(0.984 0.0035 106);
-  --foreground: oklch(0.195 0.014 118);
+  --background: #ffffff;
+  --foreground: #0f172a;
 
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.195 0.014 118);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.195 0.014 118);
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
 
-  --primary: oklch(0.195 0.014 118);
-  --primary-foreground: oklch(0.985 0.004 106);
+  --primary: #0f172a;
+  --primary-foreground: #ffffff;
 
-  --secondary: oklch(0.955 0.005 106);
-  --secondary-foreground: oklch(0.245 0.013 118);
+  --secondary: #f1f5f9;
+  --secondary-foreground: #0f172a;
 
-  --muted: oklch(0.958 0.005 106);
-  --muted-foreground: oklch(0.492 0.013 112);
+  --muted: #f8fafc;
+  --muted-foreground: #475569;
 
-  --accent: oklch(0.952 0.006 106);
-  --accent-foreground: oklch(0.245 0.013 118);
+  --accent: #f1f5f9;
+  --accent-foreground: #0f172a;
 
   --destructive: oklch(0.512 0.176 26.5);
   --destructive-foreground: oklch(0.985 0.01 26.5);
 
-  --border: oklch(0.898 0.007 106);
-  --input: oklch(0.898 0.007 106);
+  --border: #e2e8f0;
+  --input: #e2e8f0;
   --ring: oklch(0.46 0.098 158);
 
-  /* Locked accent */
+  /* Locked signature green/forest brand accent */
   --spruce: oklch(0.46 0.098 158);
   --spruce-hover: oklch(0.396 0.094 158);
   --spruce-ink: oklch(0.985 0.012 158);
   --spruce-surface: oklch(0.958 0.024 158);
   --spruce-hairline: oklch(0.46 0.098 158 / 0.22);
-  --spruce-bright: oklch(0.742 0.132 158);
+  --spruce-bright: oklch(0.46 0.098 158);
 
-  /* Inverted panel ground (same family, deeper step) */
-  --ink: oklch(0.208 0.014 118);
-  --ink-foreground: oklch(0.968 0.004 106);
-  --ink-muted: oklch(0.712 0.011 110);
-  --ink-hairline: oklch(1 0 0 / 0.11);
+  /* Secondary light band ground (no solid black/dark sections) */
+  --ink: #f1f5f9;
+  --ink-foreground: #0f172a;
+  --ink-muted: #475569;
+  --ink-hairline: #e2e8f0;
 
   --warning: oklch(0.545 0.132 72);
   --warning-surface: oklch(0.962 0.032 82);
@@ -185,132 +188,35 @@
   --success: oklch(0.46 0.098 158);
   --success-surface: oklch(0.958 0.024 158);
 
-  /* Shade + edge primitives that drive every shadow above. Tinted to the
-     page hue so nothing ever looks like a pure-black drop shadow. */
-  --shade-weak: oklch(0.195 0.014 118 / 0.07);
-  --shade-mid: oklch(0.195 0.014 118 / 0.1);
-  --shade-strong: oklch(0.195 0.014 118 / 0.14);
-  --edge-highlight: oklch(1 0 0 / 0.72);
+  /* Shade + edge primitives tinted softly to the slate foreground */
+  --shade-weak: rgba(15, 23, 42, 0.05);
+  --shade-mid: rgba(15, 23, 42, 0.08);
+  --shade-strong: rgba(15, 23, 42, 0.12);
+  --edge-highlight: rgba(255, 255, 255, 0.85);
 
-  /* Admin sidebar sits one step off the page ground. */
-  --sidebar: oklch(0.968 0.005 106);
-  --sidebar-foreground: oklch(0.245 0.013 118);
+  /* Admin sidebar sits cleanly off the page ground. */
+  --sidebar: #f8fafc;
+  --sidebar-foreground: #0f172a;
   --sidebar-primary: oklch(0.46 0.098 158);
   --sidebar-primary-foreground: oklch(0.985 0.012 158);
-  --sidebar-accent: oklch(0.938 0.006 106);
-  --sidebar-accent-foreground: oklch(0.212 0.013 118);
-  --sidebar-border: oklch(0.898 0.007 106);
+  --sidebar-accent: #f1f5f9;
+  --sidebar-accent-foreground: #0f172a;
+  --sidebar-border: #e2e8f0;
   --sidebar-ring: oklch(0.46 0.098 158);
 
-  /* ---- Chart palette (light) --------------------------------------------
-     Every value below was produced by snapping the brand hues to the nearest
-     step that passes the six categorical checks, then verified with the
-     palette validator rather than judged by eye. Result for this set:
-       lightness band PASS · chroma floor PASS · CVD separation PASS
-       (worst all-pairs dE 9.2 protan) · normal-vision floor PASS (19.6)
-       · contrast vs surface PASS (all >= 3:1)
-     Re-run the validator before changing any of these. */
+  /* ---- Chart palette (light) -------------------------------------------- */
   --series-1: #00683b; /* spruce, the brand hue */
   --series-2: #b66c18; /* bronze */
   --series-3: #2e69b2; /* slate blue */
 
-  /* Ordinal, single hue 158, monotone lightness. Validated as an ordinal ramp:
-     monotone PASS · adjacent dL >= 0.06 PASS · light-end 2.34:1 PASS. */
   --stage-1: #003c19;
   --stage-2: #005831;
   --stage-3: #14764a;
   --stage-4: #4c946d;
   --stage-5: #7cb393;
 
-  --grid: oklch(0.918 0.006 106);
-  --axis: oklch(0.62 0.012 110);
-}
-
-/* --------------------------------------------------------------------------
-   DARK: "Graphite". Same olive family, inverted. Accent lifts in lightness so
-   the brand stays recognisable instead of going muddy.
-   -------------------------------------------------------------------------- */
-.dark {
-  --background: oklch(0.168 0.008 118);
-  --foreground: oklch(0.968 0.004 106);
-
-  --card: oklch(0.212 0.009 118);
-  --card-foreground: oklch(0.968 0.004 106);
-  --popover: oklch(0.222 0.009 118);
-  --popover-foreground: oklch(0.968 0.004 106);
-
-  --primary: oklch(0.955 0.005 106);
-  --primary-foreground: oklch(0.195 0.014 118);
-
-  --secondary: oklch(0.262 0.011 118);
-  --secondary-foreground: oklch(0.968 0.004 106);
-
-  --muted: oklch(0.258 0.011 118);
-  --muted-foreground: oklch(0.706 0.012 110);
-
-  --accent: oklch(0.278 0.012 118);
-  --accent-foreground: oklch(0.968 0.004 106);
-
-  --destructive: oklch(0.672 0.168 24);
-  --destructive-foreground: oklch(0.152 0.02 24);
-
-  --border: oklch(1 0 0 / 0.095);
-  --input: oklch(1 0 0 / 0.14);
-  --ring: oklch(0.688 0.128 158);
-
-  --spruce: oklch(0.688 0.128 158);
-  --spruce-hover: oklch(0.752 0.126 158);
-  --spruce-ink: oklch(0.172 0.028 158);
-  --spruce-surface: oklch(0.688 0.128 158 / 0.14);
-  --spruce-hairline: oklch(0.688 0.128 158 / 0.3);
-  --spruce-bright: oklch(0.742 0.132 158);
-
-  --ink: oklch(0.132 0.008 118);
-  --ink-foreground: oklch(0.968 0.004 106);
-  --ink-muted: oklch(0.688 0.011 110);
-  --ink-hairline: oklch(1 0 0 / 0.1);
-
-  --warning: oklch(0.762 0.138 76);
-  --warning-surface: oklch(0.762 0.138 76 / 0.16);
-  --info: oklch(0.702 0.108 232);
-  --info-surface: oklch(0.702 0.108 232 / 0.16);
-  --success: oklch(0.688 0.128 158);
-  --success-surface: oklch(0.688 0.128 158 / 0.16);
-
-  --shade-weak: oklch(0 0 0 / 0.4);
-  --shade-mid: oklch(0 0 0 / 0.5);
-  --shade-strong: oklch(0 0 0 / 0.6);
-  --edge-highlight: oklch(1 0 0 / 0.08);
-
-  --sidebar: oklch(0.148 0.008 118);
-  --sidebar-foreground: oklch(0.938 0.004 106);
-  --sidebar-primary: oklch(0.688 0.128 158);
-  --sidebar-primary-foreground: oklch(0.172 0.028 158);
-  --sidebar-accent: oklch(0.238 0.01 118);
-  --sidebar-accent-foreground: oklch(0.968 0.004 106);
-  --sidebar-border: oklch(1 0 0 / 0.085);
-  --sidebar-ring: oklch(0.688 0.128 158);
-
-  /* ---- Chart palette (dark) ---------------------------------------------
-     Selected against the dark chart surface, not flipped from the light set.
-     Validated at surface #181915:
-       lightness band PASS · chroma floor PASS · CVD separation PASS
-       (worst all-pairs dE 14.0 deutan) · normal-vision floor PASS (22.6)
-       · contrast vs surface PASS (all >= 3:1) */
-  --series-1: #3baa73;
-  --series-2: #a35300;
-  --series-3: #4c79ce;
-
-  /* Ordinal ramp re-anchored for dark: the dark end has to clear the dark
-     surface, so the whole ramp lifts. Validated light-end 2.39:1. */
-  --stage-1: #006337;
-  --stage-2: #007c4e;
-  --stage-3: #219463;
-  --stage-4: #61b485;
-  --stage-5: #9bd2b0;
-
-  --grid: oklch(1 0 0 / 0.09);
-  --axis: oklch(0.62 0.012 110);
+  --grid: #e2e8f0;
+  --axis: #64748b;
 }
 
 @layer base {

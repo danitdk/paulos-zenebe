@@ -3,6 +3,7 @@
 import * as React from "react"
 import {
   AlertCircleIcon,
+  ArrowUpRight01Icon,
   Call02Icon,
   CheckmarkCircle02Icon,
   Clock01Icon,
@@ -37,6 +38,18 @@ import { cn } from "@/lib/utils"
  * mints a reference in the same shape the admin inbox expects, so wiring the
  * real endpoint later is a change to `submitEnquiry` alone.
  */
+
+/**
+ * Office location configuration for the contact card and embedded Google Map.
+ * Replace `embedUrl` / `mapsUrl` with exact coordinates or a verified Place URL anytime.
+ */
+const OFFICE_LOCATION = {
+  label: "Megenagna, Addis Ababa, Ethiopia",
+  embedUrl:
+    "https://www.google.com/maps?q=Megenagna,+Addis+Ababa,+Ethiopia&output=embed",
+  mapsUrl:
+    "https://www.google.com/maps/search/?api=1&query=Megenagna+Addis+Ababa+Ethiopia",
+} as const
 
 const schema = z.object({
   name: z.string().trim().min(2, "Enter the name we should reply to."),
@@ -113,53 +126,110 @@ export function QuoteForm() {
 
   return (
     <Section id="quote" tone="muted">
-      <div className="frame grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
+      <div className="frame grid items-start gap-12 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-14 xl:gap-16">
         <Reveal>
           <h2 className="max-w-[18ch] font-display text-[2rem] leading-[1.08] font-extrabold tracking-[-0.03em] sm:text-[2.4rem]">
             Tell us what the room needs
           </h2>
-          <p className="mt-5 max-w-[42ch] text-[16px] leading-relaxed text-muted-foreground">
+          <p className="mt-5 max-w-[44ch] text-[16px] leading-relaxed text-muted-foreground">
             Send the department, the workload and the power and water you have. We reply
             with a specification and a delivered, installed price, usually within two
             working days.
           </p>
 
-          <dl className="mt-10 flex flex-col gap-5 text-[14.5px]">
-            <ContactRow icon={Mail01Icon} label="Email">
-              <a href={`mailto:${company.email}`} className="link-underline">
-                {company.email}
-              </a>
-            </ContactRow>
-            <ContactRow icon={Call02Icon} label="Phone">
-              {/* Stacked tel links need a 24px target each and clear space
-                  between them, or two adjacent numbers become one fat finger. */}
-              <span className="flex flex-col items-start">
-                {company.phones.map((phone) => (
-                  <a
-                    key={phone}
-                    href={`tel:${phone.replace(/\s/g, "")}`}
-                    data-numeric
-                    className="link-underline inline-flex min-h-6 items-center py-0.5"
-                  >
-                    {phone}
-                  </a>
-                ))}
-              </span>
-            </ContactRow>
-            <ContactRow icon={Location01Icon} label="Office">
+          <dl className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+            <ContactCard icon={Mail01Icon} label="Email">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <a
+                  href={`mailto:${company.email}`}
+                  className="link-underline inline-block break-all transition-colors duration-200 hover:text-spruce"
+                >
+                  {company.email}
+                </a>
+                <a
+                  href={`mailto:${company.email}`}
+                  className="inline-flex shrink-0 items-center gap-1 rounded-md bg-[var(--spruce-surface)] px-2.5 py-1 text-[12px] font-semibold text-spruce ring-1 ring-[var(--spruce-hairline)] transition-colors duration-200 hover:bg-spruce hover:text-[var(--spruce-ink)]"
+                >
+                  Email Us
+                </a>
+              </div>
+            </ContactCard>
+
+            <ContactCard icon={Call02Icon} label="Phone">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                  {company.phones.map((phone) => (
+                    <a
+                      key={phone}
+                      href={`tel:${phone.replace(/\s/g, "")}`}
+                      data-numeric
+                      className="link-underline inline-flex min-h-6 items-center py-0.5 transition-colors duration-200 hover:text-spruce"
+                    >
+                      {phone}
+                    </a>
+                  ))}
+                </div>
+                <a
+                  href={`tel:${company.phones[0].replace(/\s/g, "")}`}
+                  className="inline-flex shrink-0 items-center gap-1 rounded-md bg-[var(--spruce-surface)] px-2.5 py-1 text-[12px] font-semibold text-spruce ring-1 ring-[var(--spruce-hairline)] transition-colors duration-200 hover:bg-spruce hover:text-[var(--spruce-ink)]"
+                >
+                  Call Us
+                </a>
+              </div>
+            </ContactCard>
+
+            <ContactCard icon={Location01Icon} label="Office">
               <a
-                href={company.address.mapUrl}
+                href={OFFICE_LOCATION.mapsUrl}
                 target="_blank"
-                rel="noreferrer"
-                className="link-underline"
+                rel="noopener noreferrer"
+                className="link-underline inline-flex items-center gap-1.5 transition-colors duration-200 hover:text-spruce"
               >
-                {company.address.line}, {company.address.city}
+                <span>
+                  {company.address.line}, {company.address.city}
+                </span>
+                <Icon
+                  icon={ArrowUpRight01Icon}
+                  size={14}
+                  strokeWidth={2.2}
+                  className="text-spruce"
+                />
               </a>
-            </ContactRow>
-            <ContactRow icon={Clock01Icon} label="Hours">
-              {company.hours}
-            </ContactRow>
+            </ContactCard>
+
+            <ContactCard icon={Clock01Icon} label="Hours">
+              <span>{company.hours}</span>
+            </ContactCard>
           </dl>
+
+          <div className="mt-4 overflow-hidden rounded-xl border border-border bg-card shadow-ambient">
+            <iframe
+              title={`Office location map — ${OFFICE_LOCATION.label}`}
+              src={OFFICE_LOCATION.embedUrl}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="h-56 w-full border-0 sm:h-64"
+            />
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border bg-card px-4 py-3">
+              <div className="flex min-w-0 items-center gap-2.5">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--spruce-surface)] text-spruce ring-1 ring-[var(--spruce-hairline)]">
+                  <Icon icon={Location01Icon} size={16} strokeWidth={2.2} />
+                </span>
+                <span className="truncate text-[13.5px] font-medium text-foreground">
+                  {OFFICE_LOCATION.label}
+                </span>
+              </div>
+              <a
+                href={OFFICE_LOCATION.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-[var(--spruce-surface)] px-3 py-1.5 text-[12.5px] font-semibold text-spruce ring-1 ring-[var(--spruce-hairline)] transition-colors duration-200 hover:bg-spruce hover:text-[var(--spruce-ink)]"
+              >
+                <span>Open in Google Maps</span>
+                <Icon icon={ArrowUpRight01Icon} size={14} strokeWidth={2.2} />
+              </a>
+            </div>
+          </div>
         </Reveal>
 
         <Reveal delay={0.08}>
@@ -342,7 +412,7 @@ const Field = React.forwardRef<
   )
 })
 
-function ContactRow({
+function ContactCard({
   icon,
   label,
   children,
@@ -352,14 +422,20 @@ function ContactRow({
   children: React.ReactNode
 }) {
   // One wrapper div holding the dt/dd pair directly: a `dl` may not have the
-  // pair nested two levels down. The icon rides inside the term.
+  // pair nested two levels down.
   return (
-    <div>
-      <dt className="flex items-center gap-2 text-[12px] tracking-[0.04em] text-muted-foreground uppercase">
-        <Icon icon={icon} size={16} className="text-spruce" />
-        {label}
-      </dt>
-      <dd className="mt-1.5 pl-6">{children}</dd>
+    <div className="flex items-start gap-3.5 rounded-xl border border-border bg-card p-3.5 shadow-ambient transition-[border-color,box-shadow,transform] duration-300 ease-spatial hover:-translate-y-[1px] hover:border-[var(--spruce-hairline)] hover:shadow-raised sm:p-4">
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--spruce-surface)] text-spruce ring-1 ring-[var(--spruce-hairline)]">
+        <Icon icon={icon} size={20} strokeWidth={2.2} />
+      </span>
+      <div className="min-w-0 flex-1">
+        <dt className="font-mono text-[11px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
+          {label}
+        </dt>
+        <dd className="mt-1 text-[14.5px] font-medium leading-snug text-foreground">
+          {children}
+        </dd>
+      </div>
     </div>
   )
 }

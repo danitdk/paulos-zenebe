@@ -69,12 +69,10 @@ export type Commodity = {
 export type Partner = {
   slug: string
   name: string
-  /** Where the manufacturer is based. */
-  country: string
-  /** Which product families this brand covers for us. */
-  covers: string[]
-  /** Year the distribution agreement started. */
-  since: number
+  /** Logo asset path or key resolved via `lib/images.ts`. */
+  logo: string
+  /** Visual surface polarity matching the logo artwork background. */
+  logoSurface: "light" | "dark"
 }
 
 export type Capability = {

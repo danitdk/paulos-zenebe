@@ -9,12 +9,12 @@ const socialIcons = { Telegram: TelegramIcon, Facebook: FacebookIcon }
 
 export function SiteFooter() {
   return (
-    <footer className="bg-[var(--ink)] text-[var(--ink-foreground)]">
+    <footer className="border-t border-border bg-[#F8FAFC] text-foreground">
       <div className="frame py-16 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
           <div>
             <BrandMark />
-            <p className="mt-5 max-w-[34ch] text-[14px] leading-relaxed text-[var(--ink-muted)]">
+            <p className="mt-5 max-w-[34ch] text-[14px] leading-relaxed text-muted-foreground">
               {company.summary}
             </p>
 
@@ -24,21 +24,24 @@ export function SiteFooter() {
                 href={company.address.mapUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="link-underline inline-flex min-h-6 items-center py-0.5"
+                className="link-underline inline-flex min-h-6 items-center py-0.5 transition-colors hover:text-spruce"
               >
                 {company.address.line}, {company.address.city}, {company.address.country}
               </a>
-              <a href={`mailto:${company.email}`} className="link-underline inline-flex min-h-6 items-center py-0.5">
-                {company.email}
+              <a
+                href={`mailto:${company.email}`}
+                className="link-underline inline-flex min-h-6 items-center py-0.5 transition-colors hover:text-spruce"
+              >
+                Email Us · {company.email}
               </a>
               {company.phones.map((phone) => (
                 <a
                   key={phone}
                   href={`tel:${phone.replace(/\s/g, "")}`}
                   data-numeric
-                  className="link-underline inline-flex min-h-6 items-center py-0.5"
+                  className="link-underline inline-flex min-h-6 items-center py-0.5 transition-colors hover:text-spruce"
                 >
-                  {phone}
+                  Call Us · {phone}
                 </a>
               ))}
             </address>
@@ -51,7 +54,7 @@ export function SiteFooter() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={item.label}
-                  className="grid size-9 place-items-center rounded-md ring-1 ring-[var(--ink-hairline)] transition-colors duration-300 ease-out-expo hover:bg-white/8 hover:text-spruce"
+                  className="grid size-9 place-items-center rounded-md bg-white text-foreground ring-1 ring-border transition-colors duration-300 ease-out-expo hover:bg-[var(--spruce-surface)] hover:text-spruce hover:ring-[var(--spruce-hairline)]"
                 >
                   <Icon
                     icon={socialIcons[item.icon as keyof typeof socialIcons]}
@@ -65,7 +68,7 @@ export function SiteFooter() {
           <nav aria-label="Footer" className="grid gap-10 sm:grid-cols-3">
             {footerNav.map((group) => (
               <div key={group.heading}>
-                <h2 className="font-display text-[13.5px] font-bold tracking-[-0.01em]">
+                <h2 className="font-display text-[13.5px] font-bold tracking-[-0.01em] text-foreground">
                   {group.heading}
                 </h2>
                 <ul className="mt-4 flex flex-col gap-2.5">
@@ -73,7 +76,7 @@ export function SiteFooter() {
                     <li key={link.label}>
                       <Link
                         href={link.href}
-                        className="text-[13.5px] text-[var(--ink-muted)] transition-colors duration-300 ease-out-expo hover:text-[var(--ink-foreground)]"
+                        className="text-[13.5px] text-muted-foreground transition-colors duration-300 ease-out-expo hover:text-spruce"
                       >
                         {link.label}
                       </Link>
@@ -85,7 +88,7 @@ export function SiteFooter() {
           </nav>
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-[var(--ink-hairline)] pt-7 text-[12.5px] text-[var(--ink-muted)] sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 flex flex-col gap-3 border-t border-border pt-7 text-[12.5px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>
             &copy; {new Date().getFullYear()} {company.legalName}. All rights reserved.
           </p>

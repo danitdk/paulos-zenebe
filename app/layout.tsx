@@ -72,10 +72,9 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 }
 
-/* Light is the default theme, so the browser chrome matches it rather than the
-   operating system. A reader who switches to dark does so deliberately. */
+/* Light Mode is enforced site-wide so the browser chrome always matches. */
 export const viewport: Viewport = {
-  themeColor: "#fbfaf7",
+  themeColor: "#ffffff",
 }
 
 export default function RootLayout({

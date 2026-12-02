@@ -1,141 +1,86 @@
-import { RevealGroup, RevealItem } from "@/components/motion/reveal"
+import Image from "next/image"
+
+import { Reveal } from "@/components/motion/reveal"
 import { partners } from "@/lib/data/catalog"
+import { resolveImage } from "@/lib/images"
 import { cn } from "@/lib/utils"
 
 /**
- * Partner manufacturers, sitting directly under the hero rather than inside
- * it. These are real companies but none of them publishes a mark we can use, so
- * each gets a typographic monogram plate. The plate geometry varies per brand
- * so the row reads as five marks rather than five copies of one placeholder.
+ * Executive-grade B2B Partner Trust Bar positioned directly above the footer.
  *
- * Logos only. Which brand covers which product family is useful information,
- * but it belongs on the product cards and in the catalogue menu, not printed
- * under a logo where it adds nothing a buyer does not already know. The year
- * is the exception: how long an agreement has run is the thing a buyer is
- * actually weighing when they read a roster like this.
- *
- * The heading is set in plain body type, not as a tracked-out mono cap. The page
- * had a dozen of those and they had stopped separating anything.
+ * Single-layer low-profile tiles with surface-matched logo frames (`#FFFFFF`
+ * for light-ground marks and `#191919` for EMP) and calibrated zoom scaling so
+ * all five marks read with balanced visual weight in both Light and Dark mode.
  */
-
-type PlateShape = "square" | "circle" | "rounded" | "rule" | "notch"
-
-const plates: Record<string, { initials: string; shape: PlateShape }> = {
-  aeonmed: { initials: "AE", shape: "circle" },
-  urit: { initials: "UR", shape: "square" },
-  "dawei-medical": { initials: "DW", shape: "rounded" },
-  folee: { initials: "FL", shape: "rule" },
-  "be-technology": { initials: "BE", shape: "notch" },
-}
-
 export function PartnerRoster() {
   return (
     <section
       id="partners"
       aria-labelledby="partners-heading"
-      className="border-y border-border bg-muted/40"
+      className="border-t border-border bg-background"
       style={{ scrollMarginTop: "6rem" }}
     >
-      <div className="frame py-10 md:py-12">
+      <div className="frame py-12 md:py-14">
         <h2
           id="partners-heading"
-          className="text-[13.5px] text-muted-foreground"
+          className="text-center text-xs font-semibold tracking-[0.16em] text-muted-foreground uppercase"
         >
-          Manufacturers we represent in Ethiopia
+          Trusted global manufacturers we represent in Ethiopia
         </h2>
 
-        {/* Column hairlines only appear at `xl`, the first width where five
-            names fit across without truncating. Below that the brands wrap to
-            two rows and dividers would only add noise, so the grid falls back
-            to plain spacing. */}
-        <RevealGroup
-          as="ul"
-          stagger={0.06}
-          className="mt-7 grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 xl:grid-cols-5 xl:gap-x-0 xl:gap-y-0 xl:divide-x xl:divide-border"
-        >
-          {partners.map((partner) => {
-            const plate = plates[partner.slug]
-            return (
-              <RevealItem
-                as="li"
-                key={partner.slug}
-                className="flex items-center gap-3 xl:px-6 xl:first:pl-0 xl:last:pr-0"
-              >
-                <Monogram initials={plate.initials} shape={plate.shape} />
-                <span className="min-w-0">
-                  <span className="block truncate font-display text-[15px] leading-tight font-bold tracking-[-0.02em]">
-                    {partner.name}
-                  </span>
-                  <span className="mt-0.5 block font-mono text-[10.5px] text-muted-foreground">
-                    since {partner.since}
-                  </span>
-                </span>
-              </RevealItem>
-            )
-          })}
-        </RevealGroup>
+        <Reveal amount={0.05} className="mt-7">
+          <ul className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-5 lg:gap-4">
+            {partners.map((partner) => {
+              const resolved = resolveImage(partner.logo, `${partner.name} logo`)
+              const isDarkSurface = partner.logoSurface === "dark"
+
+              return (
+                <li
+                  key={partner.slug}
+                  className={cn(
+                    "group/partner flex flex-col overflow-hidden rounded-xl border border-border/80 shadow-ambient",
+                    "transition-[transform,box-shadow,border-color] duration-300 ease-spatial",
+                    "hover:-translate-y-0.5 hover:border-spruce/40 hover:shadow-raised",
+                    "dark:border-white/10 dark:hover:border-spruce/50"
+                  )}
+                >
+                  <div
+                    className={cn(
+                      "flex h-20 w-full items-center justify-center overflow-hidden",
+                      isDarkSurface ? "bg-[#191919]" : "bg-[#ffffff]"
+                    )}
+                  >
+                    <div
+                      className={cn(
+                        "relative h-full w-full transition-transform duration-500 ease-spatial",
+                        isDarkSurface
+                          ? "scale-[1.45] [mask-image:linear-gradient(to_right,transparent,black_14%,black_86%,transparent)] group-hover/partner:scale-[1.52]"
+                          : "scale-[1.58] group-hover/partner:scale-[1.65]"
+                      )}
+                    >
+                      <Image
+                        src={resolved.src}
+                        alt={resolved.alt || `${partner.name} logo`}
+                        fill
+                        sizes="(min-width: 1024px) 240px, 200px"
+                        placeholder={resolved.placeholder}
+                        blurDataURL={resolved.blurDataURL}
+                        className="object-contain object-center"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="border-t border-border/60 bg-card px-3 py-2 text-center dark:border-white/10">
+                    <span className="block truncate text-xs font-semibold tracking-[-0.01em] text-foreground/90 transition-colors duration-300 group-hover/partner:text-spruce">
+                      {partner.name}
+                    </span>
+                  </div>
+                </li>
+              )
+            })}
+          </ul>
+        </Reveal>
       </div>
     </section>
   )
-}
-
-/**
- * A monogram in a machined plate. Kept to plain geometry: a ring, a filled
- * square, a rounded plate, a leading rule and a notched corner. No attempt is
- * made to imitate any manufacturer's real trademark.
- */
-function Monogram({ initials, shape }: { initials: string; shape: PlateShape }) {
-  const label = (
-    <span className="font-display text-[11px] font-extrabold tracking-[-0.03em]">
-      {initials}
-    </span>
-  )
-
-  const base =
-    "grid size-10 shrink-0 place-items-center text-foreground/80 transition-colors duration-400 ease-out-expo"
-
-  switch (shape) {
-    case "circle":
-      return (
-        <span aria-hidden className={cn(base, "rounded-full ring-1 ring-foreground/25")}>
-          {label}
-        </span>
-      )
-    case "square":
-      return (
-        <span
-          aria-hidden
-          className={cn(base, "rounded-sm bg-foreground text-background")}
-        >
-          {label}
-        </span>
-      )
-    case "rounded":
-      return (
-        <span aria-hidden className={cn(base, "rounded-md bg-foreground/10")}>
-          {label}
-        </span>
-      )
-    case "rule":
-      // `place-items-center` on the shared base centres the glyph; the rule is
-      // absolutely positioned so it cannot shift that baseline.
-      return (
-        <span aria-hidden className={cn(base, "relative")}>
-          <span className="absolute inset-y-1.5 left-0 w-[2px] bg-spruce" />
-          {label}
-        </span>
-      )
-    case "notch":
-      return (
-        <span
-          aria-hidden
-          className={cn(
-            base,
-            "bg-foreground/10 [clip-path:polygon(0_0,100%_0,100%_72%,72%_100%,0_100%)]"
-          )}
-        >
-          {label}
-        </span>
-      )
-  }
 }

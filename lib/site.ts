@@ -88,10 +88,10 @@ export const footerNav = [
   {
     heading: "Export commodities",
     links: [
-      { label: "Coffee", href: "/#commodities" },
-      { label: "Oilseeds", href: "/#commodities" },
-      { label: "Pulses", href: "/#commodities" },
-      { label: "Spices", href: "/#commodities" },
+      { label: "Coffee", href: "/?group=Coffee#commodities" },
+      { label: "Oilseeds", href: "/?group=Oilseeds#commodities" },
+      { label: "Pulses", href: "/?group=Pulses#commodities" },
+      { label: "Spices", href: "/?group=Spices#commodities" },
     ],
   },
   {
@@ -100,7 +100,7 @@ export const footerNav = [
       { label: "About", href: "/#about" },
       { label: "Service and support", href: "/#capabilities" },
       { label: "Partner brands", href: "/#partners" },
-      { label: "Request a quote", href: "/#quote" },
+      { label: "Contact Us", href: "/#quote" },
     ],
   },
 ] as const

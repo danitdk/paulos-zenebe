@@ -32,7 +32,7 @@ export const hero = {
   subtext:
     "Export earnings buy the foreign currency that brings medical equipment into Ethiopian hospitals. One company, both directions.",
   primaryCta: { label: "Browse equipment", href: "/products" },
-  secondaryCta: { label: "Request a quote", href: "/#quote" },
+  secondaryCta: { label: "Contact Us", href: "/#quote" },
 } as const
 
 /**

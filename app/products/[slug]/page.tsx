@@ -143,7 +143,7 @@ export default async function ProductPage(props: PageProps<"/products/[slug]">) 
             </div>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <Cta href="/#quote">Request a quote</Cta>
+              <Cta href="/#quote">Contact Us</Cta>
               <Cta href="/#capabilities" tone="outline">
                 Service and support
               </Cta>

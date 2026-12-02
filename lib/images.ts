@@ -48,6 +48,11 @@ import spicesGinger from "@/public/img/spices-ginger.webp"
 import spicesTurmeric from "@/public/img/spices-turmeric.webp"
 import warehouseGrain from "@/public/img/warehouse-grain.webp"
 import warehouseStore from "@/public/img/warehouse-store.webp"
+import beBiotechLogo from "@/logos/be-biotech.jpg"
+import mindrayLogo from "@/logos/mindray.jpg"
+import empLogo from "@/logos/emp.jpg"
+import zybioLogo from "@/logos/zybio.jpg"
+import contecLogo from "@/logos/contec.jpg"
 
 export const images = {
   // The hero runs two tall columns, one per direction of trade.
@@ -104,6 +109,18 @@ export const images = {
   "/img/product-couch.webp": productCouch,
   "/img/service-lab.webp": serviceLab,
   "/img/cleanroom.webp": cleanroom,
+
+  // Manufacturer partner logos
+  beBiotechLogo,
+  mindrayLogo,
+  empLogo,
+  zybioLogo,
+  contecLogo,
+  "/logos/be-biotech.jpg": beBiotechLogo,
+  "/logos/mindray.jpg": mindrayLogo,
+  "/logos/emp.jpg": empLogo,
+  "/logos/zybio.jpg": zybioLogo,
+  "/logos/contec.jpg": contecLogo,
 } as const
 
 export type ImageKey = keyof typeof images
@@ -143,6 +160,11 @@ export const imagePaths: Record<string, ImageKey> = {
   "/img/spices-turmeric.webp": "spicesTurmeric",
   "/img/warehouse-grain.webp": "warehouseGrain",
   "/img/warehouse-store.webp": "warehouseStore",
+  "/logos/be-biotech.jpg": "beBiotechLogo",
+  "/logos/mindray.jpg": "mindrayLogo",
+  "/logos/emp.jpg": "empLogo",
+  "/logos/zybio.jpg": "zybioLogo",
+  "/logos/contec.jpg": "contecLogo",
 }
 
 /**
@@ -217,6 +239,18 @@ export const imageAlt: Record<string, string> = {
   "/stages/ship.jpg": "Container ship at an international cargo port terminal with gantry cranes",
   "/stages/install.jpg": "Biomedical engineers calibrating and testing hospital equipment",
   "/stages/service.jpg": "Medical maintenance engineers servicing a laboratory microscope",
+
+  // Manufacturer partner logos
+  beBiotechLogo: "B&E Bio-Tech manufacturer logo",
+  mindrayLogo: "Mindray manufacturer logo",
+  empLogo: "EMP manufacturer logo",
+  zybioLogo: "Zybio manufacturer logo",
+  contecLogo: "Contec manufacturer logo",
+  "/logos/be-biotech.jpg": "B&E Bio-Tech manufacturer logo",
+  "/logos/mindray.jpg": "Mindray manufacturer logo",
+  "/logos/emp.jpg": "EMP manufacturer logo",
+  "/logos/zybio.jpg": "Zybio manufacturer logo",
+  "/logos/contec.jpg": "Contec manufacturer logo",
 }
 
 export function image(key: ImageKey) {

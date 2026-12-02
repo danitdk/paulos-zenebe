@@ -4,13 +4,8 @@ import { cn } from "@/lib/utils"
 /**
  * Section shell and heading.
  *
- * The heading stacks vertically on purpose. The "big headline left, small
- * explainer paragraph floating right" arrangement is the templated default and
- * it splits a section's message in two; one focused message per section reads
+ * The heading stacks vertically on purpose. One focused message per section reads
  * better and survives a narrow viewport without special cases.
- *
- * `eyebrow` exists but is rationed. Across the whole landing page only three
- * sections carry one. A section's position on the page already categorises it.
  */
 export function Section({
   id,
@@ -22,14 +17,14 @@ export function Section({
   id?: string
   children: React.ReactNode
   className?: string
-  /** `ink` is a deeper step of the same palette, not a theme inversion. */
+  /** All section tones stay within the unified Light Mode palette. */
   tone?: "paper" | "muted" | "ink"
   size?: "default" | "tight" | "flush"
 }) {
   const tones = {
     paper: "bg-background",
-    muted: "bg-muted/45",
-    ink: "bg-[var(--ink)] text-[var(--ink-foreground)]",
+    muted: "bg-[#F8FAFC]",
+    ink: "bg-[#F1F5F9] text-foreground border-y border-border",
   }
 
   const sizes = {
@@ -80,7 +75,7 @@ export function SectionHeading({
         <p
           className={cn(
             "mb-4 font-mono text-[11px] tracking-[0.16em] uppercase",
-            tone === "ink" ? "text-[var(--spruce-bright)]" : "text-muted-foreground"
+            tone === "ink" ? "text-spruce" : "text-muted-foreground"
           )}
         >
           {eyebrow}
@@ -92,12 +87,7 @@ export function SectionHeading({
       </h2>
 
       {body ? (
-        <p
-          className={cn(
-            "mt-5 max-w-[52ch] text-[16px] leading-relaxed",
-            tone === "ink" ? "text-[var(--ink-muted)]" : "text-muted-foreground"
-          )}
-        >
+        <p className="mt-5 max-w-[52ch] text-[16px] leading-relaxed text-muted-foreground">
           {body}
         </p>
       ) : null}

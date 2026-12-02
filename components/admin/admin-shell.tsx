@@ -21,7 +21,6 @@ import {
 import { CommandPalette } from "@/components/admin/command-palette"
 import { BrandMark } from "@/components/site/brand-mark"
 import { Icon } from "@/components/site/icon"
-import { ThemeToggle } from "@/components/site/theme-toggle"
 import { team } from "@/lib/data/admin"
 import { layer } from "@/lib/site"
 import { cn } from "@/lib/utils"
@@ -190,7 +189,6 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             >
               View site
             </Link>
-            <ThemeToggle />
           </div>
         </header>
 
