@@ -48,11 +48,11 @@ import spicesGinger from "@/public/img/spices-ginger.webp"
 import spicesTurmeric from "@/public/img/spices-turmeric.webp"
 import warehouseGrain from "@/public/img/warehouse-grain.webp"
 import warehouseStore from "@/public/img/warehouse-store.webp"
-import beBiotechLogo from "@/logos/be-biotech.jpg"
-import mindrayLogo from "@/logos/mindray.jpg"
-import empLogo from "@/logos/emp.jpg"
-import zybioLogo from "@/logos/zybio.jpg"
-import contecLogo from "@/logos/contec.jpg"
+import beBiotechLogo from "@/public/logos/be-biotech.jpg"
+import mindrayLogo from "@/public/logos/mindray.jpg"
+import empLogo from "@/public/logos/emp.jpg"
+import zybioLogo from "@/public/logos/zybio.jpg"
+import contecLogo from "@/public/logos/contec.jpg"
 
 export const images = {
   // The hero runs two tall columns, one per direction of trade.
