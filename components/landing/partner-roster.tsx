@@ -74,6 +74,11 @@ export function PartnerRoster() {
                     <span className="block truncate text-xs font-semibold tracking-[-0.01em] text-foreground/90 transition-colors duration-300 group-hover/partner:text-spruce">
                       {partner.name}
                     </span>
+                    {partner.since && (
+                      <span className="mt-0.5 block font-mono text-[10px] text-muted-foreground">
+                        since {partner.since}
+                      </span>
+                    )}
                   </div>
                 </li>
               )

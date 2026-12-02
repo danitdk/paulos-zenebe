@@ -11,7 +11,7 @@ import {
 } from "@hugeicons/core-free-icons"
 
 import { Icon } from "@/components/site/icon"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { availabilityLabel, getCategory } from "@/lib/data/catalog"
 import { resolveImage } from "@/lib/images"
 import { cn } from "@/lib/utils"
@@ -351,18 +351,13 @@ export function ProductDetailModal({
             >
               Close
             </Button>
-            <Button
-              asChild
-              variant="spruce"
-              size="sm"
+            <a
+              href={`/#quote?subject=${encodeURIComponent(product.name)}`}
+              onClick={onClose}
+              className={buttonVariants({ variant: "spruce", size: "sm" })}
             >
-              <a
-                href={`/#quote?subject=${encodeURIComponent(product.name)}`}
-                onClick={onClose}
-              >
-                Contact Us
-              </a>
-            </Button>
+              Contact Us
+            </a>
           </div>
         </div>
       </div>

@@ -73,6 +73,8 @@ export type Partner = {
   logo: string
   /** Visual surface polarity matching the logo artwork background. */
   logoSurface: "light" | "dark"
+  /** Optional partnership start year/label. */
+  since?: string | number
 }
 
 export type Capability = {

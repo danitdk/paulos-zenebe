@@ -8,7 +8,7 @@ import { Cancel01Icon, CheckmarkCircle02Icon } from "@hugeicons/core-free-icons"
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal"
 import { Icon } from "@/components/site/icon"
 import { Section, SectionHeading } from "@/components/site/section"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { Tabs, TabsContent } from "@/components/ui/tabs"
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs"
 import {
@@ -555,18 +555,13 @@ function CommodityDetailModal({
             >
               Close
             </Button>
-            <Button
-              asChild
-              variant="spruce"
-              size="sm"
+            <a
+              href={`/#quote?subject=${encodeURIComponent(commodity.name)}`}
+              onClick={onClose}
+              className={buttonVariants({ variant: "spruce", size: "sm" })}
             >
-              <a
-                href={`/#quote?subject=${encodeURIComponent(commodity.name)}`}
-                onClick={onClose}
-              >
-                Contact Us
-              </a>
-            </Button>
+              Contact Us
+            </a>
           </div>
         </div>
       </div>
