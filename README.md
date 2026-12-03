@@ -10,7 +10,7 @@ wired to a backend yet.
 - **Milestone 1** - public site: landing page, equipment catalogue, product
   pages, enquiry form.
 - **Milestone 2** - admin CMS: dashboard, enquiry inbox, catalogue editor,
-  commodities, landing page content, media library, reports, settings.
+  commodities, landing page content, media library, reports, settings....
 
 ## Running it
 
