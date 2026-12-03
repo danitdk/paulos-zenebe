@@ -40,13 +40,6 @@ const sections = [
     anchor: "/",
   },
   {
-    id: "partners",
-    name: "Manufacturer roster",
-    fields: "Five manufacturers with the year each agreement started",
-    preview: "Aeonmed, Urit, Dawei Medical, Folee, B&E Technology",
-    anchor: "/#partners",
-  },
-  {
     id: "loop",
     name: "The loop",
     fields:
@@ -108,9 +101,16 @@ const sections = [
   {
     id: "quote",
     name: "Enquiry form",
-    fields: "Intro copy, contact details and the enquiry subject options",
+    fields: "Intro copy, contact cards, interactive office map and enquiry subject options",
     preview: "Tell us what the room needs",
     anchor: "/#quote",
+  },
+  {
+    id: "partners",
+    name: "Manufacturer trust bar",
+    fields: "Five partner manufacturer logos positioned directly above the footer",
+    preview: "B&E, Mindray, EMP, Zybio, Contec",
+    anchor: "/#partners",
   },
 ]
 

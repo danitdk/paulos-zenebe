@@ -5,7 +5,7 @@ import Image from "next/image"
 import { useSearchParams } from "next/navigation"
 import { Cancel01Icon, CheckmarkCircle02Icon } from "@hugeicons/core-free-icons"
 
-import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal"
+import { Reveal } from "@/components/motion/reveal"
 import { Icon } from "@/components/site/icon"
 import { Section, SectionHeading } from "@/components/site/section"
 import { Button, buttonVariants } from "@/components/ui/button"
@@ -243,20 +243,16 @@ function CommoditiesContent() {
                 value={group}
                 className="mt-8 animate-in fade-in-0 slide-in-from-bottom-2 duration-300 ease-spatial outline-none"
               >
-                <RevealGroup
-                  stagger={0.06}
-                  amount={0.1}
-                  className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4"
-                >
+                <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
                   {commoditiesByGroup(group).map((commodity) => (
-                    <RevealItem as="div" key={commodity.slug} className="h-full">
+                    <div key={commodity.slug} className="h-full">
                       <CompactCommodityCard
                         commodity={commodity}
                         onSelect={setSelectedCommodity}
                       />
-                    </RevealItem>
+                    </div>
                   ))}
-                </RevealGroup>
+                </div>
               </TabsContent>
             ))}
           </Tabs>
@@ -317,20 +313,13 @@ function CompactCommodityCard({
 
   return (
     <article className="bezel group/card flex h-full flex-col transition-[transform,box-shadow] duration-500 ease-spatial hover:-translate-y-[3px] hover:shadow-raised">
-      <div
-        role="button"
-        tabIndex={0}
+      <button
+        type="button"
         onClick={() => onSelect(commodity)}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault()
-            onSelect(commodity)
-          }
-        }}
-        className="flex flex-1 flex-col cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-spruce rounded-lg"
+        className="flex flex-1 flex-col text-left cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-spruce rounded-t-lg"
       >
         {/* Commodity image */}
-        <div className="bezel-core relative aspect-[5/3] overflow-hidden bg-muted">
+        <div className="bezel-core relative aspect-[5/3] w-full overflow-hidden bg-muted">
           <Image
             src={resolved.src}
             alt={resolved.alt || commodity.name}
@@ -342,31 +331,28 @@ function CompactCommodityCard({
           />
         </div>
 
-        {/* Card details: ONLY title, scientific name/subtitle, and Read Details button */}
-        <div className="flex flex-1 flex-col p-4">
+        {/* Card details: ONLY title and scientific name/subtitle */}
+        <div className="flex w-full flex-1 flex-col px-4 pt-4 pb-2">
           <h3 className="font-display text-[17px] leading-tight font-bold tracking-[-0.02em] text-foreground">
             {commodity.name}
           </h3>
           <p className="mt-1 text-[12.5px] text-muted-foreground italic line-clamp-1">
             {commodity.tradeName}
           </p>
-
-          {/* Action button aligned at the bottom */}
-          <div className="mt-auto pt-4">
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              className="w-full text-[12.5px] font-medium border-border/80 transition-colors group-hover/card:border-spruce/40 group-hover/card:bg-[var(--spruce-surface)] group-hover/card:text-spruce"
-              onClick={(e) => {
-                e.stopPropagation()
-                onSelect(commodity)
-              }}
-            >
-              Read Details
-            </Button>
-          </div>
         </div>
+      </button>
+
+      {/* Action button aligned at the bottom */}
+      <div className="px-4 pt-2 pb-4">
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          className="w-full text-[12.5px] font-medium border-border/80 transition-colors group-hover/card:border-spruce/40 group-hover/card:bg-[var(--spruce-surface)] group-hover/card:text-spruce"
+          onClick={() => onSelect(commodity)}
+        >
+          Read Details
+        </Button>
       </div>
     </article>
   )
@@ -556,7 +542,7 @@ function CommodityDetailModal({
               Close
             </Button>
             <a
-              href={`/#quote?subject=${encodeURIComponent(commodity.name)}`}
+              href={`/?subject=${encodeURIComponent(commodity.name)}#quote`}
               onClick={onClose}
               className={buttonVariants({ variant: "spruce", size: "sm" })}
             >

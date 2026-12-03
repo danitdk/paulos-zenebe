@@ -35,17 +35,10 @@ export function CompactProductCard({
 
   return (
     <article className="bezel group/card flex h-full flex-col transition-[transform,box-shadow] duration-500 ease-spatial hover:-translate-y-[3px] hover:shadow-raised">
-      <div
-        role="button"
-        tabIndex={0}
+      <button
+        type="button"
         onClick={() => onSelect(product)}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault()
-            onSelect(product)
-          }
-        }}
-        className="flex flex-1 flex-col cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-spruce rounded-lg"
+        className="flex flex-1 flex-col text-left cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-spruce rounded-t-lg"
       >
         {/* Product image */}
         <div className="bezel-core relative aspect-[4/3] w-full overflow-hidden bg-white">
@@ -78,8 +71,8 @@ export function CompactProductCard({
         </div>
 
         {/* Card details */}
-        <div className="flex flex-1 flex-col p-4">
-          <div className="flex items-center justify-between gap-1.5">
+        <div className="flex w-full flex-1 flex-col px-4 pt-4 pb-2">
+          <div className="flex w-full items-center justify-between gap-1.5">
             <p className="font-mono text-[10.5px] tracking-[0.08em] text-muted-foreground uppercase truncate">
               {product.brand} · {product.model}
             </p>
@@ -93,23 +86,20 @@ export function CompactProductCard({
           <h3 className="mt-1.5 font-display text-[15.5px] leading-snug font-bold tracking-[-0.02em] text-foreground line-clamp-2">
             {product.name}
           </h3>
-
-          {/* Action button aligned at the bottom */}
-          <div className="mt-auto pt-4">
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              className="w-full text-[12.5px] font-medium border-border/80 transition-colors group-hover/card:border-spruce/40 group-hover/card:bg-[var(--spruce-surface)] group-hover/card:text-spruce"
-              onClick={(e) => {
-                e.stopPropagation()
-                onSelect(product)
-              }}
-            >
-              Read Details
-            </Button>
-          </div>
         </div>
+      </button>
+
+      {/* Action button aligned at the bottom */}
+      <div className="px-4 pt-2 pb-4">
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          className="w-full text-[12.5px] font-medium border-border/80 transition-colors group-hover/card:border-spruce/40 group-hover/card:bg-[var(--spruce-surface)] group-hover/card:text-spruce"
+          onClick={() => onSelect(product)}
+        >
+          Read Details
+        </Button>
       </div>
     </article>
   )
@@ -352,7 +342,7 @@ export function ProductDetailModal({
               Close
             </Button>
             <a
-              href={`/#quote?subject=${encodeURIComponent(product.name)}`}
+              href={`/?subject=${encodeURIComponent(product.name)}#quote`}
               onClick={onClose}
               className={buttonVariants({ variant: "spruce", size: "sm" })}
             >

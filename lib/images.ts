@@ -11,6 +11,8 @@
  * `docs/assets.md` for provenance and the replacement checklist.
  */
 
+import type { StaticImageData } from "next/image"
+
 import catFurniture from "@/public/img/cat-furniture.webp"
 import catPharma from "@/public/img/cat-pharma.webp"
 import catImaging from "@/public/img/cat-imaging.webp"
@@ -262,30 +264,30 @@ export function image(key: ImageKey) {
  * or custom public URL to a Next.js-compatible Image src, alt, and blur placeholder.
  */
 export function resolveImage(keyOrPath: string, fallbackAlt = ""): {
-  src: any
+  src: StaticImageData | string
   alt: string
   blurDataURL?: string
   placeholder?: "blur" | "empty"
 } {
   if (keyOrPath in images) {
     const key = keyOrPath as ImageKey
-    const staticImg: any = images[key]
+    const staticImg: StaticImageData = images[key]
     return {
       src: staticImg,
       alt: imageAlt[key] || fallbackAlt,
-      blurDataURL: staticImg?.blurDataURL,
-      placeholder: staticImg?.blurDataURL ? "blur" : "empty",
+      blurDataURL: staticImg.blurDataURL,
+      placeholder: staticImg.blurDataURL ? "blur" : "empty",
     }
   }
 
   const mappedKey = imagePaths[keyOrPath]
   if (mappedKey && mappedKey in images) {
-    const staticImg: any = images[mappedKey]
+    const staticImg: StaticImageData = images[mappedKey]
     return {
       src: staticImg,
       alt: imageAlt[mappedKey] || fallbackAlt,
-      blurDataURL: staticImg?.blurDataURL,
-      placeholder: staticImg?.blurDataURL ? "blur" : "empty",
+      blurDataURL: staticImg.blurDataURL,
+      placeholder: staticImg.blurDataURL ? "blur" : "empty",
     }
   }
 

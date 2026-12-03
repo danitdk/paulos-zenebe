@@ -4,7 +4,7 @@ import * as React from "react"
 import Link from "next/link"
 import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons"
 
-import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal"
+import { Reveal } from "@/components/motion/reveal"
 import { Icon } from "@/components/site/icon"
 import { Section, SectionHeading } from "@/components/site/section"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -89,42 +89,38 @@ export function FeaturedRail() {
             </div>
 
             {/* "All equipment" tab */}
-            <TabsContent value="all" className="mt-8">
-              <RevealGroup
-                stagger={0.03}
-                amount={0.05}
-                className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-              >
+            <TabsContent value="all" className="mt-8 animate-in fade-in-0 duration-200">
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {products.map((product) => (
-                  <RevealItem as="div" key={product.slug} className="h-full">
+                  <div key={product.slug} className="h-full">
                     <CompactProductCard
                       product={product}
                       onSelect={setSelectedProduct}
                     />
-                  </RevealItem>
+                  </div>
                 ))}
-              </RevealGroup>
+              </div>
             </TabsContent>
 
             {/* Individual Category Tabs */}
             {categories.map((cat) => {
               const catProducts = products.filter((p) => p.category === cat.slug)
               return (
-                <TabsContent key={cat.slug} value={cat.slug} className="mt-8">
-                  <RevealGroup
-                    stagger={0.04}
-                    amount={0.05}
-                    className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-                  >
+                <TabsContent
+                  key={cat.slug}
+                  value={cat.slug}
+                  className="mt-8 animate-in fade-in-0 duration-200"
+                >
+                  <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                     {catProducts.map((product) => (
-                      <RevealItem as="div" key={product.slug} className="h-full">
+                      <div key={product.slug} className="h-full">
                         <CompactProductCard
                           product={product}
                           onSelect={setSelectedProduct}
                         />
-                      </RevealItem>
+                      </div>
                     ))}
-                  </RevealGroup>
+                  </div>
                 </TabsContent>
               )
             })}
