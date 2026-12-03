@@ -760,7 +760,7 @@ export const products: Product[] = [
       "A dedicated enteral feeding pump for intensive care and long-stay wards. Setting a dose target rather than a rate makes a nursing handover unambiguous, and the pump stops itself at the target.",
       "The keypad and rotor are sealed for wipe-down cleaning, which is the failure point on general-purpose pumps used for feed.",
     ],
-    image: "/img/cat-lifesupport.webp",
+    image: "/categories/family-7.jpg",
     availability: "in-stock",
     leadTimeDays: 14,
     specs: [
@@ -778,6 +778,7 @@ export const products: Product[] = [
   /* ------------------------------------------------------- hospital furniture */
   {
     slug: "electric-icu-bed-5-function",
+    image: "/categories/furniture.jpg",
     name: "Five-function electric ICU bed",
     brand: "Dawei Medical",
     model: "DW-ICU5",
@@ -787,7 +788,7 @@ export const products: Product[] = [
       "An intensive-care bed with five powered functions, side rails with integrated controls, and a mechanical CPR release on the back section. The battery holds positioning through a power cut, which is not optional on an intensive-care bed.",
       "The four-section radiolucent base takes a mobile X-ray cassette without moving the patient, and the castors include a fifth steering wheel for corridor transfer.",
     ],
-    image: "/product-2.jpg/photo_2026-09-02_18-02-18.jpg",
+
     availability: "lead-time",
     leadTimeDays: 45,
     specs: [
@@ -809,6 +810,7 @@ export const products: Product[] = [
   },
   {
     slug: "manual-ward-bed-3-crank",
+    image: "/product-2.jpg/photo_2026-09-02_18-02-18.jpg",
     name: "Three-Crank Manual Hospital Ward Bed",
     brand: "Dawei Medical",
     model: "DW-W3",
@@ -818,7 +820,7 @@ export const products: Product[] = [
       "A rugged, high-specification manual hospital ward bed engineered for clinical wards and patient recovery rooms. Three manual fold-away cranks smoothly control backrest incline, knee-break elevation, and bed height without electricity dependency.",
       "Constructed from epoxy powder-coated steel with detachable ABS head and footboards, drop-down aluminium safety side rails, and four 125 mm silent swivel castors with individual brakes.",
     ],
-    image: "/product-2.jpg/photo_2026-09-02_18-02-18.jpg",
+
     availability: "in-stock",
     leadTimeDays: 7,
     specs: [
@@ -864,6 +866,7 @@ export const products: Product[] = [
   /* ------------------------------------------------ pharma and diagnostics */
   {
     slug: "malaria-rapid-diagnostic-kit",
+    image: "/products/malaria-rapid-diagnostic-kit.jpg",
     name: "Malaria rapid diagnostic kit",
     brand: "Urit",
     model: "RD-MAL25",
@@ -873,7 +876,7 @@ export const products: Product[] = [
       "A rapid antigen test for use where microscopy is not available or not staffed around the clock. Results in fifteen minutes from a finger-prick sample, distinguishing falciparum from the other species that matter for treatment choice.",
       "Kits ship with the buffer, lancets and capillary tubes in the box, because a kit that arrives without its buffer is a kit that cannot be used. Shelf life is stated on the carton and stock is rotated first-expiry-first-out from our store.",
     ],
-    image: "/img/cat-pharma.webp",
+
     availability: "in-stock",
     leadTimeDays: 3,
     specs: [
@@ -890,6 +893,7 @@ export const products: Product[] = [
   },
   {
     slug: "haematology-reagent-pack",
+    image: "/products/haematology-reagent-pack.jpg",
     name: "Haematology reagent pack",
     brand: "Urit",
     model: "RG-5160",
@@ -899,7 +903,7 @@ export const products: Product[] = [
       "The consumable set the five-part haematology analyser runs on. We stock it locally and in depth, because a reagent order that waits on an import cycle is the single most common reason a working analyser sits idle.",
       "Supplied with the matching three-level control set so a laboratory can verify the instrument on the same delivery rather than ordering controls separately.",
     ],
-    image: "/img/cat-pharma.webp",
+
     availability: "in-stock",
     leadTimeDays: 2,
     specs: [
@@ -914,6 +918,7 @@ export const products: Product[] = [
   },
   {
     slug: "pharmacy-starter-supply",
+    image: "/products/pharmacy-starter-supply.jpg",
     name: "Pharmacy consumable supply",
     brand: "Pole Import and Export",
     model: "PH-STD",
@@ -923,7 +928,7 @@ export const products: Product[] = [
       "The consumable line a clinic or pharmacy reorders every month, supplied on a standing order with a fixed delivery day rather than as a series of emergency purchases.",
       "Quantities and the mix are set per site after a first order, and the price is held for the quarter. Delivery covers every region, not only Addis Ababa.",
     ],
-    image: "/img/cat-pharma.webp",
+
     availability: "in-stock",
     leadTimeDays: 5,
     specs: [

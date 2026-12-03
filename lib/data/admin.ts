@@ -465,16 +465,6 @@ export const media: MediaAsset[] = [
     uploadedAt: "2026-08-22T08:50:00+03:00",
   },
   {
-    id: "m_11",
-    filename: "warehouse-grain.webp",
-    image: "warehouseGrain",
-    widthPx: 1600,
-    heightPx: 1000,
-    bytes: 159_744,
-    usedIn: ["About"],
-    uploadedAt: "2026-08-22T08:51:00+03:00",
-  },
-  {
     id: "m_12",
     filename: "service-lab.webp",
     image: "serviceLab",

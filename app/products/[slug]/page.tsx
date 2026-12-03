@@ -103,7 +103,8 @@ export default async function ProductPage(props: PageProps<"/products/[slug]">) 
                 placeholder={resolved.placeholder}
                 blurDataURL={resolved.blurDataURL}
                 className={cn(
-                  product.image.startsWith("/product-2.jpg")
+                  product.image.startsWith("/product-2.jpg") ||
+                    product.image.startsWith("/products/")
                     ? "object-contain p-4"
                     : "object-cover"
                 )}
@@ -250,7 +251,8 @@ export default async function ProductPage(props: PageProps<"/products/[slug]">) 
                             blurDataURL={itemResolved.blurDataURL}
                             className={cn(
                               "transition-transform duration-[900ms] ease-spatial group-hover/card:scale-[1.05]",
-                              item.image.startsWith("/product-2.jpg")
+                              item.image.startsWith("/product-2.jpg") ||
+                                item.image.startsWith("/products/")
                                 ? "object-contain p-2"
                                 : "object-cover"
                             )}

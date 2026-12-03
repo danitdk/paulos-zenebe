@@ -29,8 +29,8 @@ export const company = {
   email: "info@pauloszenebe.com",
   phones: ["+251 909 512 222", "+251 911 255 402"],
   social: [
-    { label: "Telegram", href: "https://t.me/", icon: "Telegram" },
-    { label: "Facebook", href: "https://facebook.com/", icon: "Facebook" },
+    { label: "Telegram", href: "https://t.me/Medicaequpmentimporter", icon: "Telegram" },
+
   ],
   hours: "Monday to Saturday, 8:30 to 17:30 East Africa Time",
   /** Export destination markets named in the company profile. */

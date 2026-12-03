@@ -1,9 +1,6 @@
-import Image from "next/image"
-
 import { Reveal } from "@/components/motion/reveal"
 import { Section } from "@/components/site/section"
 import { position } from "@/lib/data/content"
-import { image } from "@/lib/images"
 
 /**
  * Closing position, and the only element on the page carrying `id="about"`.
@@ -18,8 +15,6 @@ import { image } from "@/lib/images"
  * it serves, and what it says it is trying to become.
  */
 export function Position() {
-  const warehouse = image("warehouseGrain")
-
   return (
     <Section id="about" tone="paper" size="tight">
       <div className="frame">
@@ -41,19 +36,6 @@ export function Position() {
             ))}
           </Reveal>
         </div>
-
-        <Reveal delay={0.06} className="bezel mt-14">
-          <div className="bezel-core relative aspect-[16/7]">
-            <Image
-              src={warehouse.src}
-              alt={warehouse.alt}
-              fill
-              sizes="(min-width: 1360px) 1280px, 100vw"
-              placeholder="blur"
-              className="object-cover"
-            />
-          </div>
-        </Reveal>
       </div>
     </Section>
   )

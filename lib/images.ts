@@ -48,13 +48,18 @@ import serviceLab from "@/public/img/service-lab.webp"
 import spicesCardamom from "@/public/img/spices-cardamom.webp"
 import spicesGinger from "@/public/img/spices-ginger.webp"
 import spicesTurmeric from "@/public/img/spices-turmeric.webp"
-import warehouseGrain from "@/public/img/warehouse-grain.webp"
+
 import warehouseStore from "@/public/img/warehouse-store.webp"
 import beBiotechLogo from "@/public/logos/be-biotech.jpg"
 import mindrayLogo from "@/public/logos/mindray.jpg"
 import empLogo from "@/public/logos/emp.jpg"
 import zybioLogo from "@/public/logos/zybio.jpg"
 import contecLogo from "@/public/logos/contec.jpg"
+import malariaRdtProduct from "@/public/products/malaria-rapid-diagnostic-kit.jpg"
+import haematologyReagentProduct from "@/public/products/haematology-reagent-pack.jpg"
+import pharmacySupplyProduct from "@/public/products/pharmacy-starter-supply.jpg"
+import categoryFurniturePhoto from "@/public/categories/furniture.jpg"
+import categoryLifeSupportPhoto from "@/public/categories/family-7.jpg"
 
 export const images = {
   // The hero runs two tall columns, one per direction of trade.
@@ -88,7 +93,7 @@ export const images = {
   fieldPlough,
   harvest,
   logisticsPort,
-  warehouseGrain,
+
   warehouseStore,
   serviceLab,
   // The process sequence runs as one monochrome set. Mixing graded colour and
@@ -123,6 +128,18 @@ export const images = {
   "/logos/emp.jpg": empLogo,
   "/logos/zybio.jpg": zybioLogo,
   "/logos/contec.jpg": contecLogo,
+
+  // Product and category photos
+  malariaRdtProduct,
+  haematologyReagentProduct,
+  pharmacySupplyProduct,
+  categoryFurniturePhoto,
+  categoryLifeSupportPhoto,
+  "/products/malaria-rapid-diagnostic-kit.jpg": malariaRdtProduct,
+  "/products/haematology-reagent-pack.jpg": haematologyReagentProduct,
+  "/products/pharmacy-starter-supply.jpg": pharmacySupplyProduct,
+  "/categories/furniture.jpg": categoryFurniturePhoto,
+  "/categories/family-7.jpg": categoryLifeSupportPhoto,
 } as const
 
 export type ImageKey = keyof typeof images
@@ -160,13 +177,18 @@ export const imagePaths: Record<string, ImageKey> = {
   "/img/spices-cardamom.webp": "spicesCardamom",
   "/img/spices-ginger.webp": "spicesGinger",
   "/img/spices-turmeric.webp": "spicesTurmeric",
-  "/img/warehouse-grain.webp": "warehouseGrain",
+
   "/img/warehouse-store.webp": "warehouseStore",
   "/logos/be-biotech.jpg": "beBiotechLogo",
   "/logos/mindray.jpg": "mindrayLogo",
   "/logos/emp.jpg": "empLogo",
   "/logos/zybio.jpg": "zybioLogo",
   "/logos/contec.jpg": "contecLogo",
+  "/products/malaria-rapid-diagnostic-kit.jpg": "malariaRdtProduct",
+  "/products/haematology-reagent-pack.jpg": "haematologyReagentProduct",
+  "/products/pharmacy-starter-supply.jpg": "pharmacySupplyProduct",
+  "/categories/furniture.jpg": "categoryFurniturePhoto",
+  "/categories/family-7.jpg": "categoryLifeSupportPhoto",
 }
 
 /**
@@ -204,7 +226,7 @@ export const imageAlt: Record<string, string> = {
   fieldPlough: "A farmer ploughing red soil behind a pair of oxen",
   harvest: "A farmer reaching into a crop tree during harvest",
   logisticsPort: "Container gantry cranes at a shipping port",
-  warehouseGrain: "Stacked jute sacks of grain filling a warehouse bay",
+
   warehouseStore: "A warehouse aisle stacked with palletised goods",
   serviceLab: "A laboratory worker at a microscope in a district laboratory",
   processExport: "Stacked sacks of coffee filling an export warehouse",
@@ -253,6 +275,14 @@ export const imageAlt: Record<string, string> = {
   "/logos/emp.jpg": "EMP manufacturer logo",
   "/logos/zybio.jpg": "Zybio manufacturer logo",
   "/logos/contec.jpg": "Contec manufacturer logo",
+  malariaRdtProduct: "Malaria rapid antigen diagnostic test kit box, sealed pouches, cassette, buffer bottle, lancets and pipettes",
+  haematologyReagentProduct: "5-part haematology analyser 20L diluent cubitainer, lyse, rinse and cleanser bottles with three-level QC vials",
+  pharmacySupplyProduct: "Pharmacy consumable supply assortment with nitrile gloves, sterile syringes, IV cannulae, gauze swabs and giving set",
+  categoryFurniturePhoto: "Hospital ward room with adjustable clinical bed and furniture",
+  categoryLifeSupportPhoto: "Nebulizer and respiratory life support therapy system",
+  "/products/malaria-rapid-diagnostic-kit.jpg": "Malaria rapid antigen diagnostic test kit box, sealed pouches, cassette, buffer bottle, lancets and pipettes",
+  "/products/haematology-reagent-pack.jpg": "5-part haematology analyser 20L diluent cubitainer, lyse, rinse and cleanser bottles with three-level QC vials",
+  "/products/pharmacy-starter-supply.jpg": "Pharmacy consumable supply assortment with nitrile gloves, sterile syringes, IV cannulae, gauze swabs and giving set",
 }
 
 export function image(key: ImageKey) {

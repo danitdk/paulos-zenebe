@@ -1,11 +1,11 @@
 import Link from "next/link"
-import { FacebookIcon, TelegramIcon } from "@hugeicons/core-free-icons"
+import { TelegramIcon } from "@hugeicons/core-free-icons"
 
 import { BrandMark } from "@/components/site/brand-mark"
 import { Icon } from "@/components/site/icon"
 import { company, footerNav } from "@/lib/site"
 
-const socialIcons = { Telegram: TelegramIcon, Facebook: FacebookIcon }
+const socialIcons = { Telegram: TelegramIcon }
 
 export function SiteFooter() {
   return (
@@ -46,20 +46,21 @@ export function SiteFooter() {
               ))}
             </address>
 
-            <div className="mt-7 flex gap-2">
+            <div className="mt-6 flex flex-wrap items-center gap-2">
               {company.social.map((item) => (
                 <a
                   key={item.label}
                   href={item.href}
                   target="_blank"
-                  rel="noreferrer"
-                  aria-label={item.label}
-                  className="grid size-9 place-items-center rounded-md bg-white text-foreground ring-1 ring-border transition-colors duration-300 ease-out-expo hover:bg-[var(--spruce-surface)] hover:text-spruce hover:ring-[var(--spruce-hairline)]"
+                  rel="noopener noreferrer"
+                  aria-label={`Message us on ${item.label}`}
+                  className="inline-flex min-h-9 items-center gap-2 rounded-md bg-white px-3.5 py-1.5 text-[13.5px] font-medium text-foreground ring-1 ring-border transition-colors duration-300 ease-out-expo hover:bg-[var(--spruce-surface)] hover:text-spruce hover:ring-[var(--spruce-hairline)]"
                 >
                   <Icon
                     icon={socialIcons[item.icon as keyof typeof socialIcons]}
-                    size={17}
+                    size={16}
                   />
+                  <span>{item.label}</span>
                 </a>
               ))}
             </div>

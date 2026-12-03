@@ -62,7 +62,8 @@ export function CompactProductCard({
               onError={() => setImgError(true)}
               className={cn(
                 "transition-transform duration-[900ms] ease-spatial group-hover/card:scale-[1.05]",
-                product.image.startsWith("/product-2.jpg")
+                product.image.startsWith("/product-2.jpg") ||
+                  product.image.startsWith("/products/")
                   ? "object-contain p-2.5"
                   : "object-cover"
               )}
@@ -207,7 +208,8 @@ export function ProductDetailModal({
                   placeholder={resolved.placeholder}
                   blurDataURL={resolved.blurDataURL}
                   className={cn(
-                    product.image.startsWith("/product-2.jpg")
+                    product.image.startsWith("/product-2.jpg") ||
+                      product.image.startsWith("/products/")
                       ? "object-contain p-2"
                       : "object-cover"
                   )}

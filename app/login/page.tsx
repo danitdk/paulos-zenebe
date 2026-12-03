@@ -19,7 +19,7 @@ export const metadata: Metadata = {
  * common and confusing mistake.
  */
 export default function LoginPage() {
-  const plate = image("warehouseGrain")
+  const plate = image("warehouseStore")
 
   return (
     <div className="grid min-h-svh lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
