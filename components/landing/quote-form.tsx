@@ -132,9 +132,9 @@ export function QuoteForm() {
             Tell us what the room needs
           </h2>
           <p className="mt-5 max-w-[44ch] text-[16px] leading-relaxed text-muted-foreground">
-            Send the department, the workload and the power and water you have. We reply
-            with a specification and a delivered, installed price, usually within two
-            working days.
+            Share your facility, department, or export requirements. Our sales and
+            biomedical engineering teams will review your request and reply promptly with
+            product details and pricing.
           </p>
 
           <dl className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
@@ -161,7 +161,7 @@ export function QuoteForm() {
                   {company.phones.map((phone) => (
                     <a
                       key={phone}
-                      href={`tel:${phone.replace(/\s/g, "")}`}
+                      href={`tel:${phone.replace(/[^\d+]/g, "")}`}
                       data-numeric
                       className="link-underline inline-flex min-h-6 items-center py-0.5 transition-colors duration-200 hover:text-spruce"
                     >
@@ -170,7 +170,7 @@ export function QuoteForm() {
                   ))}
                 </div>
                 <a
-                  href={`tel:${company.phones[0].replace(/\s/g, "")}`}
+                  href={`tel:${company.phones[0].replace(/[^\d+]/g, "")}`}
                   className="inline-flex shrink-0 items-center gap-1 rounded-md bg-[var(--spruce-surface)] px-2.5 py-1 text-[12px] font-semibold text-spruce ring-1 ring-[var(--spruce-hairline)] transition-colors duration-200 hover:bg-spruce hover:text-[var(--spruce-ink)]"
                 >
                   Call Us
@@ -459,8 +459,8 @@ function SentPanel({
           <span data-numeric className="text-foreground">
             {reference}
           </span>
-          . Quote it if you call before we reply. Expect a specification and a delivered
-          price within two working days.
+          . Quote it if you call before we reply. Our sales and biomedical engineering teams will review your request promptly.
+
         </p>
       </div>
       <Button variant="outline" onClick={onReset}>

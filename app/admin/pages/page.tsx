@@ -15,27 +15,15 @@ import {
   loop,
   position,
   processSteps,
-  testimonials,
 } from "@/lib/data/content"
 
 export const metadata: Metadata = { title: "Landing page" }
-
-/**
- * Landing page content.
- *
- * The landing page is a fixed sequence of sections rather than a free-form page
- * builder, which is the right trade for a site with one landing page: each
- * section gets an editor shaped to its own fields, and nobody can drag the hero
- * below the footer.
- *
- * Each row shows what is currently live so a change can be judged in context.
- */
 
 const sections = [
   {
     id: "hero",
     name: "Hero",
-    fields: "Two headline lines, one sentence of subtext, two calls to action",
+    fields: "Two headline lines, subtext, two calls to action",
     preview: `${hero.headline.join(" ")} · ${hero.subtext}`,
     anchor: "/",
   },
@@ -43,7 +31,7 @@ const sections = [
     id: "loop",
     name: "The loop",
     fields:
-      "A heading, a paragraph, one caption per direction of trade and four figures",
+      "A heading, a paragraph, one caption per direction of trade and four profile figures",
     preview: `${loop.headline} · ${figures.map((figure) => figure.value).join(" · ")}`,
     anchor: "/",
   },
@@ -60,41 +48,33 @@ const sections = [
     name: "Featured equipment rail",
     fields: "Driven by the Featured switch on each equipment line",
     preview: `${featuredProducts().length} lines currently featured`,
-    anchor: "/#catalogue",
+    anchor: "/#equipment",
   },
   {
     id: "commodities",
-    name: "Commodity tabs",
-    fields: "Four crop families, sixteen records. Reads from Commodities",
+    name: "Export divisions",
+    fields: "Two verified export focuses: Coffee and Oilseeds",
     preview: commodityGroups.join(" · "),
     anchor: "/#commodities",
   },
   {
     id: "process",
-    name: "How an order runs",
-    fields: `${processSteps.length} stages, each with a label, a headline, a paragraph and a photograph`,
+    name: "Operational flow",
+    fields: `${processSteps.length} stages covering export, representation, supply, and engineering support`,
     preview: processSteps.map((step) => step.label).join(" · "),
     anchor: "/#process",
   },
   {
     id: "capabilities",
-    name: "Support guarantees",
-    fields: `${capabilities.length} guarantees at the tail of the order sequence, each with a title, a paragraph and an icon`,
+    name: "Teams & representation",
+    fields: `${capabilities.length} capability pillars covering teams, manufacturers, and nationwide reach`,
     preview: capabilities.map((capability) => capability.title).join(" · "),
     anchor: "/#capabilities",
   },
   {
-    id: "references",
-    name: "References",
-    fields: `${testimonials.length} quotes with name, role and organisation`,
-    preview:
-      "Placeholder references. Replace with cleared quotes before launch",
-    anchor: "/",
-  },
-  {
     id: "about",
-    name: "Closing position",
-    fields: "A heading, three paragraphs and one full-width photograph",
+    name: "Company Profile",
+    fields: "History since 2021, Vision, Mission, Philosophy, Export Markets, and Domestic Customers",
     preview: position.body[0],
     anchor: "/#about",
   },
@@ -119,7 +99,7 @@ export default function AdminPagesPage() {
     <>
       <AdminHeader
         title="Landing page"
-        description="The landing page is a fixed sequence of sections. Edit a section's own fields; the order is part of the design, not content."
+        description="The landing page is a fixed sequence of sections aligned to the Pole Import and Export Company Profile."
       >
         <Button variant="outline" size="sm" render={<Link href="/" />}>
           <Icon icon={ArrowUpRight01Icon} size={15} />

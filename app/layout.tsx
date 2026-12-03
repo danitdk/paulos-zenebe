@@ -44,10 +44,10 @@ export const metadata: Metadata = {
     "Ethiopian exporter of coffee and oilseeds, and importer of medical equipment, diagnostics and pharmaceuticals. Founded by Paulos Zenebe, based in Addis Ababa.",
   keywords: [
     "Ethiopian coffee exporter",
-    "Yirgacheffe green coffee supplier",
+    "Ethiopian oilseeds exporter",
     "medical equipment Ethiopia",
     "hospital equipment supplier Addis Ababa",
-    "Ethiopian sesame seed exporter",
+    "diagnostic kits and pharmaceuticals Ethiopia",
     "pharmaceutical importer Ethiopia",
     "Pole Import and Export",
     "Paulos Zenebe",
@@ -72,9 +72,10 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 }
 
-/* Light Mode is enforced site-wide so the browser chrome always matches. */
+/* Light Mode is enforced site-wide so mobile OS Dark Mode never inverts surfaces. */
 export const viewport: Viewport = {
   themeColor: "#ffffff",
+  colorScheme: "light",
 }
 
 export default function RootLayout({
@@ -87,14 +88,18 @@ export default function RootLayout({
       lang="en"
       suppressHydrationWarning
       className={cn(
-        "antialiased",
+        "light antialiased",
         archivo.variable,
         instrument.variable,
         geistMono.variable,
         ethiopic.variable
       )}
+      style={{ colorScheme: "light only" }}
     >
-      <body className="grain">
+      <head>
+        <meta name="color-scheme" content="light only" />
+      </head>
+      <body className="grain min-h-screen bg-[#ffffff] text-[#0f172a]">
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

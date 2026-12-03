@@ -98,7 +98,7 @@ export function CommandPalette({
             <CommandItem
               key={commodity.slug}
               onClick={() => go("/admin/commodities")}
-              keywords={[commodity.tradeName, commodity.group, commodity.origin]}
+              keywords={[commodity.name, commodity.group, commodity.markets]}
             >
               <span className="truncate">{commodity.name}</span>
               <span className="ml-auto shrink-0 text-[11px] text-muted-foreground">

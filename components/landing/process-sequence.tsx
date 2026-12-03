@@ -29,8 +29,8 @@ export function ProcessSequence() {
     <Section id="process" tone="ink" className="overflow-clip">
       <div className="frame">
         <SectionHeading
-          headline="Five stages, and we are accountable for all of them"
-          body="From the first site visit to the fifth year of service. Nothing here is subcontracted to a third party who will not answer the phone."
+          headline="How our export and healthcare teams deliver"
+          body="Coordinated coffee specialists, biomedical engineers, sales, finance, and HR teams working together from manufacturer sourcing to hospital delivery across Ethiopia."
           tone="ink"
         />
       </div>
@@ -142,7 +142,7 @@ function Guarantees() {
 
       <Reveal className="mt-12">
         <h3 className="max-w-[24ch] font-display text-[1.5rem] leading-[1.1] font-extrabold tracking-[-0.03em] lg:text-[1.9rem]">
-          What carries on after the fifth stage
+          Dedicated teams &amp; international representation
         </h3>
       </Reveal>
 

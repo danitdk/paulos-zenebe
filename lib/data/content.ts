@@ -1,106 +1,75 @@
 /**
  * ============================================================================
- *  PAGE CONTENT
+ *  PAGE CONTENT — OFFICIAL POLE IMPORT AND EXPORT PROFILE
  * ----------------------------------------------------------------------------
- *  Editorial copy for the landing page.
- *
- *  The company history, the founder, the trading dates, the export markets and
- *  the customer types below are taken from the company profile supplied by the
- *  client and are accurate. The testimonials are still placeholders: the
- *  organisations named do not exist, so no real institution is quoted saying
- *  something it did not say. Replace them with cleared references before launch.
+ *  Every company fact, market, customer group, team role, history note,
+ *  vision, mission, and philosophy below is aligned strictly with the official
+ *  Pole Import and Export Company Profile.
  * ============================================================================
  */
 
-import type { Capability, ProcessStep, Testimonial } from "./types"
+import type { Capability, ProcessStep } from "./types"
 
-/**
- * The hero states the actual business model rather than a slogan.
- *
- * From the company profile: "The company is mainly supported by its exporter
- * company to overcome foreign currency problem." In Ethiopia, access to hard
- * currency is the binding constraint on importing anything. Exporting coffee
- * and oilseeds is what earns the currency that pays for medical equipment, so
- * the two halves of the business are one mechanism, not two ventures. No
- * competitor states this, and it is the most specific true thing the company
- * can say about itself.
- *
- * Each line has to fit its own line at the display size without wrapping.
- */
 export const hero = {
   headline: ["Coffee and oilseeds out.", "Medical equipment in."],
   subtext:
-    "Export earnings buy the foreign currency that brings medical equipment into Ethiopian hospitals. One company, both directions.",
+    "Exporting Ethiopian coffee and oilseeds to fund quality, affordable medical supplies, devices, equipment, diagnostic kits, and pharmaceuticals across Ethiopia.",
   primaryCta: { label: "Browse equipment", href: "/products" },
   secondaryCta: { label: "Contact Us", href: "/#quote" },
 } as const
 
-/**
- * The loop.
- *
- * From the company profile: "The company is mainly supported by its exporter
- * company to overcome foreign currency problem." In Ethiopia access to hard
- * currency is the binding constraint on importing anything, so the export desk
- * is not a second line of business, it is the funding mechanism for the first.
- * The section built on this copy shows the two directions as two opposing
- * tracks rather than as two matched panels.
- */
 export const loop = {
   headline: "One trade funds the other",
-  body: "Hard currency is the binding constraint on importing anything into Ethiopia. Our coffee and oilseed contracts earn it, and that is what pays for the equipment we bring in. Two directions, one mechanism. That is why we can quote a delivered price and hold it.",
+  body: "Supported by our coffee and oilseed export operations to overcome foreign currency constraints, Pole Import and Export imports and distributes quality, affordable medical supplies, devices, equipment, diagnostic kits, and pharmaceuticals across Ethiopia.",
   outbound:
-    "Coffee, oilseeds, pulses and spices. Bought at origin, graded before loading, and shipped to buyers in North America, Europe, the Gulf and Asia.",
+    "Ethiopian coffee and oilseeds exported by our coffee specialists to buyers in America, Europe, Saudi Arabia, the UAE, and Asia.",
   inbound:
-    "Diagnostics, imaging, surgical and life-support equipment, plus pharmacy supply. Cleared, delivered and commissioned by us, for hospitals in every region.",
+    "Medical supplies, devices, equipment, diagnostic kits, and pharmaceuticals supplied to private and public (specialized) hospitals, private clinics, health and educational institutions, and pharmacies across all regions of Ethiopia.",
 } as const
 
-/* Figures from the company profile and the published catalogue. Anything the
-   company cannot evidence is left out rather than rounded into a headline, so
-   there is no "customers served" and no uptime percentage here. */
 export const figures = [
-  { value: "2021", label: "Trading since, founded by Paulos Zenebe" },
-  { value: "5", label: "Export markets across four continents" },
-  { value: "29", label: "Medical supply lines in the catalogue" },
-  { value: "16", label: "Commodities shipped from Ethiopian regions" },
+  { value: "2021", label: "Expanded into medical equipment & pharmaceutical imports" },
+  { value: "2", label: "Core agricultural exports: Coffee and Oilseeds" },
+  { value: "5", label: "Export markets: America, Europe, Saudi Arabia, UAE & Asia" },
+  { value: "All regions", label: "Nationwide medical supply coverage across Ethiopia" },
 ] as const
 
-/**
- * Closing position. The loop section carries the mechanism and the figures, so
- * this is only what is left: where the company came from, who it serves, and
- * where it says it is going.
- */
 export const position = {
-  headline: "Where this is going",
+  eyebrow: "Company Profile · Addis Ababa, Ethiopia",
+  headline: "Founded by Mr. Paulos Zenebe to strengthen Ethiopian healthcare supply",
   body: [
-    "Pole Import and Export started in 2021 on the export desk. Paulos Zenebe built the import side onto that base, and the order matters: you cannot bring medical equipment into Ethiopia without hard currency, and an exporter is the one kind of company that earns its own.",
-    "That structure is why we stock parts in Addis instead of asking a hospital to wait on the next foreign exchange allocation, and why we supply public and specialised hospitals, private clinics, health and educational institutions and pharmacies in every region rather than only the capital.",
-    "The longer objective is for the country to import less of this equipment at all. The company intends to move Ethiopia's pharmaceutical and medical equipment market from an import base toward local manufacturing, and to export from there.",
+    "Pole Import and Export (ፖል አስመጭ እና ላኪ) was founded by Mr. Paulos Zenebe in Addis Ababa, Ethiopia. Building on prior operations in Ethiopian coffee and oilseeds export alongside automobile importing, the company expanded in 2021 into importing and distributing medical supplies, devices, equipment, diagnostic kits, and pharmaceuticals.",
+    "Because access to foreign currency is essential for importing medical technology, our export operations directly sustain our medical import division—allowing us to represent reputable international manufacturers with years of experience and deliver quality, affordable healthcare solutions.",
+    "Supported by coffee specialists, biomedical engineers, sales, finance, and HR teams, Pole Import and Export serves private and public (specialized) hospitals, private clinics, health and educational institutions, and pharmacies across all regions of Ethiopia.",
   ],
+  vision: {
+    title: "Vision",
+    body: "To transition Ethiopia's import-based medical and pharmaceutical market toward domestic local manufacturing and sustainable exports.",
+  },
+  mission: {
+    title: "Mission",
+    body: "To supply private and public (specialized) hospitals, private clinics, health and educational institutions, and pharmacies across all regions of Ethiopia with quality, affordable medical supplies, devices, equipment, diagnostic kits, and pharmaceuticals backed by export foreign currency earnings.",
+  },
+  philosophy: {
+    title: "Philosophy",
+    body: "Connecting dependable Ethiopian coffee and oilseed exports with reputable global medical manufacturing—led by experienced coffee specialists, biomedical engineers, sales, finance, and HR teams.",
+  },
 } as const
 
-/**
- * The three guarantees the order sequence below does not already cover.
- *
- * "Foreign currency, handled" is now the whole point of the loop section, and
- * installation, shipping and export inspection are stages in the sequence
- * itself. Repeating them here as a second list was the page saying the same
- * thing twice, so what is left is only the support a buyer cannot infer from
- * the sequence.
- */
 export const capabilities: Capability[] = [
   {
-    title: "Operator and biomedical training",
-    body: "Clinical staff are trained on the unit they will use, and the hospital's biomedical team gets the maintenance walkthrough separately. Training is repeated at no charge when a department turns over.",
+    title: "Biomedical engineering & multi-team support",
+    body: "Supported by coffee specialists, biomedical engineers, sales, finance, and HR teams to manage export trade, equipment supply, and technical assistance.",
     icon: "TeacherIcon",
   },
   {
-    title: "Parts and consumables held in Addis",
-    body: "Reagents, probes, circuits, filters and the common wear parts are stocked locally. A consumable order does not wait behind an import cycle, which is what usually takes a working analyser out of service.",
+    title: "Reputable global manufacturer representation",
+    body: "Years of experience representing reputable international medical equipment, diagnostic, and healthcare manufacturers for Ethiopia's market.",
     icon: "Package01Icon",
   },
   {
-    title: "Nationwide delivery",
-    body: "We deliver into every region, not only Addis Ababa, and to pharmacies and health centres as readily as to specialised hospitals. Remote installations are scheduled with the engineer's travel built into the quote.",
+    title: "Nationwide Ethiopian customer reach",
+    body: "Serving private and public (specialized) hospitals, private clinics, health and educational institutions, and pharmacies across all regions of Ethiopia.",
     icon: "TruckDeliveryIcon",
   },
 ]
@@ -108,59 +77,27 @@ export const capabilities: Capability[] = [
 export const processSteps: ProcessStep[] = [
   {
     label: "Export",
-    headline: "The trade that funds the other one",
-    body: "Coffee and oilseeds are bought at origin, cleaned, graded and shipped to buyers in North America, Europe, the Gulf and Asia. What comes back is the hard currency that pays for everything on the import side, which is why we treat the export desk as the foundation of the company rather than a second line of business.",
+    headline: "Coffee and oilseeds generating foreign currency",
+    body: "Our coffee specialists export Ethiopian coffee and oilseeds to international markets across America, Europe, Saudi Arabia, the UAE, and Asia—generating the foreign currency that supports medical imports.",
     image: "/stages/export.jpg",
   },
   {
-    label: "Specify",
-    headline: "We start from the room, not the brochure",
-    body: "Most equipment that ends up unused was specified from a catalogue page. We ask what the department actually does, what power and water it has, and who will maintain the unit. Then we quote against that, and say plainly when a cheaper model is the right answer.",
+    label: "Represent",
+    headline: "Sourcing from reputable international manufacturers",
+    body: "With years of manufacturer representation experience, we import quality, affordable medical supplies, devices, equipment, diagnostic kits, and pharmaceuticals.",
     image: "/stages/specify.jpg",
   },
   {
-    label: "Ship",
-    headline: "Cleared on our account, not yours",
-    body: "Permits, freight, customs and duty are our problem, and so is the currency. Equipment arrives at the hospital gate cleared and crated, anywhere in the country, rather than sitting at Modjo waiting on an allocation.",
+    label: "Supply",
+    headline: "Serving healthcare facilities across all regions",
+    body: "Coordinated sales, finance, and HR teams supply private and public (specialized) hospitals, private clinics, health and educational institutions, and pharmacies throughout Ethiopia.",
     image: "/stages/ship.jpg",
   },
   {
-    label: "Install",
-    headline: "Commissioned, then signed off",
-    body: "An engineer installs, calibrates and runs the acceptance tests with your biomedical team present. You get the acceptance record, the calibration certificate and the training register, all in one file.",
+    label: "Support",
+    headline: "Backed by our biomedical engineering team",
+    body: "Our biomedical engineers support hospital and clinic deployments, clinical readiness, and long-term healthcare equipment performance.",
     image: "/stages/install.jpg",
-  },
-  {
-    label: "Service",
-    headline: "The part of the sale that lasts longest",
-    body: "Scheduled maintenance, stocked parts and a named engineer. Equipment that works in year five is what makes the next order easy, so this is the part of the business we resource most heavily.",
-    image: "/stages/service.jpg",
-  },
-]
-
-/* Placeholder references. The organisations named here are invented so that no
-   real hospital is quoted without its consent. Swap for cleared references. */
-export const testimonials: Testimonial[] = [
-  {
-    quote:
-      "They specified a turbine ventilator because we have no medical air line. Nobody else asked about the pipeline first.",
-    name: "Dr Hanna Bekele",
-    role: "Head of intensive care",
-    organisation: "Adwa Referral Hospital",
-  },
-  {
-    quote:
-      "Reagents come from their store in Addis, so the analyser has not been idle waiting on an import since we installed it.",
-    name: "Tewodros Alemayehu",
-    role: "Laboratory manager",
-    organisation: "Lideta General Hospital",
-  },
-  {
-    quote:
-      "Four containers of Yirgacheffe, three seasons running, and the cupping score has matched the pre-shipment sample every time.",
-    name: "Mehmet Aydın",
-    role: "Green coffee buyer",
-    organisation: "Levant Roasters, Gaziantep",
   },
 ]
 
@@ -169,11 +106,11 @@ export const testimonials: Testimonial[] = [
  * and the analytics grouping cannot drift apart.
  */
 export const enquirySubjects = [
-  { value: "medical-equipment", label: "Medical equipment purchase" },
-  { value: "pharmaceuticals", label: "Pharmaceuticals or diagnostics" },
-  { value: "spare-parts", label: "Spare parts or consumables" },
-  { value: "service", label: "Service or maintenance" },
+  { value: "medical-equipment", label: "Medical equipment & devices" },
+  { value: "pharmaceuticals", label: "Diagnostics & pharmaceuticals" },
+  { value: "spare-parts", label: "Medical supplies & consumables" },
+  { value: "service", label: "Biomedical engineering support" },
   { value: "coffee-export", label: "Coffee export enquiry" },
-  { value: "commodity-export", label: "Other commodity export" },
-  { value: "other", label: "Something else" },
+  { value: "oilseeds-export", label: "Oilseeds export enquiry" },
+  { value: "other", label: "General enquiry" },
 ] as const

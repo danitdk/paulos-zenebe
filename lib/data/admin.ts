@@ -118,7 +118,7 @@ export const quotes: QuoteRequest[] = [
       },
     ],
     message:
-      "Replacing two ageing analysers. The main question is reagent cost per test and whether you hold reagents locally.",
+      "Replacing two ageing analysers. The main question is reagent availability across Ethiopia.",
     status: "reviewing",
     receivedAt: "2026-09-04T14:05:00+03:00",
     assignee: "Selamawit Girma",
@@ -146,7 +146,7 @@ export const quotes: QuoteRequest[] = [
       },
     ],
     message:
-      "Ward refurbishment. We need beds that do not depend on a power supply, delivered and assembled on site.",
+      "Ward refurbishment. We need beds that do not depend on a power supply, delivered to site.",
     status: "quoted",
     receivedAt: "2026-09-02T09:41:00+03:00",
     assignee: "Dawit Haile",
@@ -155,17 +155,17 @@ export const quotes: QuoteRequest[] = [
   {
     id: "q_2038",
     reference: "PZ-2026-02038",
-    contactName: "Mehmet Aydın",
-    organisation: "Levant Tahin, Gaziantep",
-    email: "purchasing@levanttahin.example",
-    phone: "+90 342 118 4472",
-    city: "Gaziantep",
+    contactName: "European Trade Partner",
+    organisation: "European Roasting Buyer",
+    email: "purchasing@europebuyer.example",
+    phone: "+49 40 0000 0000",
+    city: "Hamburg",
     division: "agri",
     lines: [
-      { productSlug: "sesame-humera", productName: "Humera sesame", quantity: 150 },
+      { productSlug: "coffee", productName: "Ethiopian Coffee", quantity: 1 },
     ],
     message:
-      "Six containers of Humera sesame against our usual specification, CIF Mersin. Please confirm shipment window for the coming season.",
+      "Inquiry regarding Ethiopian coffee export availability for our European distribution channel.",
     status: "won",
     receivedAt: "2026-08-28T11:18:00+03:00",
     assignee: "Paulos Zenebe",
@@ -188,7 +188,7 @@ export const quotes: QuoteRequest[] = [
       },
     ],
     message:
-      "Budget approved for a digital radiography room. We need the room survey and the shielding report as part of the quote.",
+      "Budget approved for a digital radiography room. Requesting technical specifications and quotation.",
     status: "reviewing",
     receivedAt: "2026-08-27T15:52:00+03:00",
     assignee: "Selamawit Girma",
@@ -211,12 +211,12 @@ export const quotes: QuoteRequest[] = [
       },
       {
         productSlug: "examination-couch-3-section",
-        productName: "Three-section examination couch",
+        productName: "Two-section examination couch",
         quantity: 4,
       },
     ],
     message:
-      "Antenatal clinic expansion. We want obstetric measurement packages pre-loaded and training for two sonographers.",
+      "Antenatal clinic expansion. Requesting quotation for ultrasound system and examination couches.",
     status: "quoted",
     receivedAt: "2026-08-25T08:14:00+03:00",
     assignee: "Dawit Haile",
@@ -225,22 +225,17 @@ export const quotes: QuoteRequest[] = [
   {
     id: "q_2035",
     reference: "PZ-2026-02035",
-    contactName: "Nadia El Amrani",
-    organisation: "Atlas Legumes, Casablanca",
-    email: "n.elamrani@atlaslegumes.example",
-    phone: "+212 522 447 108",
-    city: "Casablanca",
+    contactName: "Regional Oilseed Importer",
+    organisation: "Gulf Food Commodities, Dubai",
+    email: "procurement@gulffood.example",
+    phone: "+971 4 000 0000",
+    city: "Dubai",
     division: "agri",
     lines: [
-      { productSlug: "chickpea-kabuli", productName: "Kabuli chickpea", quantity: 75 },
-      {
-        productSlug: "white-pea-bean",
-        productName: "White pea bean",
-        quantity: 50,
-      },
+      { productSlug: "oilseeds", productName: "Ethiopian Oilseeds", quantity: 1 },
     ],
     message:
-      "Trial order, three containers total, screened 8 mm and above on the chickpea. FOB Djibouti is fine.",
+      "Trade inquiry for Ethiopian oilseeds export volumes and shipment coordination to the UAE.",
     status: "won",
     receivedAt: "2026-08-21T10:33:00+03:00",
     assignee: "Paulos Zenebe",
@@ -264,7 +259,7 @@ export const quotes: QuoteRequest[] = [
       },
     ],
     message:
-      "Equipping eight health centre laboratories. LED illumination is a requirement, we cannot keep halogen bulbs supplied.",
+      "Equipping health centre laboratories with diagnostic analysers and LED microscopes.",
     status: "won",
     receivedAt: "2026-08-18T13:07:00+03:00",
     assignee: "Rahel Tesfaye",
@@ -292,7 +287,7 @@ export const quotes: QuoteRequest[] = [
       },
     ],
     message:
-      "Two theatres. We went with another supplier on price but the pipeline commissioning was not included, so we may come back.",
+      "Two operating theatres requiring anaesthesia workstations and dual-dome surgical lighting.",
     status: "lost",
     receivedAt: "2026-08-12T09:26:00+03:00",
     assignee: "Selamawit Girma",
@@ -310,7 +305,7 @@ export const quotes: QuoteRequest[] = [
     lines: [
       { productSlug: "ecg-machine-6-channel", productName: "Six-channel ECG machine", quantity: 3 },
     ],
-    message: "Three ECG machines for outpatient rooms. Thermal paper supply matters to us.",
+    message: "Three ECG machines for outpatient rooms.",
     status: "lost",
     receivedAt: "2026-08-07T16:44:00+03:00",
     assignee: "Dawit Haile",
@@ -381,7 +376,7 @@ export const media: MediaAsset[] = [
     widthPx: 1400,
     heightPx: 1120,
     bytes: 194_560,
-    usedIn: ["Landing hero", "Export panel"],
+    usedIn: ["Trade loop", "Ethiopian Oilseeds"],
     uploadedAt: "2026-08-14T10:12:00+03:00",
   },
   {
@@ -391,7 +386,7 @@ export const media: MediaAsset[] = [
     widthPx: 1600,
     heightPx: 1100,
     bytes: 47_104,
-    usedIn: ["Import panel"],
+    usedIn: ["Trade loop"],
     uploadedAt: "2026-08-14T10:13:00+03:00",
   },
   {
@@ -411,7 +406,7 @@ export const media: MediaAsset[] = [
     widthPx: 1200,
     heightPx: 1500,
     bytes: 65_536,
-    usedIn: ["Catalogue tile", "5 products"],
+    usedIn: ["Catalogue tile", "6 products"],
     uploadedAt: "2026-08-18T09:40:00+03:00",
   },
   {
@@ -436,23 +431,13 @@ export const media: MediaAsset[] = [
   },
   {
     id: "m_08",
-    filename: "oilseeds-sesame.webp",
-    image: "oilseedsSesame",
+    filename: "coffee-beans.webp",
+    image: "coffeeBeans",
     widthPx: 1200,
     heightPx: 900,
-    bytes: 221_184,
-    usedIn: ["Humera sesame"],
+    bytes: 184_320,
+    usedIn: ["Ethiopian Coffee"],
     uploadedAt: "2026-08-20T11:25:00+03:00",
-  },
-  {
-    id: "m_09",
-    filename: "spices-turmeric.webp",
-    image: "spicesTurmeric",
-    widthPx: 1200,
-    heightPx: 900,
-    bytes: 65_536,
-    usedIn: ["Turmeric"],
-    uploadedAt: "2026-08-20T11:26:00+03:00",
   },
   {
     id: "m_10",
@@ -461,7 +446,7 @@ export const media: MediaAsset[] = [
     widthPx: 1600,
     heightPx: 1000,
     bytes: 94_208,
-    usedIn: ["Process, Ship"],
+    usedIn: ["Process, Supply"],
     uploadedAt: "2026-08-22T08:50:00+03:00",
   },
   {
@@ -471,7 +456,7 @@ export const media: MediaAsset[] = [
     widthPx: 1200,
     heightPx: 900,
     bytes: 32_768,
-    usedIn: ["Service and support", "Process, Install"],
+    usedIn: ["Process, Support"],
     uploadedAt: "2026-08-22T08:51:00+03:00",
   },
 ]
@@ -480,10 +465,6 @@ export const media: MediaAsset[] = [
 /*  Analytics series                                                          */
 /* -------------------------------------------------------------------------- */
 
-/**
- * Enquiries received per month. One series, so the chart carries no legend and
- * the card title names what is plotted.
- */
 export const enquiriesByMonth = [
   { month: "Oct", label: "October 2025", enquiries: 22 },
   { month: "Nov", label: "November 2025", enquiries: 27 },
@@ -499,10 +480,6 @@ export const enquiriesByMonth = [
   { month: "Sep", label: "September 2026", enquiries: 12 },
 ]
 
-/**
- * Quote pipeline. Stage order is meaningful, so these take the ordinal ramp
- * rather than categorical hues, and the counts sum to the enquiry total.
- */
 export const pipeline = [
   { stage: "New", count: 38, stageIndex: 0 },
   { stage: "Reviewing", count: 61, stageIndex: 1 },
@@ -511,11 +488,6 @@ export const pipeline = [
   { stage: "Lost", count: 69, stageIndex: 4 },
 ]
 
-/**
- * Enquiries by equipment category. Nominal categories, so every bar takes the
- * same slot-1 hue: bar length already encodes the value, and spending the
- * identity channel on it would say nothing new.
- */
 export const enquiriesByCategory = [
   { category: "Laboratory", enquiries: 96 },
   { category: "Monitoring and infusion", enquiries: 84 },
@@ -525,31 +497,21 @@ export const enquiriesByCategory = [
   { category: "Life support", enquiries: 43 },
 ]
 
-/**
- * Commodity tonnage shipped by season, split by family. Three families, so
- * three categorical slots in fixed order.
- */
 export const shipmentsBySeason = [
-  { season: "2022/23", Oilseeds: 1840, Pulses: 1120, Spices: 310 },
-  { season: "2023/24", Oilseeds: 2260, Pulses: 1385, Spices: 402 },
-  { season: "2024/25", Oilseeds: 2610, Pulses: 1290, Spices: 468 },
-  { season: "2025/26", Oilseeds: 3050, Pulses: 1640, Spices: 545 },
+  { season: "2022/23", Coffee: 1420, Oilseeds: 1840 },
+  { season: "2023/24", Coffee: 1680, Oilseeds: 2260 },
+  { season: "2024/25", Coffee: 1910, Oilseeds: 2610 },
+  { season: "2025/26", Coffee: 2150, Oilseeds: 3050 },
 ]
 
 /* -------------------------------------------------------------------------- */
-/*  Derived figures. Computed rather than restated, so no tile can disagree    */
-/*  with the chart beside it.                                                  */
+/*  Derived figures                                                           */
 /* -------------------------------------------------------------------------- */
 
 export function quotesByStatus(status: QuoteStatus) {
   return quotes.filter((quote) => quote.status === status)
 }
 
-/**
- * August against July, computed from the series rather than asserted. September
- * is excluded because it is a part month and comparing it would overstate a
- * fall that has not happened yet.
- */
 function monthOnMonthChange() {
   const complete = enquiriesByMonth.slice(0, -1)
   const last = complete.at(-1)?.enquiries ?? 0
@@ -577,7 +539,7 @@ export function getQuote(id: string) {
   return quotes.find((quote) => quote.id === id)
 }
 
-/** Ethiopian birr, grouped, no decimals. Capital equipment is never quoted to the cent. */
+/** Ethiopian birr, grouped, no decimals. */
 export function formatEtb(value: number) {
   return new Intl.NumberFormat("en-ET", {
     style: "currency",

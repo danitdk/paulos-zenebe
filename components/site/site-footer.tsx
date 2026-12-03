@@ -37,7 +37,7 @@ export function SiteFooter() {
               {company.phones.map((phone) => (
                 <a
                   key={phone}
-                  href={`tel:${phone.replace(/\s/g, "")}`}
+                  href={`tel:${phone.replace(/[^\d+]/g, "")}`}
                   data-numeric
                   className="link-underline inline-flex min-h-6 items-center py-0.5 transition-colors hover:text-spruce"
                 >

@@ -51,19 +51,12 @@ export type Product = {
 export type Commodity = {
   slug: string
   name: string
-  /** Botanical or trade name, for buyers matching against a contract. */
-  tradeName: string
-  group: "Coffee" | "Oilseeds" | "Pulses" | "Spices"
-  /** Growing region inside Ethiopia. */
-  origin: string
-  /** Months the crop ships in. */
-  season: string
+  group: "Coffee" | "Oilseeds"
+  summary: string
   image: string
-  /** Indicative trade specification. Confirmed per contract. */
-  spec: SpecRow[]
-  packaging: string
-  /** Rough annual capacity. Indicative, confirmed per contract. */
-  capacity: string
+  markets: string
+  description: string[]
+  highlights: string[]
 }
 
 export type Partner = {
@@ -90,13 +83,6 @@ export type ProcessStep = {
   headline: string
   body: string
   image: string
-}
-
-export type Testimonial = {
-  quote: string
-  name: string
-  role: string
-  organisation: string
 }
 
 /* -------------------------------------------------------------------------- */

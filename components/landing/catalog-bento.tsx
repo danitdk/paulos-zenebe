@@ -47,7 +47,7 @@ export function CatalogBento() {
       <div className="frame">
         <SectionHeading
           headline="Seven families, installed and serviced by us"
-          body="Twenty-nine lines across monitoring, laboratory, imaging, surgical, life support, ward furniture and pharmacy supply. Capital equipment is quoted per project, because the right specification depends on the room it goes into."
+          body="Quality, affordable medical supplies, devices, equipment, diagnostic kits, and pharmaceuticals across seven clinical categories—representing reputable international manufacturers."
         >
           <CtaLink href="/products">Browse equipment</CtaLink>
         </SectionHeading>

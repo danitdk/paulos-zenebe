@@ -181,7 +181,7 @@ export function ProductEditor({ product }: { product?: Product }) {
             <TabsTrigger
               key={tab.value}
               value={tab.value}
-              className="h-10 flex-none rounded-none px-4 text-[13.5px] font-medium after:bottom-[-1px] after:h-[2px] after:bg-spruce data-active:bg-transparent data-active:text-foreground dark:data-active:bg-transparent"
+              className="h-10 flex-none rounded-none px-4 text-[13.5px] font-medium after:bottom-[-1px] after:h-[2px] after:bg-spruce data-active:bg-transparent data-active:text-foreground"
             >
               {tab.label}
             </TabsTrigger>

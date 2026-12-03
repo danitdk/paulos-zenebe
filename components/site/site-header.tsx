@@ -16,7 +16,7 @@ import { BrandMark } from "@/components/site/brand-mark"
 import { Cta } from "@/components/site/cta"
 import { Icon } from "@/components/site/icon"
 import { categories } from "@/lib/data/catalog"
-import { commodityGroups, commoditiesByGroup } from "@/lib/data/commodities"
+import { commodities } from "@/lib/data/commodities"
 import { resolveImage } from "@/lib/images"
 import { company, layer, primaryNav } from "@/lib/site"
 import { cn } from "@/lib/utils"
@@ -218,7 +218,7 @@ export function SiteHeader() {
             {company.phones.map((phone) => (
               <a
                 key={phone}
-                href={`tel:${phone.replace(/\s/g, "")}`}
+                href={`tel:${phone.replace(/[^\d+]/g, "")}`}
                 className="inline-flex items-center gap-1.5 font-medium text-foreground transition-colors duration-300 ease-out-expo hover:text-spruce"
               >
                 <Icon icon={Call02Icon} size={14} className="text-spruce" />
@@ -283,7 +283,7 @@ export function SiteHeader() {
                         "absolute top-full pt-2.5 animate-in fade-in-0 zoom-in-95 duration-150",
                         item.panel === "medical"
                           ? "left-0 w-[min(52rem,calc(100vw-14rem))] xl:w-[52rem]"
-                          : "lg:-left-24 xl:left-0 w-[min(54rem,calc(100vw-10rem))] xl:w-[54rem]"
+                          : "left-0 w-[min(34rem,calc(100vw-8rem))] xl:w-[36rem]"
                       )}
                     >
                       <div className="overflow-hidden rounded-xl bg-popover text-popover-foreground shadow-lg ring-1 ring-border">
@@ -378,8 +378,8 @@ function MedicalPanel({ onClose }: { onClose: () => void }) {
       <div className="flex flex-col justify-between gap-4 border-l border-border bg-muted/40 p-5">
         <div>
           <p className="text-[13px] leading-relaxed text-muted-foreground">
-            Every line is installed, commissioned and serviced by our own engineers, with
-            parts held in Addis Ababa.
+            Representing reputable international medical manufacturers, supported by our
+            biomedical engineering, sales, finance, and HR teams across Ethiopia.
           </p>
         </div>
         <div className="flex flex-col gap-2">
@@ -430,59 +430,50 @@ function AgriPanel({ onClose }: { onClose: () => void }) {
 
   return (
     <div className="w-full p-5 md:p-6">
-      <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
-        {commodityGroups.map((group) => {
-          const items = commoditiesByGroup(group)
-          const groupHref = `/?group=${encodeURIComponent(group)}#commodities`
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {commodities.map((commodity) => {
+          const itemHref = `/?group=${encodeURIComponent(commodity.group)}&commodity=${encodeURIComponent(commodity.slug)}#commodities`
+          const resolved = resolveImage(commodity.image, commodity.name)
 
           return (
-            <div key={group} className="flex flex-col">
-              {/* Category Header Link */}
-              <Link
-                href={groupHref}
-                onClick={(e) => handleLinkClick(e, groupHref, group)}
-                className="group/head flex items-center justify-between pb-2 text-[14px] font-bold text-foreground transition-colors duration-200 hover:text-spruce cursor-pointer"
-              >
-                <span className="flex items-center gap-1.5">
-                  <span>{group}</span>
-                  <span className="text-[11.5px] font-medium text-muted-foreground group-hover/head:text-spruce">
-                    ({items.length})
-                  </span>
+            <Link
+              key={commodity.slug}
+              href={itemHref}
+              onClick={(e) =>
+                handleLinkClick(e, itemHref, commodity.group, commodity.slug)
+              }
+              className="group/cat flex flex-col gap-3 rounded-lg border border-border/70 bg-card p-3.5 transition-colors duration-200 hover:border-spruce/40 hover:bg-muted/50 cursor-pointer"
+            >
+              <div className="flex items-center gap-3">
+                <span className="relative size-12 shrink-0 overflow-clip rounded-md ring-1 ring-border">
+                  <Image
+                    src={resolved.src}
+                    alt={commodity.name}
+                    fill
+                    sizes="48px"
+                    placeholder={resolved.placeholder}
+                    blurDataURL={resolved.blurDataURL}
+                    className="object-cover"
+                  />
                 </span>
-                <Icon
-                  icon={ArrowRight01Icon}
-                  size={14}
-                  className="opacity-0 -translate-x-1 transition-all duration-200 group-hover/head:opacity-100 group-hover/head:translate-x-0 text-spruce"
-                />
-              </Link>
-              <div className="rule-fade" />
-
-              {/* Individual Commodity Items */}
-              <ul className="mt-2.5 flex flex-col gap-1">
-                {items.map((commodity) => {
-                  const itemHref = `/?group=${encodeURIComponent(group)}&commodity=${encodeURIComponent(commodity.slug)}#commodities`
-
-                  return (
-                    <li key={commodity.slug}>
-                      <Link
-                        href={itemHref}
-                        onClick={(e) => handleLinkClick(e, itemHref, group, commodity.slug)}
-                        className="group/link flex items-center justify-between rounded-md px-2 py-1.5 text-[12.5px] text-muted-foreground transition-all duration-200 hover:bg-muted hover:text-foreground cursor-pointer"
-                      >
-                        <span className="truncate group-hover/link:text-spruce transition-colors">
-                          {commodity.name}
-                        </span>
-                        <Icon
-                          icon={ArrowRight01Icon}
-                          size={12}
-                          className="shrink-0 opacity-0 -translate-x-1 transition-all duration-200 group-hover/link:opacity-80 group-hover/link:translate-x-0 text-spruce"
-                        />
-                      </Link>
-                    </li>
-                  )
-                })}
-              </ul>
-            </div>
+                <div className="min-w-0 flex-1">
+                  <span className="block font-mono text-[10.5px] font-semibold tracking-[0.12em] text-spruce uppercase">
+                    {commodity.group} Export
+                  </span>
+                  <span className="mt-0.5 flex items-center justify-between gap-1 text-[14.5px] font-bold text-foreground group-hover/cat:text-spruce transition-colors">
+                    <span className="truncate">{commodity.name}</span>
+                    <Icon
+                      icon={ArrowRight01Icon}
+                      size={14}
+                      className="shrink-0 opacity-60 transition-transform duration-200 group-hover/cat:translate-x-0.5"
+                    />
+                  </span>
+                </div>
+              </div>
+              <p className="text-[12.5px] leading-snug text-muted-foreground">
+                {commodity.summary}
+              </p>
+            </Link>
           )
         })}
       </div>
@@ -490,14 +481,14 @@ function AgriPanel({ onClose }: { onClose: () => void }) {
       {/* Bottom Info Strip */}
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4 text-[12.5px]">
         <span className="text-muted-foreground">
-          Direct export from Ethiopia · Inspection & quality certified prior to loading
+          Markets: {company.exportMarkets.join(", ")}
         </span>
         <Link
           href="/#commodities"
           onClick={(e) => handleLinkClick(e, "/#commodities")}
           className="inline-flex items-center gap-1.5 font-medium text-spruce transition-colors hover:text-spruce-hover cursor-pointer"
         >
-          <span className="link-underline">View all 16 export crops</span>
+          <span className="link-underline">Explore export operations</span>
           <Icon icon={ArrowRight01Icon} size={14} />
         </Link>
       </div>
@@ -666,46 +657,29 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
                   </div>
 
                   {agriExpanded && (
-                    <div className="mb-3 space-y-4 rounded-xl bg-muted/40 p-4 border border-border/70 animate-in fade-in-0 duration-200">
-                      {commodityGroups.map((group, gIdx) => (
-                        <div key={group} className="space-y-1.5">
-                          <Link
-                            href={`/?group=${encodeURIComponent(group)}#commodities`}
-                            onClick={(e) =>
-                              handleMobileCommodityClick(
-                                e,
-                                `/?group=${encodeURIComponent(group)}#commodities`,
-                                group
-                              )
-                            }
-                            className="flex items-center gap-2 text-[14.5px] font-bold text-foreground hover:text-spruce"
-                          >
-                            <span className="flex size-5.5 items-center justify-center rounded-full bg-spruce/15 text-spruce text-[11px] font-bold">
-                              {gIdx + 1}
+                    <div className="mb-3 space-y-2 rounded-xl bg-muted/40 p-3 border border-border/70 animate-in fade-in-0 duration-200">
+                      {commodities.map((commodity, idx) => (
+                        <Link
+                          key={commodity.slug}
+                          href={`/?group=${encodeURIComponent(commodity.group)}&commodity=${encodeURIComponent(commodity.slug)}#commodities`}
+                          onClick={(e) =>
+                            handleMobileCommodityClick(
+                              e,
+                              `/?group=${encodeURIComponent(commodity.group)}&commodity=${encodeURIComponent(commodity.slug)}#commodities`,
+                              commodity.group,
+                              commodity.slug
+                            )
+                          }
+                          className="flex items-center justify-between rounded-md px-2.5 py-2 text-[14px] font-medium text-foreground hover:bg-muted hover:text-spruce"
+                        >
+                          <span className="flex items-center gap-2">
+                            <span className="flex size-5 items-center justify-center rounded-full bg-spruce/15 text-spruce text-[11px] font-bold">
+                              {idx + 1}
                             </span>
-                            <span>{group}</span>
-                          </Link>
-                          <ul className="grid grid-cols-2 gap-1.5 pl-7">
-                            {commoditiesByGroup(group).map((commodity) => (
-                              <li key={commodity.slug}>
-                                <Link
-                                  href={`/?group=${encodeURIComponent(group)}&commodity=${encodeURIComponent(commodity.slug)}#commodities`}
-                                  onClick={(e) =>
-                                    handleMobileCommodityClick(
-                                      e,
-                                      `/?group=${encodeURIComponent(group)}&commodity=${encodeURIComponent(commodity.slug)}#commodities`,
-                                      group,
-                                      commodity.slug
-                                    )
-                                  }
-                                  className="block py-1 text-[13px] text-muted-foreground hover:text-spruce truncate"
-                                >
-                                  {commodity.name}
-                                </Link>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
+                            <span>{commodity.name}</span>
+                          </span>
+                          <Icon icon={ArrowRight01Icon} size={14} className="text-muted-foreground" />
+                        </Link>
                       ))}
                     </div>
                   )}
@@ -751,7 +725,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
           {company.phones.map((phone) => (
             <a
               key={phone}
-              href={`tel:${phone.replace(/\s/g, "")}`}
+              href={`tel:${phone.replace(/[^\d+]/g, "")}`}
               data-numeric
               className="hover:text-spruce"
             >

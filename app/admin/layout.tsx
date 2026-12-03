@@ -5,7 +5,7 @@ import { AdminShell } from "@/components/admin/admin-shell"
 export const metadata: Metadata = {
   title: {
     default: "Admin",
-    template: "%s | Paulos Zenebe admin",
+    template: "%s | Pole Import and Export admin",
   },
   // The admin is an internal surface and should never be indexed.
   robots: { index: false, follow: false },

@@ -1,14 +1,10 @@
 /**
  * Site-wide constants: contact details, navigation and the layer scale.
  *
- * Company facts come from the company profile supplied by the client, which
- * corrects several things carried over from the old site: the trading name is
- * Pole Import and Export (Paulos Zenebe is the founder, not the company), the
- * business dates from 2021, and coffee is a primary export rather than an
- * afterthought.
- *
- * Route slugs and primary nav labels are kept stable on purpose so the redesign
- * does not drop existing search ranking or break links people have bookmarked.
+ * Company facts strictly align to the official Pole Import and Export
+ * Company Profile: trading name Pole Import and Export (ፖል አስመጭ እና ላኪ),
+ * founded by Mr. Paulos Zenebe in Addis Ababa, Ethiopia, expanded into medical
+ * supplies, devices, diagnostics and pharmaceuticals in 2021.
  */
 
 export const company = {
@@ -16,10 +12,10 @@ export const company = {
   shortName: "Pole",
   /** Amharic trading name, as it appears on the company profile. */
   amharicName: "ፖል አስመጭ እና ላኪ",
-  founder: "Paulos Zenebe",
+  founder: "Mr. Paulos Zenebe",
   established: 2021,
   summary:
-    "An Ethiopian trading company exporting coffee and oilseeds, and importing medical equipment, diagnostics and pharmaceuticals for hospitals across the country.",
+    "An Ethiopian trading company in Addis Ababa exporting coffee and oilseeds, and importing quality, affordable medical supplies, devices, equipment, diagnostic kits, and pharmaceuticals across Ethiopia.",
   address: {
     line: "Megenagna",
     city: "Addis Ababa",
@@ -27,17 +23,16 @@ export const company = {
     mapUrl: "https://maps.google.com/?q=Megenagna,+Addis+Ababa,+Ethiopia",
   },
   email: "info@pauloszenebe.com",
-  phones: ["+251 909 512 222", "+251 911 255 402"],
+  phones: ["+251-909512222", "+251-911255402"],
   social: [
     { label: "Telegram", href: "https://t.me/Medicaequpmentimporter", icon: "Telegram" },
-
   ],
   hours: "Monday to Saturday, 8:30 to 17:30 East Africa Time",
   /** Export destination markets named in the company profile. */
-  exportMarkets: ["North America", "Europe", "Saudi Arabia", "United Arab Emirates", "Asia"],
-  /** Customer types named in the company profile. */
+  exportMarkets: ["America", "Europe", "Saudi Arabia", "UAE", "Asia"],
+  /** Customer types named in the company profile across all regions of Ethiopia. */
   customers: [
-    "Public and specialised hospitals",
+    "Private and public (specialized) hospitals",
     "Private clinics",
     "Health and educational institutions",
     "Pharmacies",
@@ -90,8 +85,6 @@ export const footerNav = [
     links: [
       { label: "Coffee", href: "/?group=Coffee#commodities" },
       { label: "Oilseeds", href: "/?group=Oilseeds#commodities" },
-      { label: "Pulses", href: "/?group=Pulses#commodities" },
-      { label: "Spices", href: "/?group=Spices#commodities" },
     ],
   },
   {

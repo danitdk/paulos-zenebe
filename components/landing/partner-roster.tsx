@@ -40,8 +40,7 @@ export function PartnerRoster() {
                   className={cn(
                     "group/partner flex flex-col overflow-hidden rounded-xl border border-border/80 shadow-ambient",
                     "transition-[transform,box-shadow,border-color] duration-300 ease-spatial",
-                    "hover:-translate-y-0.5 hover:border-spruce/40 hover:shadow-raised",
-                    "dark:border-white/10 dark:hover:border-spruce/50"
+                    "hover:-translate-y-0.5 hover:border-spruce/40 hover:shadow-raised"
                   )}
                 >
                   <div
@@ -70,7 +69,7 @@ export function PartnerRoster() {
                     </div>
                   </div>
 
-                  <div className="border-t border-border/60 bg-card px-3 py-2 text-center dark:border-white/10">
+                  <div className="border-t border-border/60 bg-card px-3 py-2 text-center">
                     <span className="block truncate text-xs font-semibold tracking-[-0.01em] text-foreground/90 transition-colors duration-300 group-hover/partner:text-spruce">
                       {partner.name}
                     </span>

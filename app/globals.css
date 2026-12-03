@@ -137,7 +137,7 @@
    slate ink, and the locked deep-spruce forest accent.
    -------------------------------------------------------------------------- */
 :root {
-  color-scheme: light;
+  color-scheme: light only;
   --radius: 0.5rem;
 
   --background: #ffffff;
@@ -226,11 +226,17 @@
 
   html {
     @apply font-sans;
+    background-color: #ffffff;
+    color: #0f172a;
+    color-scheme: light only;
     -webkit-tap-highlight-color: transparent;
   }
 
   body {
     @apply bg-background text-foreground;
+    background-color: #ffffff;
+    color: #0f172a;
+    color-scheme: light only;
     font-feature-settings: "cv11" 1;
     text-rendering: optimizeLegibility;
   }

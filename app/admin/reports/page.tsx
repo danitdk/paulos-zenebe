@@ -26,8 +26,6 @@ export const metadata: Metadata = { title: "Reports" }
  * Reports.
  *
  * The same four charts as the dashboard, plus the underlying figures as tables.
- * Two separate measures are never forced onto one pair of axes: enquiry counts
- * and shipment tonnage are different scales, so they stay in different charts.
  */
 export default function AdminReportsPage() {
   const won = quotes.filter((quote) => quote.status === "won")
@@ -37,7 +35,7 @@ export default function AdminReportsPage() {
     <>
       <AdminHeader
         title="Reports"
-        description="Enquiry flow, pipeline and commodity volumes, with the figures behind each chart."
+        description="Enquiry flow, pipeline and export volumes, with the figures behind each chart."
       >
         <Button variant="outline" size="sm">
           <Icon icon={Download04Icon} size={15} />
@@ -77,12 +75,11 @@ export default function AdminReportsPage() {
             Commodity tonnage by season
           </h2>
           <ChartTable
-            columns={["Season", "Oilseeds", "Pulses", "Spices"]}
+            columns={["Season", "Coffee", "Oilseeds"]}
             rows={shipmentsBySeason.map((row) => [
               row.season,
+              row.Coffee,
               row.Oilseeds,
-              row.Pulses,
-              row.Spices,
             ])}
           />
         </section>

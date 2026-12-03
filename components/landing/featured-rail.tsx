@@ -31,7 +31,7 @@ export function FeaturedRail() {
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHeading
             headline="On the floor and ready to install"
-            body="Lines we hold or bring in on a short cycle. Every one is quoted with installation, commissioning and training included."
+            body="Medical equipment, diagnostic kits, and hospital systems sourced from reputable international manufacturers with biomedical engineering support."
           >
             <Link
               href="/products"
@@ -56,7 +56,7 @@ export function FeaturedRail() {
               >
                 <TabsTrigger
                   value="all"
-                  className="h-10 flex-none rounded-none px-4 font-display text-[14.5px] font-semibold tracking-[-0.01em] after:bottom-[-1px] after:h-[2px] after:bg-spruce data-active:bg-transparent data-active:text-foreground dark:data-active:bg-transparent"
+                  className="h-10 flex-none rounded-none px-4 font-display text-[14.5px] font-semibold tracking-[-0.01em] after:bottom-[-1px] after:h-[2px] after:bg-spruce data-active:bg-transparent data-active:text-foreground"
                 >
                   All equipment
                   <span
@@ -73,7 +73,7 @@ export function FeaturedRail() {
                     <TabsTrigger
                       key={cat.slug}
                       value={cat.slug}
-                      className="h-10 flex-none rounded-none px-4 font-display text-[14.5px] font-semibold tracking-[-0.01em] after:bottom-[-1px] after:h-[2px] after:bg-spruce data-active:bg-transparent data-active:text-foreground dark:data-active:bg-transparent"
+                      className="h-10 flex-none rounded-none px-4 font-display text-[14.5px] font-semibold tracking-[-0.01em] after:bottom-[-1px] after:h-[2px] after:bg-spruce data-active:bg-transparent data-active:text-foreground"
                     >
                       {cat.name}
                       <span

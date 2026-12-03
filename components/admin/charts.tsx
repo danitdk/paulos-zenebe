@@ -283,8 +283,8 @@ export function CategoryMix() {
 
 const FAMILIES = [
   { key: "Oilseeds", color: "var(--series-1)" },
-  { key: "Pulses", color: "var(--series-2)" },
-  { key: "Spices", color: "var(--series-3)" },
+  { key: "Coffee", color: "var(--series-2)" },
+
 ] as const
 
 export function ShipmentVolumes() {
@@ -295,12 +295,12 @@ export function ShipmentVolumes() {
       series={FAMILIES.map((family) => ({ label: family.key, color: family.color }))}
       table={
         <ChartTable
-          columns={["Season", "Oilseeds", "Pulses", "Spices"]}
+          columns={["Season", "Oilseeds", "Coffee"]}
           rows={shipmentsBySeason.map((row) => [
             row.season,
             row.Oilseeds,
-            row.Pulses,
-            row.Spices,
+            row.Coffee,
+
           ])}
         />
       }
